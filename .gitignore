@@ -34,9 +34,11 @@ __pycache__/
 *.sw?
 
 # Ambientes locais / tokens e credenciais
-.env
+
 .env.*
 !.env.example
+# .env só guarda o endereço e a chave pública (publishable) do Supabase: o Lovable precisa dele para publicar.
+!.env
 
 # Resultados locais do Playwright
 test-results/
