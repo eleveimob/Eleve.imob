@@ -47,6 +47,6 @@ AS $$ BEGIN
  IF NOT public.is_admin() THEN RAISE EXCEPTION 'Somente gestor aprovado pode realizar sorteios.'; END IF;
  PERFORM public._draw_attendance_order_core(_day_id);
 END $$;
-REVOKE ALL ON FUNCTION public._draw_attendance_order_core(uuid) FROM PUBLIC,anon,authenticated;
-REVOKE ALL ON FUNCTION public.draw_attendance_order(uuid) FROM PUBLIC,anon;
-GRANT EXECUTE ON FUNCTION public.draw_attendance_order(uuid) TO authenticated;
+DO $g$ BEGIN IF to_regprocedure('public._draw_attendance_order_core(uuid)') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public._draw_attendance_order_core(uuid) FROM PUBLIC,anon,authenticated'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.draw_attendance_order(uuid)') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.draw_attendance_order(uuid) FROM PUBLIC,anon'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.draw_attendance_order(uuid)') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.draw_attendance_order(uuid) TO authenticated'; END IF; END $g$;

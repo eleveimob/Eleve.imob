@@ -67,8 +67,8 @@ BEGIN
    END LOOP;
  END IF;
 END $$;
-REVOKE ALL ON FUNCTION public.review_user_access(uuid,text,text) FROM PUBLIC,anon;
-GRANT EXECUTE ON FUNCTION public.review_user_access(uuid,text,text) TO authenticated;
+DO $g$ BEGIN IF to_regprocedure('public.review_user_access(uuid,text,text)') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.review_user_access(uuid,text,text) FROM PUBLIC,anon'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.review_user_access(uuid,text,text)') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.review_user_access(uuid,text,text) TO authenticated'; END IF; END $g$;
 -- O RPC de páginas só pode examinar a identidade da sessão, não outra conta arbitrária.
 CREATE OR REPLACE FUNCTION public.has_page_access(_page_key text,_require_manage boolean DEFAULT false,_user_id uuid DEFAULT auth.uid())
 RETURNS boolean LANGUAGE sql STABLE SECURITY DEFINER SET search_path=''
@@ -82,5 +82,5 @@ AS $$
   WHERE pp.user_id=_user_id AND pp.page_key=_page_key AND (NOT _require_manage OR pp.can_manage))
  ),false);
 $$;
-REVOKE ALL ON FUNCTION public.has_page_access(text,boolean,uuid) FROM PUBLIC,anon;
-GRANT EXECUTE ON FUNCTION public.has_page_access(text,boolean,uuid) TO authenticated;
+DO $g$ BEGIN IF to_regprocedure('public.has_page_access(text,boolean,uuid)') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.has_page_access(text,boolean,uuid) FROM PUBLIC,anon'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.has_page_access(text,boolean,uuid)') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.has_page_access(text,boolean,uuid) TO authenticated'; END IF; END $g$;

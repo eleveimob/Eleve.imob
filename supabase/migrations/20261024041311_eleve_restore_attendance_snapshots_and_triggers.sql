@@ -113,11 +113,11 @@ BEGIN
  ON public.brokers FOR EACH ROW EXECUTE FUNCTION public.sync_attendance_checkin_snapshot_broker_trigger();
  END IF;
 END $$;
-REVOKE EXECUTE ON FUNCTION public.refresh_attendance_live_entry(uuid) FROM PUBLIC,anon,authenticated;
-REVOKE EXECUTE ON FUNCTION public.sync_attendance_live_entry_trigger() FROM PUBLIC,anon,authenticated;
-REVOKE EXECUTE ON FUNCTION public.sync_attendance_live_day_trigger() FROM PUBLIC,anon,authenticated;
-REVOKE EXECUTE ON FUNCTION public.sync_attendance_live_broker_trigger() FROM PUBLIC,anon,authenticated;
-REVOKE EXECUTE ON FUNCTION public.sync_attendance_checkin_snapshot_broker_trigger() FROM PUBLIC,anon,authenticated;
+DO $g$ BEGIN IF to_regprocedure('public.refresh_attendance_live_entry(uuid)') IS NOT NULL THEN EXECUTE 'REVOKE EXECUTE ON FUNCTION public.refresh_attendance_live_entry(uuid) FROM PUBLIC,anon,authenticated'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.sync_attendance_live_entry_trigger()') IS NOT NULL THEN EXECUTE 'REVOKE EXECUTE ON FUNCTION public.sync_attendance_live_entry_trigger() FROM PUBLIC,anon,authenticated'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.sync_attendance_live_day_trigger()') IS NOT NULL THEN EXECUTE 'REVOKE EXECUTE ON FUNCTION public.sync_attendance_live_day_trigger() FROM PUBLIC,anon,authenticated'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.sync_attendance_live_broker_trigger()') IS NOT NULL THEN EXECUTE 'REVOKE EXECUTE ON FUNCTION public.sync_attendance_live_broker_trigger() FROM PUBLIC,anon,authenticated'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.sync_attendance_checkin_snapshot_broker_trigger()') IS NOT NULL THEN EXECUTE 'REVOKE EXECUTE ON FUNCTION public.sync_attendance_checkin_snapshot_broker_trigger() FROM PUBLIC,anon,authenticated'; END IF; END $g$;
 -- Backfill somente de dados existentes, sem alterar nenhuma sessão/usuário.
 INSERT INTO public.attendance_checkin_snapshot(broker_id,broker_name,photo_url,updated_at)
 SELECT id,name,photo_url,now() FROM public.brokers WHERE active

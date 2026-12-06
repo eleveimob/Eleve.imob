@@ -57,8 +57,8 @@ BEGIN
 END;
 $$;
 
-REVOKE ALL ON FUNCTION public.create_capture_authorization_link(text) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION public.create_capture_authorization_link(text) TO authenticated;
+DO $g$ BEGIN IF to_regprocedure('public.create_capture_authorization_link(text)') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.create_capture_authorization_link(text) FROM PUBLIC'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.create_capture_authorization_link(text)') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.create_capture_authorization_link(text) TO authenticated'; END IF; END $g$;
 
 -- Return shape changes (drops property_value), so this must be dropped
 -- explicitly before being recreated — CREATE OR REPLACE cannot change a
@@ -84,8 +84,8 @@ AS $$
   WHERE l.id = _id;
 $$;
 
-REVOKE ALL ON FUNCTION public.get_public_capture_authorization_link(uuid) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION public.get_public_capture_authorization_link(uuid) TO anon, authenticated;
+DO $g$ BEGIN IF to_regprocedure('public.get_public_capture_authorization_link(uuid)') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.get_public_capture_authorization_link(uuid) FROM PUBLIC'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.get_public_capture_authorization_link(uuid)') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.get_public_capture_authorization_link(uuid) TO anon, authenticated'; END IF; END $g$;
 
 CREATE OR REPLACE FUNCTION public.submit_capture_authorization(
   _link_id uuid,
@@ -182,7 +182,7 @@ BEGIN
 END;
 $$;
 
-REVOKE ALL ON FUNCTION public.submit_capture_authorization(uuid, jsonb) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION public.submit_capture_authorization(uuid, jsonb) TO anon, authenticated;
+DO $g$ BEGIN IF to_regprocedure('public.submit_capture_authorization(uuid, jsonb)') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.submit_capture_authorization(uuid, jsonb) FROM PUBLIC'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.submit_capture_authorization(uuid, jsonb)') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.submit_capture_authorization(uuid, jsonb) TO anon, authenticated'; END IF; END $g$;
 
 SELECT 'CAPTURE AUTHORIZATION: VALOR DO IMOVEL AGORA E DEFINIDO PELO PROPRIETARIO' AS resultado;

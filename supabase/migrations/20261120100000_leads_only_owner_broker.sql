@@ -51,7 +51,7 @@ $function$;
 DO $do$
 DECLARE def text;
 BEGIN
-  def := pg_get_functiondef('public.distribute_nicole_lead(uuid,uuid,text,boolean)'::regprocedure);
+  def := pg_get_functiondef(to_regprocedure('public.distribute_nicole_lead(uuid,uuid,text,boolean)'));
   IF position('O lead já pertence a um corretor' IN def) = 0 THEN
     def := replace(def, 'IF old_owner IS NOT DISTINCT FROM _broker_id THEN',
       'IF old_owner IS NOT NULL THEN RAISE EXCEPTION ''O lead já pertence a um corretor e não pode ser movido pelo gestor.'' USING ERRCODE = ''42501''; END IF; IF old_owner IS NOT DISTINCT FROM _broker_id THEN');

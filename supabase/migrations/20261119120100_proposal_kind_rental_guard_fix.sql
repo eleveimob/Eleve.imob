@@ -42,4 +42,4 @@ BEGIN
   RETURN NEW;
 END;
 $$;
-REVOKE ALL ON FUNCTION public.proposal_link_mark_rental() FROM PUBLIC, anon, authenticated;
+DO $g$ BEGIN IF to_regprocedure('public.proposal_link_mark_rental()') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.proposal_link_mark_rental() FROM PUBLIC, anon, authenticated'; END IF; END $g$;

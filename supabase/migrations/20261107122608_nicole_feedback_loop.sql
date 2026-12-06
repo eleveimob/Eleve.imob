@@ -54,6 +54,6 @@ BEGIN
   GROUP BY 1
   ORDER BY 1;
 END $$;
-REVOKE ALL ON FUNCTION public.nicole_style_report(integer) FROM anon, PUBLIC;
-GRANT EXECUTE ON FUNCTION public.nicole_style_report(integer) TO authenticated;
+DO $g$ BEGIN IF to_regprocedure('public.nicole_style_report(integer)') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.nicole_style_report(integer) FROM anon, PUBLIC'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.nicole_style_report(integer)') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.nicole_style_report(integer) TO authenticated'; END IF; END $g$;
 NOTIFY pgrst, 'reload schema';

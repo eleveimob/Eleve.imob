@@ -49,8 +49,8 @@ BEGIN
 END;
 $$;
 
-REVOKE ALL ON FUNCTION public.auto_draw_attendance_if_due() FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION public.auto_draw_attendance_if_due() TO service_role;
+DO $g$ BEGIN IF to_regprocedure('public.auto_draw_attendance_if_due()') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.auto_draw_attendance_if_due() FROM PUBLIC'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.auto_draw_attendance_if_due()') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.auto_draw_attendance_if_due() TO service_role'; END IF; END $g$;
 
 DO $$
 BEGIN

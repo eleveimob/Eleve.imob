@@ -23,4 +23,4 @@ DROP TRIGGER IF EXISTS rentals_require_signed_contract ON public.rentals;
 CREATE TRIGGER rentals_require_signed_contract
 BEFORE INSERT OR UPDATE OF status ON public.rentals FOR EACH ROW
 EXECUTE FUNCTION public.rentals_require_signed_contract();
-REVOKE ALL ON FUNCTION public.rentals_require_signed_contract() FROM PUBLIC,anon,authenticated;
+DO $g$ BEGIN IF to_regprocedure('public.rentals_require_signed_contract()') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.rentals_require_signed_contract() FROM PUBLIC,anon,authenticated'; END IF; END $g$;

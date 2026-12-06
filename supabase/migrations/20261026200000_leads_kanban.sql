@@ -127,8 +127,8 @@ begin
   where source = _source;
 end;
 $$;
-revoke all on function public.set_lead_integration(text, text, text, boolean) from public, anon;
-grant execute on function public.set_lead_integration(text, text, text, boolean) to authenticated;
+DO $g$ BEGIN IF to_regprocedure('public.set_lead_integration(text, text, text, boolean)') IS NOT NULL THEN EXECUTE 'revoke all on function public.set_lead_integration(text, text, text, boolean) from public, anon'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.set_lead_integration(text, text, text, boolean)') IS NOT NULL THEN EXECUTE 'grant execute on function public.set_lead_integration(text, text, text, boolean) to authenticated'; END IF; END $g$;
 
 -- A tabela de integrações não expõe o hash do segredo para o navegador.
 revoke select on public.lead_integrations from authenticated;

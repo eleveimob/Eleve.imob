@@ -23,7 +23,7 @@ BEGIN
   RETURN NEW;
 END;
 $function$;
-REVOKE ALL ON FUNCTION public.set_coordinator_name_snapshot() FROM PUBLIC, anon, authenticated;
+DO $g$ BEGIN IF to_regprocedure('public.set_coordinator_name_snapshot()') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.set_coordinator_name_snapshot() FROM PUBLIC, anon, authenticated'; END IF; END $g$;
 
 DROP TRIGGER IF EXISTS set_capture_coordinator_name_snapshot ON public.property_captures;
 CREATE TRIGGER set_capture_coordinator_name_snapshot BEFORE INSERT OR UPDATE OF coordinator_broker_id ON public.property_captures FOR EACH ROW EXECUTE FUNCTION public.set_coordinator_name_snapshot();
@@ -61,7 +61,7 @@ BEGIN
   RETURN NEW;
 END;
 $function$;
-REVOKE ALL ON FUNCTION public.sale_inherit_capture_coordinator() FROM PUBLIC, anon, authenticated;
+DO $g$ BEGIN IF to_regprocedure('public.sale_inherit_capture_coordinator()') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.sale_inherit_capture_coordinator() FROM PUBLIC, anon, authenticated'; END IF; END $g$;
 DROP TRIGGER IF EXISTS a_sale_inherit_capture_coordinator ON public.sales;
 CREATE TRIGGER a_sale_inherit_capture_coordinator BEFORE INSERT OR UPDATE OF capture_id, coordinator_broker_id, coordinator_overridden, coordinator_override_reason ON public.sales FOR EACH ROW EXECUTE FUNCTION public.sale_inherit_capture_coordinator();
 

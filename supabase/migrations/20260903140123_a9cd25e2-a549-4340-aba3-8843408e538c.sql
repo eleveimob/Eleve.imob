@@ -1,2 +1,2 @@
-REVOKE ALL ON FUNCTION public.handle_new_user() FROM PUBLIC, anon, authenticated;
-REVOKE ALL ON FUNCTION public.has_role(uuid, public.app_role) FROM PUBLIC, anon;
+DO $g$ BEGIN IF to_regprocedure('public.handle_new_user()') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.handle_new_user() FROM PUBLIC, anon, authenticated'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.has_role(uuid, public.app_role)') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.has_role(uuid, public.app_role) FROM PUBLIC, anon'; END IF; END $g$;

@@ -122,8 +122,8 @@ BEGIN
 END;
 $function$;
 
-REVOKE ALL ON FUNCTION public.manager_roulette_stats(date, date) FROM PUBLIC, anon;
-GRANT EXECUTE ON FUNCTION public.manager_roulette_stats(date, date) TO authenticated;
+DO $g$ BEGIN IF to_regprocedure('public.manager_roulette_stats(date, date)') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.manager_roulette_stats(date, date) FROM PUBLIC, anon'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.manager_roulette_stats(date, date)') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.manager_roulette_stats(date, date) TO authenticated'; END IF; END $g$;
 
 /* ------------------------------------------------------------------------- 3. Relatório de atendimentos do plantão */
 
@@ -188,7 +188,7 @@ BEGIN
   RETURN NEW;
 END;
 $function$;
-REVOKE ALL ON FUNCTION public.duty_report_guard() FROM PUBLIC, anon, authenticated;
+DO $g$ BEGIN IF to_regprocedure('public.duty_report_guard()') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.duty_report_guard() FROM PUBLIC, anon, authenticated'; END IF; END $g$;
 DROP TRIGGER IF EXISTS duty_report_guard ON public.duty_attendance_reports;
 CREATE TRIGGER duty_report_guard BEFORE INSERT OR UPDATE ON public.duty_attendance_reports FOR EACH ROW EXECUTE FUNCTION public.duty_report_guard();
 
@@ -210,7 +210,7 @@ BEGIN
   RETURN NEW;
 END;
 $function$;
-REVOKE ALL ON FUNCTION public.duty_entry_guard() FROM PUBLIC, anon, authenticated;
+DO $g$ BEGIN IF to_regprocedure('public.duty_entry_guard()') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.duty_entry_guard() FROM PUBLIC, anon, authenticated'; END IF; END $g$;
 DROP TRIGGER IF EXISTS duty_entry_guard ON public.duty_attendance_entries;
 CREATE TRIGGER duty_entry_guard BEFORE INSERT OR UPDATE ON public.duty_attendance_entries FOR EACH ROW EXECUTE FUNCTION public.duty_entry_guard();
 
@@ -340,6 +340,6 @@ BEGIN
 END;
 $function$;
 
-REVOKE ALL ON FUNCTION public.manager_duty_overview(date, date) FROM PUBLIC, anon;
-GRANT EXECUTE ON FUNCTION public.manager_duty_overview(date, date) TO authenticated;
+DO $g$ BEGIN IF to_regprocedure('public.manager_duty_overview(date, date)') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.manager_duty_overview(date, date) FROM PUBLIC, anon'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.manager_duty_overview(date, date)') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.manager_duty_overview(date, date) TO authenticated'; END IF; END $g$;
 NOTIFY pgrst, 'reload schema';

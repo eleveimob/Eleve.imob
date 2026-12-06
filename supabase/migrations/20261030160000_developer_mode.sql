@@ -46,15 +46,15 @@ RETURNS boolean LANGUAGE sql STABLE SECURITY DEFINER SET search_path = '' AS $$
     WHERE d.user_id = (SELECT auth.uid()) AND d.mode_on AND p.approved IS TRUE AND p.access_status = 'approved'
   ), false);
 $$;
-REVOKE ALL ON FUNCTION public.is_developer_mode() FROM PUBLIC, anon;
-GRANT EXECUTE ON FUNCTION public.is_developer_mode() TO authenticated;
+DO $g$ BEGIN IF to_regprocedure('public.is_developer_mode()') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.is_developer_mode() FROM PUBLIC, anon'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.is_developer_mode()') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.is_developer_mode() TO authenticated'; END IF; END $g$;
 
 CREATE OR REPLACE FUNCTION public.my_developer_access()
 RETURNS jsonb LANGUAGE sql STABLE SECURITY DEFINER SET search_path = '' AS $$
   SELECT coalesce((SELECT jsonb_build_object('enabled', true, 'mode', d.mode_on, 'base_admin', d.base_admin) FROM public.developer_access d WHERE d.user_id = (SELECT auth.uid())), jsonb_build_object('enabled', false, 'mode', false, 'base_admin', false));
 $$;
-REVOKE ALL ON FUNCTION public.my_developer_access() FROM PUBLIC, anon;
-GRANT EXECUTE ON FUNCTION public.my_developer_access() TO authenticated;
+DO $g$ BEGIN IF to_regprocedure('public.my_developer_access()') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.my_developer_access() FROM PUBLIC, anon'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.my_developer_access()') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.my_developer_access() TO authenticated'; END IF; END $g$;
 
 -- Liga/desliga o modo (só a própria conta, e só se for de desenvolvedor). Ligar concede o papel de gestor; desligar o retira de quem não é gestor de base.
 CREATE OR REPLACE FUNCTION public.set_developer_mode(_on boolean)
@@ -81,8 +81,8 @@ BEGIN
   RETURN jsonb_build_object('enabled', true, 'mode', _on, 'base_admin', dev.base_admin);
 END;
 $$;
-REVOKE ALL ON FUNCTION public.set_developer_mode(boolean) FROM PUBLIC, anon;
-GRANT EXECUTE ON FUNCTION public.set_developer_mode(boolean) TO authenticated;
+DO $g$ BEGIN IF to_regprocedure('public.set_developer_mode(boolean)') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.set_developer_mode(boolean) FROM PUBLIC, anon'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.set_developer_mode(boolean)') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.set_developer_mode(boolean) TO authenticated'; END IF; END $g$;
 
 -- 100% dos dados: tabelas "só do dono" (que nem o gestor lê) também abrem para o modo desenvolvedor.
 DO $$

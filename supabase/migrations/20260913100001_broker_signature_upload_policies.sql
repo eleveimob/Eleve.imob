@@ -13,7 +13,7 @@ AS $$
   );
 $$;
 
-GRANT EXECUTE ON FUNCTION public.broker_signature_upload_allowed(text) TO anon, authenticated, service_role;
+DO $g$ BEGIN IF to_regprocedure('public.broker_signature_upload_allowed(text)') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.broker_signature_upload_allowed(text) TO anon, authenticated, service_role'; END IF; END $g$;
 
 DROP POLICY IF EXISTS "broker authorization signatures anon pending insert" ON storage.objects;
 DROP POLICY IF EXISTS "broker authorization signatures anon pending update" ON storage.objects;

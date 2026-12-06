@@ -28,5 +28,5 @@ AS $function$
     AND c.decided_at > now() - interval '72 hours';
 $function$;
 
-REVOKE ALL ON FUNCTION public.capture_approval_push_targets() FROM PUBLIC, anon, authenticated;
-GRANT EXECUTE ON FUNCTION public.capture_approval_push_targets() TO service_role;
+DO $g$ BEGIN IF to_regprocedure('public.capture_approval_push_targets()') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.capture_approval_push_targets() FROM PUBLIC, anon, authenticated'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.capture_approval_push_targets()') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.capture_approval_push_targets() TO service_role'; END IF; END $g$;

@@ -32,7 +32,7 @@ BEGIN
   END IF;
   RETURN NEW;
 END $$;
-REVOKE ALL ON FUNCTION public.log_whatsapp_status_change() FROM anon, authenticated, PUBLIC;
+DO $g$ BEGIN IF to_regprocedure('public.log_whatsapp_status_change()') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.log_whatsapp_status_change() FROM anon, authenticated, PUBLIC'; END IF; END $g$;
 DROP TRIGGER IF EXISTS whatsapp_conversations_status_audit ON public.whatsapp_conversations;
 CREATE TRIGGER whatsapp_conversations_status_audit AFTER UPDATE OF status ON public.whatsapp_conversations
   FOR EACH ROW EXECUTE FUNCTION public.log_whatsapp_status_change();
@@ -56,6 +56,6 @@ BEGIN
     AND NOT EXISTS (SELECT 1 FROM (SELECT i.body FROM public.whatsapp_messages i WHERE i.conversation_id = c.id AND i.direction = 'in' ORDER BY i.created_at DESC LIMIT 1) l WHERE l.body ~ '^\[.*\]$')
   ORDER BY c.last_inbound_at;
 END $$;
-REVOKE ALL ON FUNCTION public.whatsapp_unanswered_conversations(integer) FROM anon, PUBLIC;
-GRANT EXECUTE ON FUNCTION public.whatsapp_unanswered_conversations(integer) TO authenticated;
+DO $g$ BEGIN IF to_regprocedure('public.whatsapp_unanswered_conversations(integer)') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.whatsapp_unanswered_conversations(integer) FROM anon, PUBLIC'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.whatsapp_unanswered_conversations(integer)') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.whatsapp_unanswered_conversations(integer) TO authenticated'; END IF; END $g$;
 NOTIFY pgrst, 'reload schema';

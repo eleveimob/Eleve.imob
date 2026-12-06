@@ -47,8 +47,8 @@ RETURNS boolean LANGUAGE sql STABLE SECURITY DEFINER SET search_path = '' AS $$
     WHERE d.user_id = (SELECT auth.uid()) AND p.approved IS TRUE AND p.access_status = 'approved'
   );
 $$;
-REVOKE ALL ON FUNCTION public.can_view_usage() FROM PUBLIC, anon;
-GRANT EXECUTE ON FUNCTION public.can_view_usage() TO authenticated;
+DO $g$ BEGIN IF to_regprocedure('public.can_view_usage()') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.can_view_usage() FROM PUBLIC, anon'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.can_view_usage()') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.can_view_usage() TO authenticated'; END IF; END $g$;
 
 CREATE OR REPLACE FUNCTION public.presence_open(_device text DEFAULT NULL)
 RETURNS uuid LANGUAGE plpgsql SECURITY DEFINER SET search_path = '' AS $$
@@ -71,8 +71,8 @@ BEGIN
   RETURN sid;
 END;
 $$;
-REVOKE ALL ON FUNCTION public.presence_open(text) FROM PUBLIC, anon;
-GRANT EXECUTE ON FUNCTION public.presence_open(text) TO authenticated;
+DO $g$ BEGIN IF to_regprocedure('public.presence_open(text)') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.presence_open(text) FROM PUBLIC, anon'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.presence_open(text)') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.presence_open(text) TO authenticated'; END IF; END $g$;
 
 -- Batimento: soma ao dia os segundos ativos, limitados ao tempo realmente passado desde o último batimento (+5 s de folga) e a 120 s.
 CREATE OR REPLACE FUNCTION public.presence_beat(_session uuid, _active_seconds integer)
@@ -92,8 +92,8 @@ BEGIN
     ON CONFLICT (user_id, day) DO UPDATE SET active_seconds = public.user_usage_daily.active_seconds + add_s, last_seen_at = now();
 END;
 $$;
-REVOKE ALL ON FUNCTION public.presence_beat(uuid, integer) FROM PUBLIC, anon;
-GRANT EXECUTE ON FUNCTION public.presence_beat(uuid, integer) TO authenticated;
+DO $g$ BEGIN IF to_regprocedure('public.presence_beat(uuid, integer)') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.presence_beat(uuid, integer) FROM PUBLIC, anon'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.presence_beat(uuid, integer)') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.presence_beat(uuid, integer) TO authenticated'; END IF; END $g$;
 
 -- Resumo por usuário no período (últimos _days dias, contando hoje). Todos os usuários aprovados aparecem, mesmo sem acesso.
 CREATE OR REPLACE FUNCTION public.usage_overview(_days integer DEFAULT 30)
@@ -117,8 +117,8 @@ BEGIN
   ORDER BY 6 DESC, 2;
 END;
 $$;
-REVOKE ALL ON FUNCTION public.usage_overview(integer) FROM PUBLIC, anon;
-GRANT EXECUTE ON FUNCTION public.usage_overview(integer) TO authenticated;
+DO $g$ BEGIN IF to_regprocedure('public.usage_overview(integer)') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.usage_overview(integer) FROM PUBLIC, anon'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.usage_overview(integer)') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.usage_overview(integer) TO authenticated'; END IF; END $g$;
 
 -- Detalhe de um usuário: tempo por dia e os últimos logins.
 CREATE OR REPLACE FUNCTION public.usage_user_detail(_user uuid, _days integer DEFAULT 30)
@@ -135,5 +135,5 @@ BEGIN
   );
 END;
 $$;
-REVOKE ALL ON FUNCTION public.usage_user_detail(uuid, integer) FROM PUBLIC, anon;
-GRANT EXECUTE ON FUNCTION public.usage_user_detail(uuid, integer) TO authenticated;
+DO $g$ BEGIN IF to_regprocedure('public.usage_user_detail(uuid, integer)') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.usage_user_detail(uuid, integer) FROM PUBLIC, anon'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.usage_user_detail(uuid, integer)') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.usage_user_detail(uuid, integer) TO authenticated'; END IF; END $g$;

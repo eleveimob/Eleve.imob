@@ -268,6 +268,6 @@ REVOKE ALL ON FUNCTION public.esign_store_final(uuid, text, text), public.esign_
   public.esign_attention_list() FROM PUBLIC, anon;
 GRANT EXECUTE ON FUNCTION public.esign_store_final(uuid, text, text), public.esign_delete_document(uuid), public.esign_extend_deadline(uuid, timestamptz),
   public.esign_attention_list() TO authenticated;
-REVOKE ALL ON FUNCTION public.esign_signature_level(uuid) FROM PUBLIC, anon, authenticated;
+DO $g$ BEGIN IF to_regprocedure('public.esign_signature_level(uuid)') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.esign_signature_level(uuid) FROM PUBLIC, anon, authenticated'; END IF; END $g$;
 REVOKE ALL ON FUNCTION public.esign_verify(text), public.esign_verify_hash(text), public.esign_unlock(text, text, text) FROM PUBLIC;
 GRANT EXECUTE ON FUNCTION public.esign_verify(text), public.esign_verify_hash(text), public.esign_unlock(text, text, text) TO anon, authenticated;

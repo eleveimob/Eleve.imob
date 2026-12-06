@@ -102,5 +102,5 @@ begin
    'computed_at',now()
  );
 end $$;
-revoke all on function public.preview_ranking_prize(integer,integer,text) from public,anon;
-grant execute on function public.preview_ranking_prize(integer,integer,text) to authenticated;
+DO $g$ BEGIN IF to_regprocedure('public.preview_ranking_prize(integer,integer,text)') IS NOT NULL THEN EXECUTE 'revoke all on function public.preview_ranking_prize(integer,integer,text) from public,anon'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.preview_ranking_prize(integer,integer,text)') IS NOT NULL THEN EXECUTE 'grant execute on function public.preview_ranking_prize(integer,integer,text) to authenticated'; END IF; END $g$;

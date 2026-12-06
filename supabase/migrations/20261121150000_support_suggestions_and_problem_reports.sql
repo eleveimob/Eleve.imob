@@ -8,8 +8,8 @@ RETURNS boolean LANGUAGE sql STABLE SECURITY DEFINER SET search_path = '' AS $$
     WHERE d.user_id = _user_id AND _user_id = (SELECT auth.uid()) AND p.approved IS TRUE AND p.access_status = 'approved'
   ), false);
 $$;
-REVOKE ALL ON FUNCTION public.is_developer_account(uuid) FROM PUBLIC, anon;
-GRANT EXECUTE ON FUNCTION public.is_developer_account(uuid) TO authenticated;
+DO $g$ BEGIN IF to_regprocedure('public.is_developer_account(uuid)') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.is_developer_account(uuid) FROM PUBLIC, anon'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.is_developer_account(uuid)') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.is_developer_account(uuid) TO authenticated'; END IF; END $g$;
 
 CREATE TABLE IF NOT EXISTS public.support_suggestions (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),

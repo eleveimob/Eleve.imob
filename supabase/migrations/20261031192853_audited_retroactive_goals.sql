@@ -107,5 +107,5 @@ BEGIN
 END;
 $function$
 ;
-REVOKE ALL ON FUNCTION public.update_retroactive_goal(boolean,uuid,integer,integer,integer,numeric,text) FROM PUBLIC, anon;
-GRANT EXECUTE ON FUNCTION public.update_retroactive_goal(boolean,uuid,integer,integer,integer,numeric,text) TO authenticated;
+DO $g$ BEGIN IF to_regprocedure('public.update_retroactive_goal(boolean,uuid,integer,integer,integer,numeric,text)') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.update_retroactive_goal(boolean,uuid,integer,integer,integer,numeric,text) FROM PUBLIC, anon'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.update_retroactive_goal(boolean,uuid,integer,integer,integer,numeric,text)') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.update_retroactive_goal(boolean,uuid,integer,integer,integer,numeric,text) TO authenticated'; END IF; END $g$;

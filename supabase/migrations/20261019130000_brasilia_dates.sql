@@ -83,8 +83,8 @@ BEGIN
 END;
 $$;
 
-REVOKE ALL ON FUNCTION public._generate_attendance_order_core(uuid[], uuid) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION public._generate_attendance_order_core(uuid[], uuid) TO service_role;
+DO $g$ BEGIN IF to_regprocedure('public._generate_attendance_order_core(uuid[], uuid)') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public._generate_attendance_order_core(uuid[], uuid) FROM PUBLIC'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public._generate_attendance_order_core(uuid[], uuid)') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public._generate_attendance_order_core(uuid[], uuid) TO service_role'; END IF; END $g$;
 
 -- Padrões de data das tabelas também em Brasília.
 ALTER TABLE public.attendance_days ALTER COLUMN attendance_date SET DEFAULT ((now() AT TIME ZONE 'America/Sao_Paulo')::date);

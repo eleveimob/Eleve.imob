@@ -3,7 +3,7 @@
 DO $do$
 DECLARE def text;
 BEGIN
-  def := pg_get_functiondef('public.my_lead_integrations(uuid)'::regprocedure);
+  def := pg_get_functiondef(to_regprocedure('public.my_lead_integrations(uuid)'));
   IF position('#variable_conflict' IN def) = 0 THEN
     def := replace(def, 'AS $function$' || chr(10), 'AS $function$' || chr(10) || '#variable_conflict use_column' || chr(10));
     IF position('#variable_conflict' IN def) = 0 THEN

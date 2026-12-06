@@ -110,5 +110,5 @@ begin
  where document_id=_document_id;
  return jsonb_build_object('status','reviewed','linked_id',v_linked,'target_type',v_scan.target_type);
 end $$;
-revoke all on function public.confirm_lead_document_review(uuid,jsonb) from public,anon;
-grant execute on function public.confirm_lead_document_review(uuid,jsonb) to authenticated;
+DO $g$ BEGIN IF to_regprocedure('public.confirm_lead_document_review(uuid,jsonb)') IS NOT NULL THEN EXECUTE 'revoke all on function public.confirm_lead_document_review(uuid,jsonb) from public,anon'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.confirm_lead_document_review(uuid,jsonb)') IS NOT NULL THEN EXECUTE 'grant execute on function public.confirm_lead_document_review(uuid,jsonb) to authenticated'; END IF; END $g$;

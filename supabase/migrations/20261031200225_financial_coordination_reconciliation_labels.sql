@@ -22,5 +22,5 @@ alter table public.financial_payments drop constraint if exists financial_paymen
 alter table public.financial_payments add constraint financial_payments_full_commission_reconcile check (
  abs(coalesce(seller_amount,0)+coalesce(seller_amount_2,0)+coalesce(captor_amount,0)+coalesce(captor_amount_2,0)+coalesce(manager_amount,0)+coalesce(coordination_amount,0)+coalesce(company_net_amount,0)-brokerage_commission_amount) <= 0.01
 );
-revoke all on function public.my_financial_results(integer,integer) from public,anon;
-grant execute on function public.my_financial_results(integer,integer) to authenticated;
+DO $g$ BEGIN IF to_regprocedure('public.my_financial_results(integer,integer)') IS NOT NULL THEN EXECUTE 'revoke all on function public.my_financial_results(integer,integer) from public,anon'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.my_financial_results(integer,integer)') IS NOT NULL THEN EXECUTE 'grant execute on function public.my_financial_results(integer,integer) to authenticated'; END IF; END $g$;

@@ -37,5 +37,5 @@ AS $function$
     );
 $function$;
 
-REVOKE ALL ON FUNCTION public.duty_unreported_for_day(date) FROM PUBLIC, anon, authenticated;
-GRANT EXECUTE ON FUNCTION public.duty_unreported_for_day(date) TO service_role;
+DO $g$ BEGIN IF to_regprocedure('public.duty_unreported_for_day(date)') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.duty_unreported_for_day(date) FROM PUBLIC, anon, authenticated'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.duty_unreported_for_day(date)') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.duty_unreported_for_day(date) TO service_role'; END IF; END $g$;

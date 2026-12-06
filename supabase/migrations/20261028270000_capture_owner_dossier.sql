@@ -4,7 +4,7 @@
 -- captação. Imóvel sem autorização assinada não tem esta ficha.
 
 -- Chave de PII no Vault (gerada uma vez; nunca sai do banco em texto).
-SELECT vault.create_secret(encode(gen_random_bytes(32), 'hex'), 'owner_pii_key', 'Chave de CPF/RG dos proprietários — ficha da captação')
+SELECT vault.create_secret(encode(extensions.gen_random_bytes(32), 'hex'), 'owner_pii_key', 'Chave de CPF/RG dos proprietários — ficha da captação')
 WHERE NOT EXISTS (SELECT 1 FROM vault.secrets WHERE name = 'owner_pii_key');
 
 -- Checklist da venda reaproveita a página Certidões: a captação aponta para um dossiê.
@@ -79,8 +79,8 @@ AS $$
       )
   );
 $$;
-REVOKE ALL ON FUNCTION public.can_access_capture_owner(uuid) FROM PUBLIC, anon;
-GRANT EXECUTE ON FUNCTION public.can_access_capture_owner(uuid) TO authenticated, service_role;
+DO $g$ BEGIN IF to_regprocedure('public.can_access_capture_owner(uuid)') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.can_access_capture_owner(uuid) FROM PUBLIC, anon'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.can_access_capture_owner(uuid)') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.can_access_capture_owner(uuid) TO authenticated, service_role'; END IF; END $g$;
 
 -- Grava a ficha do proprietário, cifrando CPF e RG com a chave do Vault.
 CREATE OR REPLACE FUNCTION public.save_capture_owner_private(
@@ -111,8 +111,8 @@ BEGIN
   INSERT INTO public.capture_owner_access_log (capture_id, action) VALUES (_capture_id, 'save_owner_private');
 END;
 $$;
-REVOKE ALL ON FUNCTION public.save_capture_owner_private(uuid,text,text,text,text,text,text,date) FROM PUBLIC, anon;
-GRANT EXECUTE ON FUNCTION public.save_capture_owner_private(uuid,text,text,text,text,text,text,date) TO authenticated, service_role;
+DO $g$ BEGIN IF to_regprocedure('public.save_capture_owner_private(uuid,text,text,text,text,text,text,date)') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.save_capture_owner_private(uuid,text,text,text,text,text,text,date) FROM PUBLIC, anon'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.save_capture_owner_private(uuid,text,text,text,text,text,text,date)') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.save_capture_owner_private(uuid,text,text,text,text,text,text,date) TO authenticated, service_role'; END IF; END $g$;
 
 -- Lê a ficha já decifrada (e registra o acesso). Só para quem tem permissão.
 CREATE OR REPLACE FUNCTION public.get_capture_owner_private(_capture_id uuid)
@@ -133,8 +133,8 @@ BEGIN
     FROM public.capture_owner_private p WHERE p.capture_id = _capture_id;
 END;
 $$;
-REVOKE ALL ON FUNCTION public.get_capture_owner_private(uuid) FROM PUBLIC, anon;
-GRANT EXECUTE ON FUNCTION public.get_capture_owner_private(uuid) TO authenticated, service_role;
+DO $g$ BEGIN IF to_regprocedure('public.get_capture_owner_private(uuid)') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.get_capture_owner_private(uuid) FROM PUBLIC, anon'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.get_capture_owner_private(uuid)') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.get_capture_owner_private(uuid) TO authenticated, service_role'; END IF; END $g$;
 
 -- Registra o acesso a um documento (chamado quando o link de download é gerado).
 CREATE OR REPLACE FUNCTION public.log_capture_owner_file_access(_file_id uuid)
@@ -150,8 +150,8 @@ BEGIN
   INSERT INTO public.capture_owner_access_log (capture_id, file_id, action) VALUES (_capture, _file_id, 'open_document');
 END;
 $$;
-REVOKE ALL ON FUNCTION public.log_capture_owner_file_access(uuid) FROM PUBLIC, anon;
-GRANT EXECUTE ON FUNCTION public.log_capture_owner_file_access(uuid) TO authenticated, service_role;
+DO $g$ BEGIN IF to_regprocedure('public.log_capture_owner_file_access(uuid)') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.log_capture_owner_file_access(uuid) FROM PUBLIC, anon'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.log_capture_owner_file_access(uuid)') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.log_capture_owner_file_access(uuid) TO authenticated, service_role'; END IF; END $g$;
 
 ALTER TABLE public.capture_owner_private ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.capture_owner_files ENABLE ROW LEVEL SECURITY;

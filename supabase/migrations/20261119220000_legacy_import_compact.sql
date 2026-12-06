@@ -68,8 +68,8 @@ BEGIN
     'meta', coalesce(_d->'meta', '{}'::jsonb));
   RETURN rows;
 END $$;
-REVOKE ALL ON FUNCTION public.legacy_decode(jsonb) FROM PUBLIC, anon, authenticated;
-GRANT EXECUTE ON FUNCTION public.legacy_decode(jsonb) TO service_role;
+DO $g$ BEGIN IF to_regprocedure('public.legacy_decode(jsonb)') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.legacy_decode(jsonb) FROM PUBLIC, anon, authenticated'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.legacy_decode(jsonb)') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.legacy_decode(jsonb) TO service_role'; END IF; END $g$;
 
 -- Histórico: descobre se o lead virou lead (linha do tempo), venda ou locação (preservado nos registros da importação, com o dono certo).
 CREATE OR REPLACE FUNCTION public.legacy_imp_history(_batch uuid, r jsonb)
@@ -103,12 +103,12 @@ BEGIN
   PERFORM public.legacy_map_put('history', lid, target, _batch, 'inserted', h, NULL);
   RETURN jsonb_build_object('action', 'inserted');
 END $$;
-REVOKE ALL ON FUNCTION public.legacy_imp_history(uuid, jsonb) FROM PUBLIC, anon, authenticated;
-GRANT EXECUTE ON FUNCTION public.legacy_imp_history(uuid, jsonb) TO service_role;
+DO $g$ BEGIN IF to_regprocedure('public.legacy_imp_history(uuid, jsonb)') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.legacy_imp_history(uuid, jsonb) FROM PUBLIC, anon, authenticated'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.legacy_imp_history(uuid, jsonb)') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.legacy_imp_history(uuid, jsonb) TO service_role'; END IF; END $g$;
 
 CREATE OR REPLACE FUNCTION public.legacy_import_apply_c(_batch uuid, _d jsonb, _rehearse boolean DEFAULT false)
 RETURNS jsonb LANGUAGE sql SECURITY DEFINER SET search_path = '' AS $$
   SELECT public.legacy_import_apply(_batch, public.legacy_decode(_d), _rehearse)
 $$;
-REVOKE ALL ON FUNCTION public.legacy_import_apply_c(uuid, jsonb, boolean) FROM PUBLIC, anon, authenticated;
-GRANT EXECUTE ON FUNCTION public.legacy_import_apply_c(uuid, jsonb, boolean) TO service_role;
+DO $g$ BEGIN IF to_regprocedure('public.legacy_import_apply_c(uuid, jsonb, boolean)') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.legacy_import_apply_c(uuid, jsonb, boolean) FROM PUBLIC, anon, authenticated'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.legacy_import_apply_c(uuid, jsonb, boolean)') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.legacy_import_apply_c(uuid, jsonb, boolean) TO service_role'; END IF; END $g$;

@@ -82,8 +82,8 @@ AS $function$
       AND _name = l.broker_id::text || '/link-' || l.short_code || '.png'
   );
 $function$;
-REVOKE ALL ON FUNCTION public.broker_signature_link_allows_path(text) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION public.broker_signature_link_allows_path(text) TO anon, authenticated;
+DO $g$ BEGIN IF to_regprocedure('public.broker_signature_link_allows_path(text)') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.broker_signature_link_allows_path(text) FROM PUBLIC'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.broker_signature_link_allows_path(text)') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.broker_signature_link_allows_path(text) TO anon, authenticated'; END IF; END $g$;
 
 DROP POLICY IF EXISTS "eleve_broker_signature_link_insert" ON storage.objects;
 CREATE POLICY "eleve_broker_signature_link_insert" ON storage.objects FOR INSERT TO anon, authenticated
@@ -146,5 +146,5 @@ BEGIN
 END;
 $function$;
 
-REVOKE ALL ON FUNCTION public.submit_broker_signature_link(text) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION public.submit_broker_signature_link(text) TO anon, authenticated;
+DO $g$ BEGIN IF to_regprocedure('public.submit_broker_signature_link(text)') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.submit_broker_signature_link(text) FROM PUBLIC'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.submit_broker_signature_link(text)') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.submit_broker_signature_link(text) TO anon, authenticated'; END IF; END $g$;

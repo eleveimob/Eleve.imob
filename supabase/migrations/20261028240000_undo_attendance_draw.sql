@@ -57,8 +57,8 @@ BEGIN
   UPDATE public.attendance_days SET drawn_at = NULL WHERE id = target.id;
 END;
 $$;
-REVOKE ALL ON FUNCTION public.undo_attendance_draw() FROM PUBLIC, anon;
-GRANT EXECUTE ON FUNCTION public.undo_attendance_draw() TO authenticated, service_role;
+DO $g$ BEGIN IF to_regprocedure('public.undo_attendance_draw()') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.undo_attendance_draw() FROM PUBLIC, anon'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.undo_attendance_draw()') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.undo_attendance_draw() TO authenticated, service_role'; END IF; END $g$;
 
 CREATE OR REPLACE FUNCTION public.auto_draw_attendance_if_due()
  RETURNS void

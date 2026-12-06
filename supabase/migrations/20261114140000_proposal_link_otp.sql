@@ -55,8 +55,8 @@ BEGIN
   RETURN jsonb_build_object('ok', true, 'otp_id', otp_id, 'otp', otp, 'masked', public.proposal_link_mask_destination(_channel, dest), 'expires_at', now() + interval '10 minutes');
 END;
 $$;
-REVOKE ALL ON FUNCTION public.proposal_link_otp_issue(text, text, text, text, text, text, text) FROM PUBLIC, anon, authenticated;
-GRANT EXECUTE ON FUNCTION public.proposal_link_otp_issue(text, text, text, text, text, text, text) TO service_role;
+DO $g$ BEGIN IF to_regprocedure('public.proposal_link_otp_issue(text, text, text, text, text, text, text)') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.proposal_link_otp_issue(text, text, text, text, text, text, text) FROM PUBLIC, anon, authenticated'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.proposal_link_otp_issue(text, text, text, text, text, text, text)') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.proposal_link_otp_issue(text, text, text, text, text, text, text) TO service_role'; END IF; END $g$;
 
 -- Confere o código digitado. 5 erros invalidam aquele código.
 CREATE OR REPLACE FUNCTION public.proposal_link_otp_verify(_token text, _cpf text, _code text, _otp_id uuid, _otp text, _ip text, _agent text)
@@ -81,8 +81,8 @@ BEGIN
   RETURN jsonb_build_object('ok', true, 'channel', o.channel, 'masked', o.destination_masked, 'verified_at', now());
 END;
 $$;
-REVOKE ALL ON FUNCTION public.proposal_link_otp_verify(text, text, text, uuid, text, text, text) FROM PUBLIC, anon, authenticated;
-GRANT EXECUTE ON FUNCTION public.proposal_link_otp_verify(text, text, text, uuid, text, text, text) TO service_role;
+DO $g$ BEGIN IF to_regprocedure('public.proposal_link_otp_verify(text, text, text, uuid, text, text, text)') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.proposal_link_otp_verify(text, text, text, uuid, text, text, text) FROM PUBLIC, anon, authenticated'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.proposal_link_otp_verify(text, text, text, uuid, text, text, text)') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.proposal_link_otp_verify(text, text, text, uuid, text, text, text) TO service_role'; END IF; END $g$;
 
 -- Situação da confirmação (sem consumir), usada pela Edge Function antes de montar o PDF. Devolve só o que vai no comprovante.
 CREATE OR REPLACE FUNCTION public.proposal_link_otp_status(_link_id uuid, _otp_id uuid, _email text, _phone text)
@@ -97,8 +97,8 @@ BEGIN
   RETURN jsonb_build_object('ok', true, 'channel', o.channel, 'masked', o.destination_masked, 'verified_at', o.verified_at);
 END;
 $$;
-REVOKE ALL ON FUNCTION public.proposal_link_otp_status(uuid, uuid, text, text) FROM PUBLIC, anon, authenticated;
-GRANT EXECUTE ON FUNCTION public.proposal_link_otp_status(uuid, uuid, text, text) TO service_role;
+DO $g$ BEGIN IF to_regprocedure('public.proposal_link_otp_status(uuid, uuid, text, text)') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.proposal_link_otp_status(uuid, uuid, text, text) FROM PUBLIC, anon, authenticated'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.proposal_link_otp_status(uuid, uuid, text, text)') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.proposal_link_otp_status(uuid, uuid, text, text) TO service_role'; END IF; END $g$;
 
 -- proposal_link_finish passa a receber o código confirmado (opcional): com ele a assinatura é gravada como AVANÇADA; sem ele, como simples.
 DROP FUNCTION IF EXISTS public.proposal_link_finish(text, text, text, jsonb, text, text, text, text, text, text, text, text, text, timestamptz);
@@ -168,5 +168,5 @@ BEGIN
                             'lead_id', l.lead_id, 'lead_document_path', CASE WHEN lead_moved THEN lead_path END, 'signature_level', sig_level);
 END;
 $$;
-REVOKE ALL ON FUNCTION public.proposal_link_finish(text, text, text, jsonb, text, text, text, text, text, text, text, text, text, timestamptz, uuid) FROM PUBLIC, anon, authenticated;
-GRANT EXECUTE ON FUNCTION public.proposal_link_finish(text, text, text, jsonb, text, text, text, text, text, text, text, text, text, timestamptz, uuid) TO service_role;
+DO $g$ BEGIN IF to_regprocedure('public.proposal_link_finish(text, text, text, jsonb, text, text, text, text, text, text, text, text, text, timestamptz, uuid)') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.proposal_link_finish(text, text, text, jsonb, text, text, text, text, text, text, text, text, text, timestamptz, uuid) FROM PUBLIC, anon, authenticated'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.proposal_link_finish(text, text, text, jsonb, text, text, text, text, text, text, text, text, text, timestamptz, uuid)') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.proposal_link_finish(text, text, text, jsonb, text, text, text, text, text, text, text, text, text, timestamptz, uuid) TO service_role'; END IF; END $g$;

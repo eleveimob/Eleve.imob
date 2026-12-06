@@ -45,5 +45,5 @@ BEGIN
   RETURN out;
 END;
 $$;
-REVOKE ALL ON FUNCTION public.proposal_link_clean_form(jsonb) FROM PUBLIC, anon, authenticated;
-GRANT EXECUTE ON FUNCTION public.proposal_link_clean_form(jsonb) TO service_role;
+DO $g$ BEGIN IF to_regprocedure('public.proposal_link_clean_form(jsonb)') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.proposal_link_clean_form(jsonb) FROM PUBLIC, anon, authenticated'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.proposal_link_clean_form(jsonb)') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.proposal_link_clean_form(jsonb) TO service_role'; END IF; END $g$;

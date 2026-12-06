@@ -62,14 +62,14 @@ AS $function$
   );
 $function$;
 
-REVOKE ALL ON FUNCTION public.eleve_is_gestor() FROM PUBLIC, anon;
-REVOKE ALL ON FUNCTION public.eleve_my_broker_id() FROM PUBLIC, anon;
-REVOKE ALL ON FUNCTION public.eleve_manages_broker(uuid) FROM PUBLIC, anon;
-REVOKE ALL ON FUNCTION public.eleve_manages_team(uuid) FROM PUBLIC, anon;
-GRANT EXECUTE ON FUNCTION public.eleve_is_gestor() TO authenticated;
-GRANT EXECUTE ON FUNCTION public.eleve_my_broker_id() TO authenticated;
-GRANT EXECUTE ON FUNCTION public.eleve_manages_broker(uuid) TO authenticated;
-GRANT EXECUTE ON FUNCTION public.eleve_manages_team(uuid) TO authenticated;
+DO $g$ BEGIN IF to_regprocedure('public.eleve_is_gestor()') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.eleve_is_gestor() FROM PUBLIC, anon'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.eleve_my_broker_id()') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.eleve_my_broker_id() FROM PUBLIC, anon'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.eleve_manages_broker(uuid)') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.eleve_manages_broker(uuid) FROM PUBLIC, anon'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.eleve_manages_team(uuid)') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.eleve_manages_team(uuid) FROM PUBLIC, anon'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.eleve_is_gestor()') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.eleve_is_gestor() TO authenticated'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.eleve_my_broker_id()') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.eleve_my_broker_id() TO authenticated'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.eleve_manages_broker(uuid)') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.eleve_manages_broker(uuid) TO authenticated'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.eleve_manages_team(uuid)') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.eleve_manages_team(uuid) TO authenticated'; END IF; END $g$;
 
 DROP POLICY IF EXISTS "eleve_gestor_teams_all" ON public.management_teams;
 CREATE POLICY "eleve_gestor_teams_all" ON public.management_teams FOR ALL TO authenticated
@@ -161,9 +161,9 @@ AS $function$
   ORDER BY e.draw_order NULLS LAST, b.name;
 $function$;
 
-REVOKE ALL ON FUNCTION public.manager_team_overview(integer, integer) FROM PUBLIC, anon;
-REVOKE ALL ON FUNCTION public.manager_broker_detail(uuid, integer, integer) FROM PUBLIC, anon;
-REVOKE ALL ON FUNCTION public.manager_team_attendance(date) FROM PUBLIC, anon;
-GRANT EXECUTE ON FUNCTION public.manager_team_overview(integer, integer) TO authenticated;
-GRANT EXECUTE ON FUNCTION public.manager_broker_detail(uuid, integer, integer) TO authenticated;
-GRANT EXECUTE ON FUNCTION public.manager_team_attendance(date) TO authenticated;
+DO $g$ BEGIN IF to_regprocedure('public.manager_team_overview(integer, integer)') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.manager_team_overview(integer, integer) FROM PUBLIC, anon'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.manager_broker_detail(uuid, integer, integer)') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.manager_broker_detail(uuid, integer, integer) FROM PUBLIC, anon'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.manager_team_attendance(date)') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.manager_team_attendance(date) FROM PUBLIC, anon'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.manager_team_overview(integer, integer)') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.manager_team_overview(integer, integer) TO authenticated'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.manager_broker_detail(uuid, integer, integer)') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.manager_broker_detail(uuid, integer, integer) TO authenticated'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.manager_team_attendance(date)') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.manager_team_attendance(date) TO authenticated'; END IF; END $g$;

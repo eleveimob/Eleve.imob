@@ -34,5 +34,5 @@ BEGIN
 END;
 $$;
 
-REVOKE ALL ON FUNCTION public.update_attendance_status_kiosk(uuid, public.attendance_status) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION public.update_attendance_status_kiosk(uuid, public.attendance_status) TO anon, authenticated, service_role;
+DO $g$ BEGIN IF to_regprocedure('public.update_attendance_status_kiosk(uuid, public.attendance_status)') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.update_attendance_status_kiosk(uuid, public.attendance_status) FROM PUBLIC'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.update_attendance_status_kiosk(uuid, public.attendance_status)') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.update_attendance_status_kiosk(uuid, public.attendance_status) TO anon, authenticated, service_role'; END IF; END $g$;

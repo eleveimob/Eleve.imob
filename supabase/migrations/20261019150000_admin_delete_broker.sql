@@ -64,5 +64,5 @@ BEGIN
 END;
 $$;
 
-REVOKE ALL ON FUNCTION public.admin_delete_broker(uuid) FROM PUBLIC, anon;
-GRANT EXECUTE ON FUNCTION public.admin_delete_broker(uuid) TO authenticated, service_role;
+DO $g$ BEGIN IF to_regprocedure('public.admin_delete_broker(uuid)') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.admin_delete_broker(uuid) FROM PUBLIC, anon'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.admin_delete_broker(uuid)') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.admin_delete_broker(uuid) TO authenticated, service_role'; END IF; END $g$;

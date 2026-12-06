@@ -94,8 +94,8 @@ DROP TRIGGER IF EXISTS audit_property_capture_coordinator ON public.property_cap
 CREATE TRIGGER audit_property_capture_coordinator AFTER INSERT OR UPDATE OF coordinator_broker_id ON public.property_captures FOR EACH ROW EXECUTE FUNCTION public.audit_capture_coordinator();
 DROP TRIGGER IF EXISTS audit_sale_coordinator ON public.sales;
 CREATE TRIGGER audit_sale_coordinator AFTER INSERT OR UPDATE OF coordinator_broker_id ON public.sales FOR EACH ROW EXECUTE FUNCTION public.audit_capture_coordinator();
-REVOKE ALL ON FUNCTION public.eligible_capture_coordinators() FROM PUBLIC, anon;
-GRANT EXECUTE ON FUNCTION public.eligible_capture_coordinators() TO authenticated;
+DO $g$ BEGIN IF to_regprocedure('public.eligible_capture_coordinators()') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.eligible_capture_coordinators() FROM PUBLIC, anon'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.eligible_capture_coordinators()') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.eligible_capture_coordinators() TO authenticated'; END IF; END $g$;
 DROP POLICY IF EXISTS eleve_coordinator_capture_read ON public.property_captures;
 CREATE POLICY eleve_coordinator_capture_read ON public.property_captures FOR SELECT TO authenticated USING (public.has_page_access('captures',false) AND coordinator_broker_id=public.eleve_approved_broker_id());
 DROP POLICY IF EXISTS eleve_coordinator_sale_read ON public.sales;

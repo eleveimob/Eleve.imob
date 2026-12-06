@@ -1,7 +1,7 @@
 DO $setup$
 BEGIN
  IF NOT EXISTS(SELECT 1 FROM vault.secrets WHERE name='eleve_notifications_cron_secret') THEN
-   PERFORM vault.create_secret(encode(gen_random_bytes(32),'hex'),'eleve_notifications_cron_secret','Token de chamadas programadas Web Push ELEVE');
+   PERFORM vault.create_secret(encode(extensions.gen_random_bytes(32),'hex'),'eleve_notifications_cron_secret','Token de chamadas programadas Web Push ELEVE');
  END IF;
 END $setup$;
 
@@ -13,8 +13,8 @@ AS $$
    WHERE name='eleve_notifications_cron_secret' AND decrypted_secret=_token
  ),false);
 $$;
-REVOKE ALL ON FUNCTION public.eleve_verify_notifications_cron_token(text) FROM PUBLIC,anon,authenticated;
-GRANT EXECUTE ON FUNCTION public.eleve_verify_notifications_cron_token(text) TO service_role;
+DO $g$ BEGIN IF to_regprocedure('public.eleve_verify_notifications_cron_token(text)') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.eleve_verify_notifications_cron_token(text) FROM PUBLIC,anon,authenticated'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.eleve_verify_notifications_cron_token(text)') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.eleve_verify_notifications_cron_token(text) TO service_role'; END IF; END $g$;
 
 CREATE OR REPLACE FUNCTION public.eleve_webpush_init_keys(_public_key text,_private_key text)
 RETURNS boolean LANGUAGE plpgsql SECURITY DEFINER SET search_path=''
@@ -50,9 +50,9 @@ AS $$
  WHERE name='eleve_webpush_vapid_public' LIMIT 1;
 $$;
 
-REVOKE ALL ON FUNCTION public.eleve_webpush_init_keys(text,text) FROM PUBLIC,anon,authenticated;
-REVOKE ALL ON FUNCTION public.eleve_webpush_keys() FROM PUBLIC,anon,authenticated;
-REVOKE ALL ON FUNCTION public.eleve_webpush_public_key() FROM PUBLIC,anon;
-GRANT EXECUTE ON FUNCTION public.eleve_webpush_init_keys(text,text) TO service_role;
-GRANT EXECUTE ON FUNCTION public.eleve_webpush_keys() TO service_role;
-GRANT EXECUTE ON FUNCTION public.eleve_webpush_public_key() TO authenticated, service_role;
+DO $g$ BEGIN IF to_regprocedure('public.eleve_webpush_init_keys(text,text)') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.eleve_webpush_init_keys(text,text) FROM PUBLIC,anon,authenticated'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.eleve_webpush_keys()') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.eleve_webpush_keys() FROM PUBLIC,anon,authenticated'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.eleve_webpush_public_key()') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.eleve_webpush_public_key() FROM PUBLIC,anon'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.eleve_webpush_init_keys(text,text)') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.eleve_webpush_init_keys(text,text) TO service_role'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.eleve_webpush_keys()') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.eleve_webpush_keys() TO service_role'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.eleve_webpush_public_key()') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.eleve_webpush_public_key() TO authenticated, service_role'; END IF; END $g$;

@@ -66,8 +66,8 @@ BEGIN
 END;
 $$;
 
-REVOKE ALL ON FUNCTION public.refresh_attendance_live_entry(uuid) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION public.refresh_attendance_live_entry(uuid) TO service_role;
+DO $g$ BEGIN IF to_regprocedure('public.refresh_attendance_live_entry(uuid)') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.refresh_attendance_live_entry(uuid) FROM PUBLIC'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.refresh_attendance_live_entry(uuid)') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.refresh_attendance_live_entry(uuid) TO service_role'; END IF; END $g$;
 
 CREATE OR REPLACE FUNCTION public.sync_attendance_live_entry_trigger()
 RETURNS trigger

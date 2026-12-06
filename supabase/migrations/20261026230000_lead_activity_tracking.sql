@@ -21,7 +21,7 @@ begin
   return new;
 end;
 $$;
-revoke all on function public.lead_activity_touch() from public, anon, authenticated;
+DO $g$ BEGIN IF to_regprocedure('public.lead_activity_touch()') IS NOT NULL THEN EXECUTE 'revoke all on function public.lead_activity_touch() from public, anon, authenticated'; END IF; END $g$;
 drop trigger if exists lead_activity_touch_trg on public.lead_activities;
 create trigger lead_activity_touch_trg after insert on public.lead_activities for each row execute function public.lead_activity_touch();
 

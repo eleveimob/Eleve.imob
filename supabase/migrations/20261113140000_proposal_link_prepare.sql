@@ -21,8 +21,8 @@ BEGIN
     'proponent_name', l.proponent_name, 'proponent_cpf', l.proponent_cpf, 'broker_name', broker_name, 'manager_name', manager_name, 'notify_user_ids', to_jsonb(user_ids)));
 END;
 $$;
-REVOKE ALL ON FUNCTION public.proposal_link_prepare(text, text, text, text, text) FROM PUBLIC, anon, authenticated;
-GRANT EXECUTE ON FUNCTION public.proposal_link_prepare(text, text, text, text, text) TO service_role;
+DO $g$ BEGIN IF to_regprocedure('public.proposal_link_prepare(text, text, text, text, text)') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.proposal_link_prepare(text, text, text, text, text) FROM PUBLIC, anon, authenticated'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.proposal_link_prepare(text, text, text, text, text)') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.proposal_link_prepare(text, text, text, text, text) TO service_role'; END IF; END $g$;
 
 -- 'term_months' (prazo em meses) entra nas chaves aceitas do formulário (proposta de locação). O resto da função é idêntico.
 CREATE OR REPLACE FUNCTION public.proposal_link_clean_form(_form jsonb)
@@ -62,5 +62,5 @@ BEGIN
   RETURN out;
 END;
 $$;
-REVOKE ALL ON FUNCTION public.proposal_link_clean_form(jsonb) FROM PUBLIC, anon, authenticated;
-GRANT EXECUTE ON FUNCTION public.proposal_link_clean_form(jsonb) TO service_role;
+DO $g$ BEGIN IF to_regprocedure('public.proposal_link_clean_form(jsonb)') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.proposal_link_clean_form(jsonb) FROM PUBLIC, anon, authenticated'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.proposal_link_clean_form(jsonb)') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.proposal_link_clean_form(jsonb) TO service_role'; END IF; END $g$;

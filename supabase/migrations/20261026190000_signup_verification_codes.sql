@@ -72,9 +72,9 @@ drop trigger if exists require_signup_code_before_approval on public.profiles;
 create trigger require_signup_code_before_approval before update on public.profiles
 for each row execute function public.require_signup_code_before_approval();
 
-revoke all on function public.signup_code_status() from public, anon;
-revoke all on function public.verify_signup_code(text) from public, anon;
-revoke all on function public.regenerate_signup_code(uuid) from public, anon;
-grant execute on function public.signup_code_status() to authenticated;
-grant execute on function public.verify_signup_code(text) to authenticated;
-grant execute on function public.regenerate_signup_code(uuid) to authenticated;
+DO $g$ BEGIN IF to_regprocedure('public.signup_code_status()') IS NOT NULL THEN EXECUTE 'revoke all on function public.signup_code_status() from public, anon'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.verify_signup_code(text)') IS NOT NULL THEN EXECUTE 'revoke all on function public.verify_signup_code(text) from public, anon'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.regenerate_signup_code(uuid)') IS NOT NULL THEN EXECUTE 'revoke all on function public.regenerate_signup_code(uuid) from public, anon'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.signup_code_status()') IS NOT NULL THEN EXECUTE 'grant execute on function public.signup_code_status() to authenticated'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.verify_signup_code(text)') IS NOT NULL THEN EXECUTE 'grant execute on function public.verify_signup_code(text) to authenticated'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.regenerate_signup_code(uuid)') IS NOT NULL THEN EXECUTE 'grant execute on function public.regenerate_signup_code(uuid) to authenticated'; END IF; END $g$;

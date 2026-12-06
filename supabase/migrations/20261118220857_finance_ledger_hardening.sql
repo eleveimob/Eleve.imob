@@ -21,7 +21,7 @@ BEGIN
   END IF;
   RETURN NEW;
 END $$;
-REVOKE ALL ON FUNCTION public.finance_check_same_owner() FROM PUBLIC, anon, authenticated;
+DO $g$ BEGIN IF to_regprocedure('public.finance_check_same_owner()') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.finance_check_same_owner() FROM PUBLIC, anon, authenticated'; END IF; END $g$;
 
 DROP TRIGGER IF EXISTS finance_same_owner ON public.personal_expenses;
 CREATE TRIGGER finance_same_owner BEFORE INSERT OR UPDATE OF card_id, recurring_id, import_batch_id ON public.personal_expenses FOR EACH ROW EXECUTE FUNCTION public.finance_check_same_owner();

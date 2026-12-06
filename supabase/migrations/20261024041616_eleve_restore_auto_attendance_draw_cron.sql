@@ -213,11 +213,11 @@ BEGIN
 END;
 $$;
 
-REVOKE EXECUTE ON FUNCTION public._draw_attendance_order_core(uuid) FROM PUBLIC,anon,authenticated;
-REVOKE EXECUTE ON FUNCTION public._generate_attendance_order_core(uuid[],uuid) FROM PUBLIC,anon,authenticated;
-REVOKE EXECUTE ON FUNCTION public.auto_draw_attendance_if_due() FROM PUBLIC,anon,authenticated;
+DO $g$ BEGIN IF to_regprocedure('public._draw_attendance_order_core(uuid)') IS NOT NULL THEN EXECUTE 'REVOKE EXECUTE ON FUNCTION public._draw_attendance_order_core(uuid) FROM PUBLIC,anon,authenticated'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public._generate_attendance_order_core(uuid[],uuid)') IS NOT NULL THEN EXECUTE 'REVOKE EXECUTE ON FUNCTION public._generate_attendance_order_core(uuid[],uuid) FROM PUBLIC,anon,authenticated'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.auto_draw_attendance_if_due()') IS NOT NULL THEN EXECUTE 'REVOKE EXECUTE ON FUNCTION public.auto_draw_attendance_if_due() FROM PUBLIC,anon,authenticated'; END IF; END $g$;
 -- Executável apenas pelo agendador (postgres); nenhuma RPC pública ou de corretor.
-GRANT EXECUTE ON FUNCTION public.auto_draw_attendance_if_due() TO postgres;
+DO $g$ BEGIN IF to_regprocedure('public.auto_draw_attendance_if_due()') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.auto_draw_attendance_if_due() TO postgres'; END IF; END $g$;
 DO $$
 BEGIN
   IF NOT EXISTS(SELECT 1 FROM cron.job WHERE jobname='eleve-auto-draw-attendance') THEN

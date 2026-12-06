@@ -147,8 +147,8 @@ BEGIN
 END;
 $$;
 
-REVOKE ALL ON FUNCTION public.create_capture_authorization_link(text, numeric) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION public.create_capture_authorization_link(text, numeric) TO authenticated;
+DO $g$ BEGIN IF to_regprocedure('public.create_capture_authorization_link(text, numeric)') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.create_capture_authorization_link(text, numeric) FROM PUBLIC'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.create_capture_authorization_link(text, numeric)') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.create_capture_authorization_link(text, numeric) TO authenticated'; END IF; END $g$;
 
 -- =========================================================
 -- 4. LEITURA PUBLICA MINIMA DO LINK (SEM LOGIN)
@@ -178,8 +178,8 @@ AS $$
   WHERE l.id = _id;
 $$;
 
-REVOKE ALL ON FUNCTION public.get_public_capture_authorization_link(uuid) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION public.get_public_capture_authorization_link(uuid) TO anon, authenticated;
+DO $g$ BEGIN IF to_regprocedure('public.get_public_capture_authorization_link(uuid)') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.get_public_capture_authorization_link(uuid) FROM PUBLIC'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.get_public_capture_authorization_link(uuid)') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.get_public_capture_authorization_link(uuid) TO anon, authenticated'; END IF; END $g$;
 
 -- =========================================================
 -- 5. ENVIO DO FORMULARIO PELO PROPRIETARIO (SEM LOGIN)
@@ -277,7 +277,7 @@ BEGIN
 END;
 $$;
 
-REVOKE ALL ON FUNCTION public.submit_capture_authorization(uuid, jsonb) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION public.submit_capture_authorization(uuid, jsonb) TO anon, authenticated;
+DO $g$ BEGIN IF to_regprocedure('public.submit_capture_authorization(uuid, jsonb)') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.submit_capture_authorization(uuid, jsonb) FROM PUBLIC'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.submit_capture_authorization(uuid, jsonb)') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.submit_capture_authorization(uuid, jsonb) TO anon, authenticated'; END IF; END $g$;
 
 SELECT 'LINK DE AUTORIZACAO DE COMERCIALIZACAO INSTALADO COM SUCESSO' AS resultado;

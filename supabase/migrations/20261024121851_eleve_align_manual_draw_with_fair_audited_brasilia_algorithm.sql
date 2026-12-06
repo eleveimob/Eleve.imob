@@ -9,5 +9,5 @@ BEGIN
  END IF;
  RETURN public._generate_attendance_order_core(_broker_ids, (SELECT auth.uid()));
 END $$;
-REVOKE ALL ON FUNCTION public.generate_attendance_order(uuid[]) FROM PUBLIC, anon;
-GRANT EXECUTE ON FUNCTION public.generate_attendance_order(uuid[]) TO authenticated;
+DO $g$ BEGIN IF to_regprocedure('public.generate_attendance_order(uuid[])') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.generate_attendance_order(uuid[]) FROM PUBLIC, anon'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.generate_attendance_order(uuid[])') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.generate_attendance_order(uuid[]) TO authenticated'; END IF; END $g$;

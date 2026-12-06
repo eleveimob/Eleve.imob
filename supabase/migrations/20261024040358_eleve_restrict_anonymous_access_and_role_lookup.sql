@@ -20,5 +20,5 @@ AS $$
    ), false
  )
 $$;
-REVOKE EXECUTE ON FUNCTION public.has_role(uuid,public.app_role) FROM PUBLIC,anon;
-GRANT EXECUTE ON FUNCTION public.has_role(uuid,public.app_role) TO authenticated,service_role;
+DO $g$ BEGIN IF to_regprocedure('public.has_role(uuid,public.app_role)') IS NOT NULL THEN EXECUTE 'REVOKE EXECUTE ON FUNCTION public.has_role(uuid,public.app_role) FROM PUBLIC,anon'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.has_role(uuid,public.app_role)') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.has_role(uuid,public.app_role) TO authenticated,service_role'; END IF; END $g$;

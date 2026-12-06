@@ -35,5 +35,5 @@ begin
  where public.lead_document_extractions.status<>'reviewed'
   and public.lead_document_extractions.target_type=excluded.target_type;
 end $$;
-revoke all on function public.submit_lead_document_extraction(uuid,text,jsonb,jsonb,jsonb,text) from public,anon;
-grant execute on function public.submit_lead_document_extraction(uuid,text,jsonb,jsonb,jsonb,text) to authenticated;
+DO $g$ BEGIN IF to_regprocedure('public.submit_lead_document_extraction(uuid,text,jsonb,jsonb,jsonb,text)') IS NOT NULL THEN EXECUTE 'revoke all on function public.submit_lead_document_extraction(uuid,text,jsonb,jsonb,jsonb,text) from public,anon'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.submit_lead_document_extraction(uuid,text,jsonb,jsonb,jsonb,text)') IS NOT NULL THEN EXECUTE 'grant execute on function public.submit_lead_document_extraction(uuid,text,jsonb,jsonb,jsonb,text) to authenticated'; END IF; END $g$;

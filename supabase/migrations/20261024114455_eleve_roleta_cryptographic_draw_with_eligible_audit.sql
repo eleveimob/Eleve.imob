@@ -41,5 +41,5 @@ BEGIN
  UPDATE public.attendance_days SET drawn_at=clock_timestamp() WHERE id=_day_id;
 END;
 $$;
-REVOKE ALL ON FUNCTION public._draw_attendance_order_core(uuid) FROM PUBLIC,anon,authenticated;
-GRANT EXECUTE ON FUNCTION public._draw_attendance_order_core(uuid) TO postgres;
+DO $g$ BEGIN IF to_regprocedure('public._draw_attendance_order_core(uuid)') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public._draw_attendance_order_core(uuid) FROM PUBLIC,anon,authenticated'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public._draw_attendance_order_core(uuid)') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public._draw_attendance_order_core(uuid) TO postgres'; END IF; END $g$;

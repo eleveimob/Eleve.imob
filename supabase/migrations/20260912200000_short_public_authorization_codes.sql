@@ -60,7 +60,7 @@ BEGIN
 END;
 $$;
 
-REVOKE ALL ON FUNCTION public.create_capture_authorization_link(text, uuid) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION public.create_capture_authorization_link(text, uuid) TO authenticated;
+DO $g$ BEGIN IF to_regprocedure('public.create_capture_authorization_link(text, uuid)') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.create_capture_authorization_link(text, uuid) FROM PUBLIC'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.create_capture_authorization_link(text, uuid)') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.create_capture_authorization_link(text, uuid) TO authenticated'; END IF; END $g$;
 
 SELECT 'CÓDIGOS CURTOS DE AUTORIZAÇÃO INSTALADOS COM SUCESSO' AS resultado;

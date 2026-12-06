@@ -85,10 +85,10 @@ BEGIN
 END;
 $function$;
 
-REVOKE ALL ON FUNCTION public.backup_table_page(text, integer, integer) FROM PUBLIC, anon, authenticated;
-REVOKE ALL ON FUNCTION public.backup_table_counts() FROM PUBLIC, anon, authenticated;
-REVOKE ALL ON FUNCTION public.backup_extra_catalog() FROM PUBLIC, anon, authenticated;
-GRANT EXECUTE ON FUNCTION public.backup_table_page(text, integer, integer) TO service_role;
-GRANT EXECUTE ON FUNCTION public.backup_table_counts() TO service_role;
-GRANT EXECUTE ON FUNCTION public.backup_extra_catalog() TO service_role;
+DO $g$ BEGIN IF to_regprocedure('public.backup_table_page(text, integer, integer)') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.backup_table_page(text, integer, integer) FROM PUBLIC, anon, authenticated'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.backup_table_counts()') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.backup_table_counts() FROM PUBLIC, anon, authenticated'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.backup_extra_catalog()') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.backup_extra_catalog() FROM PUBLIC, anon, authenticated'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.backup_table_page(text, integer, integer)') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.backup_table_page(text, integer, integer) TO service_role'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.backup_table_counts()') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.backup_table_counts() TO service_role'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.backup_extra_catalog()') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.backup_extra_catalog() TO service_role'; END IF; END $g$;
 NOTIFY pgrst, 'reload schema';

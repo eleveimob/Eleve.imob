@@ -29,12 +29,12 @@ ON CONFLICT (user_id, page_key) DO NOTHING;
 DO $do$
 DECLARE def text;
 BEGIN
-  def := pg_get_functiondef('public.review_user_access(uuid,text,text)'::regprocedure);
+  def := pg_get_functiondef(to_regprocedure('public.review_user_access(uuid,text,text)'));
   IF position('''esign'',''whatsapp'',''market'',''history'',''dashboard'',''attendance''' IN def) = 0 AND position('WHEN ''gerente'' THEN ARRAY[''dashboard'',' IN def) > 0 THEN
     def := replace(def, 'WHEN ''gerente'' THEN ARRAY[''dashboard'',', 'WHEN ''gerente'' THEN ARRAY[''leads'',''rentals'',''certificates'',''active_capture'',''esign'',''whatsapp'',''market'',''history'',''dashboard'',');
     EXECUTE def;
   END IF;
-  def := pg_get_functiondef('public.set_user_access_role(uuid,text)'::regprocedure);
+  def := pg_get_functiondef(to_regprocedure('public.set_user_access_role(uuid,text)'));
   IF position('''active_capture''' IN def) = 0 AND position('''leads'');' IN def) > 0 THEN
     def := replace(def, '''leads'');', '''leads''); IF _role = ''gerente'' THEN INSERT INTO public.user_page_permissions (user_id, page_key, can_manage) SELECT _target_user_id, k.key, k.key = ''financial'' FROM (VALUES (''leads''), (''rentals''), (''certificates''), (''active_capture''), (''esign''), (''whatsapp''), (''market''), (''history''), (''financial'')) AS k(key) ON CONFLICT (user_id, page_key) DO NOTHING; END IF;');
     EXECUTE def;

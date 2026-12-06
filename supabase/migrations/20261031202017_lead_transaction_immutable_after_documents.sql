@@ -14,4 +14,4 @@ END $$;
 DROP TRIGGER IF EXISTS leads_lock_transaction_after_documents ON public.leads;
 CREATE TRIGGER leads_lock_transaction_after_documents BEFORE UPDATE OF transaction ON public.leads
 FOR EACH ROW EXECUTE FUNCTION public.leads_lock_transaction_after_documents();
-REVOKE ALL ON FUNCTION public.leads_lock_transaction_after_documents() FROM PUBLIC,anon,authenticated;
+DO $g$ BEGIN IF to_regprocedure('public.leads_lock_transaction_after_documents()') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.leads_lock_transaction_after_documents() FROM PUBLIC,anon,authenticated'; END IF; END $g$;

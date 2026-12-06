@@ -46,8 +46,8 @@ BEGIN
   ON CONFLICT (broker_id) DO UPDATE SET metrics = EXCLUDED.metrics, samples = EXCLUDED.samples, messages = EXCLUDED.messages, conversations = EXCLUDED.conversations, updated_at = now(), updated_by = EXCLUDED.updated_by;
 END;
 $$;
-REVOKE ALL ON FUNCTION public.save_broker_style_profile(uuid, jsonb, text[], integer, integer) FROM PUBLIC, anon;
-GRANT EXECUTE ON FUNCTION public.save_broker_style_profile(uuid, jsonb, text[], integer, integer) TO authenticated;
+DO $g$ BEGIN IF to_regprocedure('public.save_broker_style_profile(uuid, jsonb, text[], integer, integer)') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.save_broker_style_profile(uuid, jsonb, text[], integer, integer) FROM PUBLIC, anon'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.save_broker_style_profile(uuid, jsonb, text[], integer, integer)') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.save_broker_style_profile(uuid, jsonb, text[], integer, integer) TO authenticated'; END IF; END $g$;
 
 -- 5) "Modo desenvolvedor" não lê mais lead, conversa nem financeiro pessoal de ninguém.
 DROP POLICY IF EXISTS developer_mode_read ON public.lead_activities;

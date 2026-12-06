@@ -14,8 +14,8 @@ ON CONFLICT (role, page_key) DO NOTHING;
 CREATE OR REPLACE FUNCTION public.eleve_leads_director() RETURNS boolean LANGUAGE sql STABLE SECURITY DEFINER SET search_path = '' AS $$
   SELECT coalesce(public.is_admin() OR (public.eleve_role() = 'administrativo' AND public.eleve_role_can('leads', true)), false);
 $$;
-REVOKE ALL ON FUNCTION public.eleve_leads_director() FROM PUBLIC, anon;
-GRANT EXECUTE ON FUNCTION public.eleve_leads_director() TO authenticated;
+DO $g$ BEGIN IF to_regprocedure('public.eleve_leads_director()') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.eleve_leads_director() FROM PUBLIC, anon'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.eleve_leads_director()') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.eleve_leads_director() TO authenticated'; END IF; END $g$;
 
 DROP POLICY IF EXISTS "leads read" ON public.leads;
 CREATE POLICY "leads read" ON public.leads FOR SELECT TO authenticated USING (
@@ -78,8 +78,8 @@ BEGIN
   ORDER BY coalesce(e.status = 'present', false) DESC, e.draw_order NULLS LAST, b.name;
 END;
 $$;
-REVOKE ALL ON FUNCTION public.lead_targets() FROM PUBLIC, anon;
-GRANT EXECUTE ON FUNCTION public.lead_targets() TO authenticated;
+DO $g$ BEGIN IF to_regprocedure('public.lead_targets()') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.lead_targets() FROM PUBLIC, anon'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.lead_targets()') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.lead_targets() TO authenticated'; END IF; END $g$;
 
 CREATE OR REPLACE FUNCTION public.assign_leads(_lead_ids uuid[], _broker_id uuid)
 RETURNS integer LANGUAGE plpgsql SECURITY DEFINER SET search_path = '' AS $$
@@ -108,8 +108,8 @@ BEGIN
   RETURN changed;
 END;
 $$;
-REVOKE ALL ON FUNCTION public.assign_leads(uuid[], uuid) FROM PUBLIC, anon;
-GRANT EXECUTE ON FUNCTION public.assign_leads(uuid[], uuid) TO authenticated;
+DO $g$ BEGIN IF to_regprocedure('public.assign_leads(uuid[], uuid)') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.assign_leads(uuid[], uuid) FROM PUBLIC, anon'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.assign_leads(uuid[], uuid)') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.assign_leads(uuid[], uuid) TO authenticated'; END IF; END $g$;
 
 /* ------------------------------------------------------------------------------------------------ integrações por corretor */
 
@@ -145,8 +145,8 @@ BEGIN
     FROM public.broker_lead_integrations i WHERE i.broker_id = target ORDER BY i.source;
 END;
 $$;
-REVOKE ALL ON FUNCTION public.my_lead_integrations(uuid) FROM PUBLIC, anon;
-GRANT EXECUTE ON FUNCTION public.my_lead_integrations(uuid) TO authenticated;
+DO $g$ BEGIN IF to_regprocedure('public.my_lead_integrations(uuid)') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.my_lead_integrations(uuid) FROM PUBLIC, anon'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.my_lead_integrations(uuid)') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.my_lead_integrations(uuid) TO authenticated'; END IF; END $g$;
 
 -- Grava a chave (só o hash SHA-256), o e-mail da conta no portal e liga/desliga. Só o dono da integração (ou o gestor).
 CREATE OR REPLACE FUNCTION public.set_my_lead_integration(_source text, _secret text, _account_email text, _enabled boolean, _broker_id uuid DEFAULT NULL)
@@ -168,8 +168,8 @@ BEGIN
   WHERE broker_id = target AND source = _source;
 END;
 $$;
-REVOKE ALL ON FUNCTION public.set_my_lead_integration(text, text, text, boolean, uuid) FROM PUBLIC, anon;
-GRANT EXECUTE ON FUNCTION public.set_my_lead_integration(text, text, text, boolean, uuid) TO authenticated;
+DO $g$ BEGIN IF to_regprocedure('public.set_my_lead_integration(text, text, text, boolean, uuid)') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.set_my_lead_integration(text, text, text, boolean, uuid) FROM PUBLIC, anon'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.set_my_lead_integration(text, text, text, boolean, uuid)') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.set_my_lead_integration(text, text, text, boolean, uuid) TO authenticated'; END IF; END $g$;
 
 -- Visão do gestor: quais corretores têm integração própria ligada e quanto chegou (sem chaves).
 CREATE OR REPLACE FUNCTION public.broker_lead_integrations_overview()
@@ -181,8 +181,8 @@ BEGIN
     FROM public.broker_lead_integrations i JOIN public.brokers b ON b.id = i.broker_id WHERE i.enabled OR i.received_count > 0 ORDER BY b.name, i.source;
 END;
 $$;
-REVOKE ALL ON FUNCTION public.broker_lead_integrations_overview() FROM PUBLIC, anon;
-GRANT EXECUTE ON FUNCTION public.broker_lead_integrations_overview() TO authenticated;
+DO $g$ BEGIN IF to_regprocedure('public.broker_lead_integrations_overview()') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.broker_lead_integrations_overview() FROM PUBLIC, anon'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.broker_lead_integrations_overview()') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.broker_lead_integrations_overview() TO authenticated'; END IF; END $g$;
 
 -- Eventos de entrega: o gestor segue vendo tudo; indica de qual corretor veio (quando a entrega é de integração própria).
 ALTER TABLE public.lead_webhook_events ADD COLUMN IF NOT EXISTS broker_id uuid REFERENCES public.brokers(id) ON DELETE SET NULL;

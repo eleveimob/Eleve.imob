@@ -13,4 +13,4 @@ $$;
 DROP TRIGGER IF EXISTS guard_coordinator_payment_until_allocation_supported ON public.financial_payments;
 CREATE TRIGGER guard_coordinator_payment_until_allocation_supported BEFORE INSERT ON public.financial_payments
 FOR EACH ROW EXECUTE FUNCTION public.guard_coordinator_payment_until_allocation_supported();
-REVOKE ALL ON FUNCTION public.guard_coordinator_payment_until_allocation_supported() FROM PUBLIC, anon, authenticated;
+DO $g$ BEGIN IF to_regprocedure('public.guard_coordinator_payment_until_allocation_supported()') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.guard_coordinator_payment_until_allocation_supported() FROM PUBLIC, anon, authenticated'; END IF; END $g$;

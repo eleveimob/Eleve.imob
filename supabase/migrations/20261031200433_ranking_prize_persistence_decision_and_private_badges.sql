@@ -18,8 +18,8 @@ begin
  values(_year,_month,_category,'simulated',(select auth.uid()),jsonb_build_object('state',v_preview->>'state','budget',v_preview->'budget','pending_amount',v_preview->'pending_amount'));
  return v_preview;
 end $$;
-revoke all on function public.save_ranking_prize_simulation(integer,integer,text) from public,anon;
-grant execute on function public.save_ranking_prize_simulation(integer,integer,text) to authenticated;
+DO $g$ BEGIN IF to_regprocedure('public.save_ranking_prize_simulation(integer,integer,text)') IS NOT NULL THEN EXECUTE 'revoke all on function public.save_ranking_prize_simulation(integer,integer,text) from public,anon'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.save_ranking_prize_simulation(integer,integer,text)') IS NOT NULL THEN EXECUTE 'grant execute on function public.save_ranking_prize_simulation(integer,integer,text) to authenticated'; END IF; END $g$;
 
 create or replace function public.set_ranking_prize_status(
  _year integer,_month integer,_category text,_target text,_description text,
@@ -61,8 +61,8 @@ begin
  values(_year,_month,_category,_target,(select auth.uid()),
    jsonb_build_object('description',left(coalesce(_description,''),2000),'usage_date',_usage_date,'proof',left(coalesce(_proof,''),2000)));
 end $$;
-revoke all on function public.set_ranking_prize_status(integer,integer,text,text,text,date,text) from public,anon;
-grant execute on function public.set_ranking_prize_status(integer,integer,text,text,text,date,text) to authenticated;
+DO $g$ BEGIN IF to_regprocedure('public.set_ranking_prize_status(integer,integer,text,text,text,date,text)') IS NOT NULL THEN EXECUTE 'revoke all on function public.set_ranking_prize_status(integer,integer,text,text,text,date,text) from public,anon'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.set_ranking_prize_status(integer,integer,text,text,text,date,text)') IS NOT NULL THEN EXECUTE 'grant execute on function public.set_ranking_prize_status(integer,integer,text,text,text,date,text) to authenticated'; END IF; END $g$;
 
 create or replace function public.my_ranking_prize_status(_year integer,_month integer)
 returns table(category text,status text,amount numeric,partner_names text[],usage_date date,received_at timestamptz)
@@ -77,5 +77,5 @@ language sql stable security definer set search_path='' as $$
    and exists(select 1 from public.profiles p where p.id=(select auth.uid()) and p.approved and p.access_status='approved')
  order by s.category;
 $$;
-revoke all on function public.my_ranking_prize_status(integer,integer) from public,anon;
-grant execute on function public.my_ranking_prize_status(integer,integer) to authenticated;
+DO $g$ BEGIN IF to_regprocedure('public.my_ranking_prize_status(integer,integer)') IS NOT NULL THEN EXECUTE 'revoke all on function public.my_ranking_prize_status(integer,integer) from public,anon'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.my_ranking_prize_status(integer,integer)') IS NOT NULL THEN EXECUTE 'grant execute on function public.my_ranking_prize_status(integer,integer) to authenticated'; END IF; END $g$;

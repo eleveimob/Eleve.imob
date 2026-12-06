@@ -52,8 +52,8 @@ BEGIN
   RETURN _sale_id;
 END;
 $$;
-REVOKE ALL ON FUNCTION public.update_my_sale_details(uuid, jsonb) FROM PUBLIC, anon;
-GRANT EXECUTE ON FUNCTION public.update_my_sale_details(uuid, jsonb) TO authenticated;
+DO $g$ BEGIN IF to_regprocedure('public.update_my_sale_details(uuid, jsonb)') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.update_my_sale_details(uuid, jsonb) FROM PUBLIC, anon'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.update_my_sale_details(uuid, jsonb)') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.update_my_sale_details(uuid, jsonb) TO authenticated'; END IF; END $g$;
 
 CREATE OR REPLACE FUNCTION public.register_sale_distrato(_sale_id uuid, _reason text, _date date DEFAULT NULL)
 RETURNS uuid LANGUAGE plpgsql SECURITY DEFINER SET search_path = '' AS $$
@@ -79,8 +79,8 @@ BEGIN
   RETURN _sale_id;
 END;
 $$;
-REVOKE ALL ON FUNCTION public.register_sale_distrato(uuid, text, date) FROM PUBLIC, anon;
-GRANT EXECUTE ON FUNCTION public.register_sale_distrato(uuid, text, date) TO authenticated;
+DO $g$ BEGIN IF to_regprocedure('public.register_sale_distrato(uuid, text, date)') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.register_sale_distrato(uuid, text, date) FROM PUBLIC, anon'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.register_sale_distrato(uuid, text, date)') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.register_sale_distrato(uuid, text, date) TO authenticated'; END IF; END $g$;
 
 -- Reativar (o gestor muda o status de volta): limpa o registro do distrato para não ficar motivo velho numa venda ativa.
 CREATE OR REPLACE FUNCTION public.sales_clear_distrato() RETURNS trigger LANGUAGE plpgsql SET search_path = '' AS $$

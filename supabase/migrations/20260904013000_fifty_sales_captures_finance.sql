@@ -398,13 +398,13 @@ BEGIN
 END;
 $$;
 
-GRANT EXECUTE
+DO $g$ BEGIN IF to_regprocedure('public.generate_financial_authorization(uuid, numeric, uuid, uuid, uuid)') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE
 ON FUNCTION public.generate_financial_authorization(uuid, numeric, uuid, uuid, uuid)
-TO authenticated, service_role;
+TO authenticated, service_role'; END IF; END $g$;
 
-GRANT EXECUTE
+DO $g$ BEGIN IF to_regprocedure('public.register_financial_payment(uuid, numeric, uuid, uuid, uuid)') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE
 ON FUNCTION public.register_financial_payment(uuid, numeric, uuid, uuid, uuid)
-TO authenticated, service_role;
+TO authenticated, service_role'; END IF; END $g$;
 
 -- =========================================================
 -- 8. RESET FINANCEIRO PRESERVANDO TODOS OS PARTICIPANTES
@@ -508,9 +508,9 @@ BEGIN
 END;
 $$;
 
-GRANT EXECUTE
+DO $g$ BEGIN IF to_regprocedure('public.reset_financial_payment(uuid)') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE
 ON FUNCTION public.reset_financial_payment(uuid)
-TO authenticated, service_role;
+TO authenticated, service_role'; END IF; END $g$;
 
 -- =========================================================
 -- 9. FINANCEIRO PRIVADO DO CORRETOR COM FIFTY
@@ -589,9 +589,9 @@ AS $$
   ORDER BY s.sale_date DESC, fp.created_at DESC;
 $$;
 
-GRANT EXECUTE
+DO $g$ BEGIN IF to_regprocedure('public.my_financial_results(integer, integer)') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE
 ON FUNCTION public.my_financial_results(integer, integer)
-TO authenticated, service_role;
+TO authenticated, service_role'; END IF; END $g$;
 
 -- =========================================================
 -- 10. RANKING SEGURO COM CRÉDITOS DE 0,5
@@ -649,9 +649,9 @@ AS $$
   GROUP BY b.id;
 $$;
 
-GRANT EXECUTE
+DO $g$ BEGIN IF to_regprocedure('public.ranking_summary(integer, integer)') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE
 ON FUNCTION public.ranking_summary(integer, integer)
-TO authenticated, service_role;
+TO authenticated, service_role'; END IF; END $g$;
 
 -- =========================================================
 -- 11. FINAL

@@ -8,5 +8,5 @@ BEGIN
   DELETE FROM public.esign_documents WHERE id = _document_id;
 END;
 $function$;
-REVOKE ALL ON FUNCTION public.esign_delete_document(uuid) FROM PUBLIC, anon;
-GRANT EXECUTE ON FUNCTION public.esign_delete_document(uuid) TO authenticated;
+DO $g$ BEGIN IF to_regprocedure('public.esign_delete_document(uuid)') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.esign_delete_document(uuid) FROM PUBLIC, anon'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.esign_delete_document(uuid)') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.esign_delete_document(uuid) TO authenticated'; END IF; END $g$;

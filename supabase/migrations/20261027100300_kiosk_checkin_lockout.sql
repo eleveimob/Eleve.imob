@@ -93,5 +93,5 @@ begin
   return true;
 end;
 $function$;
-revoke all on function public.checkin_attendance_kiosk(uuid, text) from public, anon;
-grant execute on function public.checkin_attendance_kiosk(uuid, text) to authenticated;
+DO $g$ BEGIN IF to_regprocedure('public.checkin_attendance_kiosk(uuid, text)') IS NOT NULL THEN EXECUTE 'revoke all on function public.checkin_attendance_kiosk(uuid, text) from public, anon'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.checkin_attendance_kiosk(uuid, text)') IS NOT NULL THEN EXECUTE 'grant execute on function public.checkin_attendance_kiosk(uuid, text) to authenticated'; END IF; END $g$;

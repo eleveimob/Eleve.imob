@@ -178,6 +178,6 @@ AS $function$
 $function$;
 
 REVOKE ALL ON FUNCTION public.esign_rate_blocked(text), public.esign_rate_miss(text), public.esign_notification_targets(), public.esign_client_ip() FROM PUBLIC, anon, authenticated;
-GRANT EXECUTE ON FUNCTION public.esign_notification_targets() TO service_role;
+DO $g$ BEGIN IF to_regprocedure('public.esign_notification_targets()') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.esign_notification_targets() TO service_role'; END IF; END $g$;
 REVOKE ALL ON FUNCTION public.esign_verify(text), public.esign_verify_hash(text), public.esign_open(text) FROM PUBLIC;
 GRANT EXECUTE ON FUNCTION public.esign_verify(text), public.esign_verify_hash(text), public.esign_open(text) TO anon, authenticated;

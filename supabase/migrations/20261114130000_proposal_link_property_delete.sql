@@ -39,8 +39,8 @@ BEGIN
   RETURN out;
 END;
 $$;
-REVOKE ALL ON FUNCTION public.proposal_link_clean_form(jsonb) FROM PUBLIC, anon, authenticated;
-GRANT EXECUTE ON FUNCTION public.proposal_link_clean_form(jsonb) TO service_role;
+DO $g$ BEGIN IF to_regprocedure('public.proposal_link_clean_form(jsonb)') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.proposal_link_clean_form(jsonb) FROM PUBLIC, anon, authenticated'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.proposal_link_clean_form(jsonb)') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.proposal_link_clean_form(jsonb) TO service_role'; END IF; END $g$;
 
 CREATE OR REPLACE FUNCTION public.proposal_link_finish(
   _token text, _cpf text, _code text, _form jsonb, _protocol text, _signature_path text, _selfie_path text, _pdf_path text, _pdf_sha256 text, _seal_sha256 text,
@@ -103,8 +103,8 @@ BEGIN
                             'lead_id', l.lead_id, 'lead_document_path', CASE WHEN lead_moved THEN lead_path END);
 END;
 $$;
-REVOKE ALL ON FUNCTION public.proposal_link_finish(text, text, text, jsonb, text, text, text, text, text, text, text, text, text, timestamptz) FROM PUBLIC, anon, authenticated;
-GRANT EXECUTE ON FUNCTION public.proposal_link_finish(text, text, text, jsonb, text, text, text, text, text, text, text, text, text, timestamptz) TO service_role;
+DO $g$ BEGIN IF to_regprocedure('public.proposal_link_finish(text, text, text, jsonb, text, text, text, text, text, text, text, text, text, timestamptz)') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.proposal_link_finish(text, text, text, jsonb, text, text, text, text, text, text, text, text, text, timestamptz) FROM PUBLIC, anon, authenticated'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.proposal_link_finish(text, text, text, jsonb, text, text, text, text, text, text, text, text, text, timestamptz)') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.proposal_link_finish(text, text, text, jsonb, text, text, text, text, text, text, text, text, text, timestamptz) TO service_role'; END IF; END $g$;
 
 -- Apagar um link (e, em cascata, a submissão e a trilha dele). Quem pode gerir o link: criador, responsável e Gestor.
 -- A proposta já criada em Propostas e o PDF dela NÃO são apagados; isso se faz na tela de Propostas.
@@ -117,8 +117,8 @@ BEGIN
   DELETE FROM public.proposal_links WHERE id = l.id;
 END;
 $$;
-REVOKE ALL ON FUNCTION public.delete_proposal_link(uuid) FROM PUBLIC, anon;
-GRANT EXECUTE ON FUNCTION public.delete_proposal_link(uuid) TO authenticated;
+DO $g$ BEGIN IF to_regprocedure('public.delete_proposal_link(uuid)') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.delete_proposal_link(uuid) FROM PUBLIC, anon'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.delete_proposal_link(uuid)') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.delete_proposal_link(uuid) TO authenticated'; END IF; END $g$;
 
 -- Selfie e assinatura (bucket privado) saem junto: quem gere o link pode removê-los antes de apagar o link.
 DROP POLICY IF EXISTS proposal_link_files_delete ON storage.objects;

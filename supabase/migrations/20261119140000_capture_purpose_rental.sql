@@ -83,8 +83,8 @@ BEGIN
   RETURN jsonb_build_object('exists', true, 'purpose', _purpose, 'is_party', is_party, 'by', c.name, 'at', c.created_at, 'status', c.status,
     'capture_id', CASE WHEN is_party THEN c.id END, 'message', public.duplicate_notice('capture', coalesce(c.name, 'outro corretor'), c.created_at, c.status, is_party));
 END $function$;
-REVOKE ALL ON FUNCTION public.check_capture_duplicate(text, uuid, text) FROM PUBLIC, anon;
-GRANT EXECUTE ON FUNCTION public.check_capture_duplicate(text, uuid, text) TO authenticated, service_role;
+DO $g$ BEGIN IF to_regprocedure('public.check_capture_duplicate(text, uuid, text)') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.check_capture_duplicate(text, uuid, text) FROM PUBLIC, anon'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.check_capture_duplicate(text, uuid, text)') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.check_capture_duplicate(text, uuid, text) TO authenticated, service_role'; END IF; END $g$;
 
 -- Link do proprietário com finalidade. Substitui a assinatura de 3 argumentos (sem sobrecarga ambígua: a de 2 continua para versões antigas do cliente).
 DROP FUNCTION IF EXISTS public.create_capture_authorization_link(text, uuid, uuid[]);
@@ -116,8 +116,8 @@ BEGIN
   RETURN new_public_code;
 END;
 $function$;
-REVOKE ALL ON FUNCTION public.create_capture_authorization_link(text, uuid, uuid[], text) FROM PUBLIC, anon;
-GRANT EXECUTE ON FUNCTION public.create_capture_authorization_link(text, uuid, uuid[], text) TO authenticated, service_role;
+DO $g$ BEGIN IF to_regprocedure('public.create_capture_authorization_link(text, uuid, uuid[], text)') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.create_capture_authorization_link(text, uuid, uuid[], text) FROM PUBLIC, anon'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.create_capture_authorization_link(text, uuid, uuid[], text)') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.create_capture_authorization_link(text, uuid, uuid[], text) TO authenticated, service_role'; END IF; END $g$;
 
 -- A página pública precisa saber a finalidade para mostrar o formulário certo (e nada além do necessário).
 DROP FUNCTION IF EXISTS public.get_public_capture_authorization_link(text);
@@ -140,8 +140,8 @@ BEGIN
   RETURN QUERY SELECT l.id, l.status, l.seller_name, l.expires_at, l.kind FROM public.capture_authorization_links l WHERE l.id = resolved_id AND l.status <> 'cancelled';
 END;
 $function$;
-REVOKE ALL ON FUNCTION public.get_public_capture_authorization_link(text) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION public.get_public_capture_authorization_link(text) TO anon, authenticated, service_role;
+DO $g$ BEGIN IF to_regprocedure('public.get_public_capture_authorization_link(text)') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.get_public_capture_authorization_link(text) FROM PUBLIC'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.get_public_capture_authorization_link(text)') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.get_public_capture_authorization_link(text) TO anon, authenticated, service_role'; END IF; END $g$;
 
 -- Envio do proprietário: valida conforme a finalidade do link (a finalidade vem do link, nunca do payload).
 CREATE OR REPLACE FUNCTION public.submit_capture_authorization_by_id(_link_id uuid, _payload jsonb)
@@ -200,8 +200,8 @@ BEGIN
   RETURN new_submission_id;
 END;
 $function$;
-REVOKE ALL ON FUNCTION public.submit_capture_authorization_by_id(uuid, jsonb) FROM PUBLIC, anon, authenticated;
-GRANT EXECUTE ON FUNCTION public.submit_capture_authorization_by_id(uuid, jsonb) TO service_role;
+DO $g$ BEGIN IF to_regprocedure('public.submit_capture_authorization_by_id(uuid, jsonb)') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.submit_capture_authorization_by_id(uuid, jsonb) FROM PUBLIC, anon, authenticated'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.submit_capture_authorization_by_id(uuid, jsonb)') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.submit_capture_authorization_by_id(uuid, jsonb) TO service_role'; END IF; END $g$;
 
 -- Ao assinar: cria a captação de venda e/ou de locação (cada uma pendente, no mesmo fluxo de aprovação).
 CREATE OR REPLACE FUNCTION public.sync_signed_capture_authorization_to_capture()

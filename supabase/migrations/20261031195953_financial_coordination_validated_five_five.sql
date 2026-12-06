@@ -117,6 +117,6 @@ END;
 $function$
 ;
 DROP TRIGGER IF EXISTS guard_coordinator_payment_until_allocation_supported ON public.financial_payments;
-REVOKE ALL ON FUNCTION public.generate_financial_authorization(uuid,numeric,uuid,uuid,uuid,numeric) FROM PUBLIC, anon;
-GRANT EXECUTE ON FUNCTION public.generate_financial_authorization(uuid,numeric,uuid,uuid,uuid,numeric) TO authenticated;
+DO $g$ BEGIN IF to_regprocedure('public.generate_financial_authorization(uuid,numeric,uuid,uuid,uuid,numeric)') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.generate_financial_authorization(uuid,numeric,uuid,uuid,uuid,numeric) FROM PUBLIC, anon'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.generate_financial_authorization(uuid,numeric,uuid,uuid,uuid,numeric)') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.generate_financial_authorization(uuid,numeric,uuid,uuid,uuid,numeric) TO authenticated'; END IF; END $g$;
 NOTIFY pgrst,'reload schema';

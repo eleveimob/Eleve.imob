@@ -324,7 +324,7 @@ BEGIN
 END;
 $$;
 
-GRANT EXECUTE ON FUNCTION public.review_user_access(uuid, text, text) TO authenticated, service_role;
+DO $g$ BEGIN IF to_regprocedure('public.review_user_access(uuid, text, text)') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.review_user_access(uuid, text, text) TO authenticated, service_role'; END IF; END $g$;
 
 -- =========================================================
 -- 6. PROFILES: PRÓPRIO PERFIL OU ARTHUR
@@ -653,7 +653,7 @@ AS $$
   ORDER BY s.sale_date DESC, fp.created_at DESC;
 $$;
 
-GRANT EXECUTE ON FUNCTION public.my_financial_results(integer, integer) TO authenticated, service_role;
+DO $g$ BEGIN IF to_regprocedure('public.my_financial_results(integer, integer)') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.my_financial_results(integer, integer) TO authenticated, service_role'; END IF; END $g$;
 
 -- =========================================================
 -- 17. RANKING RPC NÃO PODE VAZAR RESULTADOS ENTRE CORRETORES
@@ -691,7 +691,7 @@ AS $$
   GROUP BY b.id;
 $$;
 
-GRANT EXECUTE ON FUNCTION public.ranking_summary(integer, integer) TO authenticated, service_role;
+DO $g$ BEGIN IF to_regprocedure('public.ranking_summary(integer, integer)') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.ranking_summary(integer, integer) TO authenticated, service_role'; END IF; END $g$;
 
 -- =========================================================
 -- 18. FUNÇÕES FINANCEIRAS ADMINISTRATIVAS CONTINUAM EXISTINDO,

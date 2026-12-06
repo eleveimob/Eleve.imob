@@ -109,5 +109,5 @@ BEGIN
 END;
 $function$;
 
-REVOKE ALL ON FUNCTION public.manager_roulette_stats(date, date) FROM PUBLIC, anon;
-GRANT EXECUTE ON FUNCTION public.manager_roulette_stats(date, date) TO authenticated;
+DO $g$ BEGIN IF to_regprocedure('public.manager_roulette_stats(date, date)') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.manager_roulette_stats(date, date) FROM PUBLIC, anon'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.manager_roulette_stats(date, date)') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.manager_roulette_stats(date, date) TO authenticated'; END IF; END $g$;

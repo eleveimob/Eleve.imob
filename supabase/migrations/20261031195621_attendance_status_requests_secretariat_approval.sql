@@ -47,8 +47,8 @@ begin
  values (v_entry.id,v_broker,v_uid,v_entry.status,_desired) returning id into v_id;
  return v_id;
 end $$;
-revoke all on function public.request_my_attendance_status(public.attendance_status) from public,anon;
-grant execute on function public.request_my_attendance_status(public.attendance_status) to authenticated;
+DO $g$ BEGIN IF to_regprocedure('public.request_my_attendance_status(public.attendance_status)') IS NOT NULL THEN EXECUTE 'revoke all on function public.request_my_attendance_status(public.attendance_status) from public,anon'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.request_my_attendance_status(public.attendance_status)') IS NOT NULL THEN EXECUTE 'grant execute on function public.request_my_attendance_status(public.attendance_status) to authenticated'; END IF; END $g$;
 
 create or replace function public.decide_attendance_status_request(_request_id uuid,_approve boolean,_reason text default null)
 returns text language plpgsql security definer set search_path='' as $$
@@ -81,8 +81,8 @@ begin
  where id=_request_id;
  return case when _approve then 'approved' else 'rejected' end;
 end $$;
-revoke all on function public.decide_attendance_status_request(uuid,boolean,text) from public,anon;
-grant execute on function public.decide_attendance_status_request(uuid,boolean,text) to authenticated;
+DO $g$ BEGIN IF to_regprocedure('public.decide_attendance_status_request(uuid,boolean,text)') IS NOT NULL THEN EXECUTE 'revoke all on function public.decide_attendance_status_request(uuid,boolean,text) from public,anon'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.decide_attendance_status_request(uuid,boolean,text)') IS NOT NULL THEN EXECUTE 'grant execute on function public.decide_attendance_status_request(uuid,boolean,text) to authenticated'; END IF; END $g$;
 do $$begin
  if exists(select 1 from pg_publication where pubname='supabase_realtime') and
  not exists(select 1 from pg_publication_tables where pubname='supabase_realtime' and schemaname='public' and tablename='attendance_status_requests')

@@ -9,8 +9,8 @@ BEGIN
  ) THEN RAISE EXCEPTION 'Acesso não autorizado.'; END IF;
  RETURN QUERY SELECT b.id,b.name FROM public.brokers b WHERE b.active=true ORDER BY b.name;
 END $$;
-REVOKE ALL ON FUNCTION public.verified_broker_directory() FROM PUBLIC,anon;
-GRANT EXECUTE ON FUNCTION public.verified_broker_directory() TO authenticated;
+DO $g$ BEGIN IF to_regprocedure('public.verified_broker_directory()') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.verified_broker_directory() FROM PUBLIC,anon'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.verified_broker_directory()') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.verified_broker_directory() TO authenticated'; END IF; END $g$;
 
 -- Cargos gerente também precisam de broker_id para consultar apenas suas atribuições pessoais.
 CREATE OR REPLACE FUNCTION public.attach_manager_broker_profile()
@@ -35,7 +35,7 @@ DROP TRIGGER IF EXISTS trg_attach_manager_broker_profile ON public.profiles;
 CREATE TRIGGER trg_attach_manager_broker_profile
 BEFORE INSERT OR UPDATE OF assigned_role,approved,access_status,broker_id ON public.profiles
 FOR EACH ROW EXECUTE FUNCTION public.attach_manager_broker_profile();
-REVOKE ALL ON FUNCTION public.attach_manager_broker_profile() FROM PUBLIC,anon,authenticated;
+DO $g$ BEGIN IF to_regprocedure('public.attach_manager_broker_profile()') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.attach_manager_broker_profile() FROM PUBLIC,anon,authenticated'; END IF; END $g$;
 -- Backfill só para gerentes aprovados atualmente sem vínculo.
 UPDATE public.profiles SET broker_id=NULL
 WHERE assigned_role='gerente' AND approved=true AND access_status='approved' AND broker_id IS NULL;

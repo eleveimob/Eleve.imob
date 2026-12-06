@@ -118,8 +118,8 @@ BEGIN
 END;
 $function$;
 
-REVOKE ALL ON FUNCTION public.esign_sign(text, text, text, jsonb) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION public.esign_sign(text, text, text, jsonb) TO anon, authenticated;
+DO $g$ BEGIN IF to_regprocedure('public.esign_sign(text, text, text, jsonb)') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.esign_sign(text, text, text, jsonb) FROM PUBLIC'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.esign_sign(text, text, text, jsonb)') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.esign_sign(text, text, text, jsonb) TO anon, authenticated'; END IF; END $g$;
 
 CREATE OR REPLACE FUNCTION public.esign_signature_level(_document_id uuid)
 RETURNS text LANGUAGE sql STABLE SECURITY DEFINER SET search_path TO ''
@@ -197,8 +197,8 @@ BEGIN
                             'lead_id', l.lead_id, 'lead_document_path', CASE WHEN lead_moved THEN lead_path END, 'signature_level', sig_level);
 END;
 $$;
-REVOKE ALL ON FUNCTION public.proposal_link_finish(text, text, text, jsonb, text, text, text, text, text, text, text, text, text, timestamptz) FROM PUBLIC, anon, authenticated;
-GRANT EXECUTE ON FUNCTION public.proposal_link_finish(text, text, text, jsonb, text, text, text, text, text, text, text, text, text, timestamptz) TO service_role;
+DO $g$ BEGIN IF to_regprocedure('public.proposal_link_finish(text, text, text, jsonb, text, text, text, text, text, text, text, text, text, timestamptz)') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.proposal_link_finish(text, text, text, jsonb, text, text, text, text, text, text, text, text, text, timestamptz) FROM PUBLIC, anon, authenticated'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.proposal_link_finish(text, text, text, jsonb, text, text, text, text, text, text, text, text, text, timestamptz)') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.proposal_link_finish(text, text, text, jsonb, text, text, text, text, text, text, text, text, text, timestamptz) TO service_role'; END IF; END $g$;
 
 DROP FUNCTION IF EXISTS public.proposal_link_otp_issue(text, text, text, text, text, text, text);
 DROP FUNCTION IF EXISTS public.proposal_link_otp_verify(text, text, text, uuid, text, text, text);

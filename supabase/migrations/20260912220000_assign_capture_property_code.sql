@@ -102,7 +102,7 @@ BEGIN
 END;
 $$;
 
-REVOKE ALL ON FUNCTION public.assign_capture_authorization_property_code(text, text) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION public.assign_capture_authorization_property_code(text, text) TO authenticated;
+DO $g$ BEGIN IF to_regprocedure('public.assign_capture_authorization_property_code(text, text)') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.assign_capture_authorization_property_code(text, text) FROM PUBLIC'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.assign_capture_authorization_property_code(text, text)') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.assign_capture_authorization_property_code(text, text) TO authenticated'; END IF; END $g$;
 
 SELECT 'ATRIBUIÇÃO DE CÓDIGO DE IMÓVEL INSTALADA COM SUCESSO' AS resultado;

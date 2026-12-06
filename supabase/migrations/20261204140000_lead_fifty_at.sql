@@ -17,7 +17,7 @@ BEGIN
   END IF;
   RETURN NEW;
 END $$;
-REVOKE ALL ON FUNCTION public.lead_touch_fifty_at() FROM PUBLIC, anon, authenticated;
+DO $g$ BEGIN IF to_regprocedure('public.lead_touch_fifty_at()') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.lead_touch_fifty_at() FROM PUBLIC, anon, authenticated'; END IF; END $g$;
 
 DROP TRIGGER IF EXISTS leads_fifty_at ON public.leads;
 CREATE TRIGGER leads_fifty_at BEFORE INSERT OR UPDATE ON public.leads FOR EACH ROW EXECUTE FUNCTION public.lead_touch_fifty_at();

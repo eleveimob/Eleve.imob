@@ -7,7 +7,7 @@ RETURNS uuid[] LANGUAGE sql STABLE SECURITY DEFINER SET search_path = ''
 AS $$
   SELECT CASE WHEN public.eleve_role() = 'gerente' THEN public.eleve_team_broker_ids() END
 $$;
-REVOKE ALL ON FUNCTION public.eleve_ranking_scope() FROM PUBLIC, anon, authenticated;
+DO $g$ BEGIN IF to_regprocedure('public.eleve_ranking_scope()') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.eleve_ranking_scope() FROM PUBLIC, anon, authenticated'; END IF; END $g$;
 
 CREATE OR REPLACE FUNCTION public.sales_ranking_board(_year integer, _month integer DEFAULT NULL)
 RETURNS TABLE(broker_id uuid, broker_name text, photo_url text, sales_count numeric, sales_vgv numeric)

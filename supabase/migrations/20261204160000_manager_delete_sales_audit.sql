@@ -38,7 +38,7 @@ BEGIN
   );
   RETURN OLD;
 END $$;
-REVOKE ALL ON FUNCTION public.audit_sale_deletion() FROM PUBLIC, anon, authenticated;
+DO $g$ BEGIN IF to_regprocedure('public.audit_sale_deletion()') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.audit_sale_deletion() FROM PUBLIC, anon, authenticated'; END IF; END $g$;
 DROP TRIGGER IF EXISTS sales_audit_deletion ON public.sales;
 CREATE TRIGGER sales_audit_deletion AFTER DELETE ON public.sales FOR EACH ROW EXECUTE FUNCTION public.audit_sale_deletion();
 
@@ -58,5 +58,5 @@ BEGIN
   DELETE FROM public.sales WHERE id = _sale_id;
   PERFORM set_config('eleve.delete_reason', '', true);
 END $$;
-REVOKE ALL ON FUNCTION public.manager_delete_sale(uuid, text) FROM PUBLIC, anon;
-GRANT EXECUTE ON FUNCTION public.manager_delete_sale(uuid, text) TO authenticated;
+DO $g$ BEGIN IF to_regprocedure('public.manager_delete_sale(uuid, text)') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.manager_delete_sale(uuid, text) FROM PUBLIC, anon'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.manager_delete_sale(uuid, text)') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.manager_delete_sale(uuid, text) TO authenticated'; END IF; END $g$;

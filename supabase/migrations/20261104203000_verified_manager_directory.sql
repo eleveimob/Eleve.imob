@@ -13,6 +13,6 @@ BEGIN
     WHERE b.active = true AND p.approved IS TRUE AND p.access_status = 'approved' AND p.assigned_role IN ('gerente', 'gestor')
     ORDER BY b.name;
 END $$;
-REVOKE ALL ON FUNCTION public.verified_manager_directory() FROM PUBLIC, anon;
-GRANT EXECUTE ON FUNCTION public.verified_manager_directory() TO authenticated;
+DO $g$ BEGIN IF to_regprocedure('public.verified_manager_directory()') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.verified_manager_directory() FROM PUBLIC, anon'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.verified_manager_directory()') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.verified_manager_directory() TO authenticated'; END IF; END $g$;
 NOTIFY pgrst, 'reload schema';

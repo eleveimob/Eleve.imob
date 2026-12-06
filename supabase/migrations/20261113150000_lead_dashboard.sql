@@ -16,8 +16,8 @@ BEGIN
           WHERE d.attendance_date BETWEEN _from AND _to AND (eff IS NULL OR e.broker_id = eff));
 END;
 $$;
-REVOKE ALL ON FUNCTION public.lead_dashboard_roulette(date, date, uuid) FROM PUBLIC, anon;
-GRANT EXECUTE ON FUNCTION public.lead_dashboard_roulette(date, date, uuid) TO authenticated;
+DO $g$ BEGIN IF to_regprocedure('public.lead_dashboard_roulette(date, date, uuid)') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.lead_dashboard_roulette(date, date, uuid) FROM PUBLIC, anon'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.lead_dashboard_roulette(date, date, uuid)') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.lead_dashboard_roulette(date, date, uuid) TO authenticated'; END IF; END $g$;
 
 CREATE OR REPLACE FUNCTION public.lead_dashboard(_from date, _to date, _broker uuid DEFAULT NULL, _by text DEFAULT 'day', _now timestamptz DEFAULT now())
 RETURNS jsonb LANGUAGE plpgsql STABLE SECURITY INVOKER SET search_path = '' AS $$
@@ -167,5 +167,5 @@ BEGIN
   RETURN result;
 END;
 $$;
-REVOKE ALL ON FUNCTION public.lead_dashboard(date, date, uuid, text, timestamptz) FROM PUBLIC, anon;
-GRANT EXECUTE ON FUNCTION public.lead_dashboard(date, date, uuid, text, timestamptz) TO authenticated;
+DO $g$ BEGIN IF to_regprocedure('public.lead_dashboard(date, date, uuid, text, timestamptz)') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.lead_dashboard(date, date, uuid, text, timestamptz) FROM PUBLIC, anon'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.lead_dashboard(date, date, uuid, text, timestamptz)') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.lead_dashboard(date, date, uuid, text, timestamptz) TO authenticated'; END IF; END $g$;

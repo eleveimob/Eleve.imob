@@ -47,5 +47,5 @@ begin
  values(_starts_on,_ends_on,_active,(select auth.uid())) returning id into v_id;
  return v_id;
 end $$;
-revoke all on function public.set_festa_champions_campaign(date,date,boolean) from public,anon;
-grant execute on function public.set_festa_champions_campaign(date,date,boolean) to authenticated;
+DO $g$ BEGIN IF to_regprocedure('public.set_festa_champions_campaign(date,date,boolean)') IS NOT NULL THEN EXECUTE 'revoke all on function public.set_festa_champions_campaign(date,date,boolean) from public,anon'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.set_festa_champions_campaign(date,date,boolean)') IS NOT NULL THEN EXECUTE 'grant execute on function public.set_festa_champions_campaign(date,date,boolean) to authenticated'; END IF; END $g$;

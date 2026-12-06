@@ -257,5 +257,5 @@ BEGIN
 END;
 $$;
 
-GRANT EXECUTE ON FUNCTION public.review_user_access(uuid, text, text) TO authenticated;
-GRANT EXECUTE ON FUNCTION public.review_user_access(uuid, text, text) TO service_role;
+DO $g$ BEGIN IF to_regprocedure('public.review_user_access(uuid, text, text)') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.review_user_access(uuid, text, text) TO authenticated'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.review_user_access(uuid, text, text)') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.review_user_access(uuid, text, text) TO service_role'; END IF; END $g$;

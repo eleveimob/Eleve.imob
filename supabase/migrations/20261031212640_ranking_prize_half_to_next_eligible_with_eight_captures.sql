@@ -126,6 +126,6 @@ END $$;
 DROP TRIGGER IF EXISTS monthly_capture_target_eight ON public.monthly_goals;
 CREATE TRIGGER monthly_capture_target_eight BEFORE INSERT OR UPDATE OF captures_target ON public.monthly_goals
 FOR EACH ROW EXECUTE FUNCTION public.enforce_monthly_capture_target_eight();
-REVOKE ALL ON FUNCTION public.enforce_monthly_capture_target_eight() FROM PUBLIC,anon,authenticated;
+DO $g$ BEGIN IF to_regprocedure('public.enforce_monthly_capture_target_eight()') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.enforce_monthly_capture_target_eight() FROM PUBLIC,anon,authenticated'; END IF; END $g$;
 COMMENT ON COLUMN public.monthly_goals.captures_target IS
 'Meta individual mensal fixa: 8 créditos válidos de captação; compartilhamentos contam proporcionalmente.';

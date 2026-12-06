@@ -37,8 +37,8 @@ CREATE OR REPLACE FUNCTION public.eleve_sees_lead_distribution()
 RETURNS boolean LANGUAGE sql STABLE SECURITY DEFINER SET search_path = '' AS $$
   SELECT coalesce(public.eleve_leads_director() OR public.eleve_role() = 'gerente', false);
 $$;
-REVOKE ALL ON FUNCTION public.eleve_sees_lead_distribution() FROM PUBLIC, anon;
-GRANT EXECUTE ON FUNCTION public.eleve_sees_lead_distribution() TO authenticated;
+DO $g$ BEGIN IF to_regprocedure('public.eleve_sees_lead_distribution()') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.eleve_sees_lead_distribution() FROM PUBLIC, anon'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.eleve_sees_lead_distribution()') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.eleve_sees_lead_distribution() TO authenticated'; END IF; END $g$;
 
 DROP POLICY IF EXISTS lead_distribution_queue_select ON public.lead_distribution_queue;
 CREATE POLICY lead_distribution_queue_select ON public.lead_distribution_queue FOR SELECT TO authenticated
@@ -64,8 +64,8 @@ RETURNS uuid LANGUAGE sql STABLE SECURITY DEFINER SET search_path = '' AS $$
     ), e.draw_order
   LIMIT 1;
 $$;
-REVOKE ALL ON FUNCTION public.nicole_next_broker() FROM PUBLIC, anon;
-GRANT EXECUTE ON FUNCTION public.nicole_next_broker() TO authenticated, service_role;
+DO $g$ BEGIN IF to_regprocedure('public.nicole_next_broker()') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.nicole_next_broker() FROM PUBLIC, anon'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.nicole_next_broker()') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.nicole_next_broker() TO authenticated, service_role'; END IF; END $g$;
 
 CREATE OR REPLACE FUNCTION public.nicole_distribution_queue()
 RETURNS TABLE (lead_id uuid, name text, phone text, summary text, temperature text, property_code text, created_at timestamptz,
@@ -82,8 +82,8 @@ BEGIN
   WHERE q.status = 'pendente'
   ORDER BY q.created_at;
 END $$;
-REVOKE ALL ON FUNCTION public.nicole_distribution_queue() FROM PUBLIC, anon;
-GRANT EXECUTE ON FUNCTION public.nicole_distribution_queue() TO authenticated;
+DO $g$ BEGIN IF to_regprocedure('public.nicole_distribution_queue()') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.nicole_distribution_queue() FROM PUBLIC, anon'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.nicole_distribution_queue()') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.nicole_distribution_queue() TO authenticated'; END IF; END $g$;
 
 CREATE OR REPLACE FUNCTION public.distribute_nicole_lead(_lead_id uuid, _broker_id uuid, _reason text DEFAULT NULL, _confirmed boolean DEFAULT false)
 RETURNS uuid LANGUAGE plpgsql SECURITY DEFINER SET search_path = '' AS $$
@@ -118,8 +118,8 @@ BEGIN
   VALUES (_lead_id, 'assigned', 'Distribuído para ' || target_name || CASE WHEN followed THEN ' (seguiu a roleta)' ELSE ' (fora da sugestão da roleta)' END || coalesce(' — ' || clean_reason, '') || '.', (SELECT auth.uid()));
   RETURN _lead_id;
 END $$;
-REVOKE ALL ON FUNCTION public.distribute_nicole_lead(uuid, uuid, text, boolean) FROM PUBLIC, anon;
-GRANT EXECUTE ON FUNCTION public.distribute_nicole_lead(uuid, uuid, text, boolean) TO authenticated;
+DO $g$ BEGIN IF to_regprocedure('public.distribute_nicole_lead(uuid, uuid, text, boolean)') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.distribute_nicole_lead(uuid, uuid, text, boolean) FROM PUBLIC, anon'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.distribute_nicole_lead(uuid, uuid, text, boolean)') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.distribute_nicole_lead(uuid, uuid, text, boolean) TO authenticated'; END IF; END $g$;
 
 CREATE OR REPLACE FUNCTION public.nicole_auto_distribute_overdue()
 RETURNS integer LANGUAGE plpgsql SECURITY DEFINER SET search_path = '' AS $$
@@ -140,8 +140,8 @@ BEGIN
   END LOOP;
   RETURN done;
 END $$;
-REVOKE ALL ON FUNCTION public.nicole_auto_distribute_overdue() FROM PUBLIC, anon, authenticated;
-GRANT EXECUTE ON FUNCTION public.nicole_auto_distribute_overdue() TO service_role;
+DO $g$ BEGIN IF to_regprocedure('public.nicole_auto_distribute_overdue()') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.nicole_auto_distribute_overdue() FROM PUBLIC, anon, authenticated'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.nicole_auto_distribute_overdue()') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.nicole_auto_distribute_overdue() TO service_role'; END IF; END $g$;
 
 DO $$ BEGIN
   IF EXISTS (SELECT 1 FROM pg_extension WHERE extname = 'pg_cron') THEN

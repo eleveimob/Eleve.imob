@@ -88,8 +88,8 @@ BEGIN
   RETURN public.eleve_is_team_manager('captures', true) AND _broker_id = ANY (public.eleve_team_broker_ids());
 END;
 $function$;
-REVOKE ALL ON FUNCTION public.can_decide_capture(uuid, uuid) FROM PUBLIC, anon;
-GRANT EXECUTE ON FUNCTION public.can_decide_capture(uuid, uuid) TO authenticated;
+DO $g$ BEGIN IF to_regprocedure('public.can_decide_capture(uuid, uuid)') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.can_decide_capture(uuid, uuid) FROM PUBLIC, anon'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.can_decide_capture(uuid, uuid)') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.can_decide_capture(uuid, uuid) TO authenticated'; END IF; END $g$;
 
 /* ------------------------------------------------------------------------- 5. Gatilho de proteção (mesmo padrão do financial_payments_guard) */
 
@@ -205,8 +205,8 @@ BEGIN
   RETURN jsonb_build_object('id', _capture_id, 'status', _decision, 'changed', true);
 END;
 $function$;
-REVOKE ALL ON FUNCTION public.decide_capture(uuid, text, text) FROM PUBLIC, anon;
-GRANT EXECUTE ON FUNCTION public.decide_capture(uuid, text, text) TO authenticated;
+DO $g$ BEGIN IF to_regprocedure('public.decide_capture(uuid, text, text)') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.decide_capture(uuid, text, text) FROM PUBLIC, anon'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.decide_capture(uuid, text, text)') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.decide_capture(uuid, text, text) TO authenticated'; END IF; END $g$;
 
 CREATE OR REPLACE FUNCTION public.decide_captures_batch(_capture_ids uuid[], _decision text, _reason text DEFAULT NULL)
 RETURNS integer
@@ -225,8 +225,8 @@ BEGIN
   RETURN changed;
 END;
 $function$;
-REVOKE ALL ON FUNCTION public.decide_captures_batch(uuid[], text, text) FROM PUBLIC, anon;
-GRANT EXECUTE ON FUNCTION public.decide_captures_batch(uuid[], text, text) TO authenticated;
+DO $g$ BEGIN IF to_regprocedure('public.decide_captures_batch(uuid[], text, text)') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.decide_captures_batch(uuid[], text, text) FROM PUBLIC, anon'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.decide_captures_batch(uuid[], text, text)') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.decide_captures_batch(uuid[], text, text) TO authenticated'; END IF; END $g$;
 
 /* ------------------------------------------------------------------------- 7. Funções de contagem: só aprovadas */
 

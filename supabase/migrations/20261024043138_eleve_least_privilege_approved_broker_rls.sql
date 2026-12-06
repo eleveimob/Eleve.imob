@@ -7,8 +7,8 @@ WHERE p.id=(SELECT auth.uid()) AND p.approved IS TRUE
   AND p.access_status='approved' AND p.assigned_role='broker'
   AND p.broker_id IS NOT NULL LIMIT 1
 $$;
-REVOKE ALL ON FUNCTION public.eleve_approved_broker_id() FROM PUBLIC,anon;
-GRANT EXECUTE ON FUNCTION public.eleve_approved_broker_id() TO authenticated;
+DO $g$ BEGIN IF to_regprocedure('public.eleve_approved_broker_id()') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.eleve_approved_broker_id() FROM PUBLIC,anon'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.eleve_approved_broker_id()') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.eleve_approved_broker_id() TO authenticated'; END IF; END $g$;
 
 CREATE POLICY eleve_broker_self_profile_read ON public.brokers
 FOR SELECT TO authenticated

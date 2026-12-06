@@ -16,6 +16,6 @@ BEGIN
   UPDATE public.profiles SET theme_preference = _theme WHERE id = (SELECT auth.uid());
   RETURN _theme;
 END $$;
-REVOKE ALL ON FUNCTION public.set_my_theme_preference(text) FROM PUBLIC, anon;
-GRANT EXECUTE ON FUNCTION public.set_my_theme_preference(text) TO authenticated;
+DO $g$ BEGIN IF to_regprocedure('public.set_my_theme_preference(text)') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.set_my_theme_preference(text) FROM PUBLIC, anon'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.set_my_theme_preference(text)') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.set_my_theme_preference(text) TO authenticated'; END IF; END $g$;
 NOTIFY pgrst, 'reload schema';

@@ -176,8 +176,8 @@ BEGIN
 END;
 $$;
 
-REVOKE ALL ON FUNCTION public.create_capture_authorization_link(text, uuid) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION public.create_capture_authorization_link(text, uuid) TO authenticated;
+DO $g$ BEGIN IF to_regprocedure('public.create_capture_authorization_link(text, uuid)') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.create_capture_authorization_link(text, uuid) FROM PUBLIC'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.create_capture_authorization_link(text, uuid)') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.create_capture_authorization_link(text, uuid) TO authenticated'; END IF; END $g$;
 
 DROP FUNCTION IF EXISTS public.get_public_capture_authorization_link(uuid);
 DROP FUNCTION IF EXISTS public.get_public_capture_authorization_link(text);
@@ -202,8 +202,8 @@ AS $$
      OR (l.public_code IS NOT NULL AND l.public_code = upper(trim(_id)));
 $$;
 
-REVOKE ALL ON FUNCTION public.get_public_capture_authorization_link(text) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION public.get_public_capture_authorization_link(text) TO anon, authenticated;
+DO $g$ BEGIN IF to_regprocedure('public.get_public_capture_authorization_link(text)') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.get_public_capture_authorization_link(text) FROM PUBLIC'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.get_public_capture_authorization_link(text)') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.get_public_capture_authorization_link(text) TO anon, authenticated'; END IF; END $g$;
 
 DROP FUNCTION IF EXISTS public.submit_capture_authorization(uuid, jsonb);
 DROP FUNCTION IF EXISTS public.submit_capture_authorization(text, jsonb);
@@ -335,8 +335,8 @@ BEGIN
 END;
 $$;
 
-REVOKE ALL ON FUNCTION public.submit_capture_authorization(text, jsonb) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION public.submit_capture_authorization(text, jsonb) TO anon, authenticated;
+DO $g$ BEGIN IF to_regprocedure('public.submit_capture_authorization(text, jsonb)') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.submit_capture_authorization(text, jsonb) FROM PUBLIC'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.submit_capture_authorization(text, jsonb)') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.submit_capture_authorization(text, jsonb) TO anon, authenticated'; END IF; END $g$;
 
 CREATE OR REPLACE FUNCTION public.get_capture_authorization_conflicts(
   _link_id uuid
@@ -377,7 +377,7 @@ BEGIN
 END;
 $$;
 
-REVOKE ALL ON FUNCTION public.get_capture_authorization_conflicts(uuid) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION public.get_capture_authorization_conflicts(uuid) TO authenticated;
+DO $g$ BEGIN IF to_regprocedure('public.get_capture_authorization_conflicts(uuid)') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.get_capture_authorization_conflicts(uuid) FROM PUBLIC'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.get_capture_authorization_conflicts(uuid)') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.get_capture_authorization_conflicts(uuid) TO authenticated'; END IF; END $g$;
 
 SELECT 'REGISTRO DE PROPRIETÁRIOS E ALERTA DE CONFLITO DE CAPTAÇÃO INSTALADOS COM SUCESSO' AS resultado;

@@ -32,5 +32,5 @@ BEGIN
    WHERE full_view OR k.pos <= 3
    ORDER BY k.pos, k.name;
 END $$;
-REVOKE ALL ON FUNCTION public.rental_ranking(integer, integer) FROM PUBLIC, anon;
-GRANT EXECUTE ON FUNCTION public.rental_ranking(integer, integer) TO authenticated;
+DO $g$ BEGIN IF to_regprocedure('public.rental_ranking(integer, integer)') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.rental_ranking(integer, integer) FROM PUBLIC, anon'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.rental_ranking(integer, integer)') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.rental_ranking(integer, integer) TO authenticated'; END IF; END $g$;

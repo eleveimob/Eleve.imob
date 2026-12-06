@@ -9,8 +9,8 @@ AS $$
        AND c.authorization_file_path IS NULL AND c.authorization_link_id IS NULL
        AND c.approval_status IN ('pending', 'approved'))
 $$;
-REVOKE ALL ON FUNCTION public.can_attach_capture_authorization(text) FROM PUBLIC, anon;
-GRANT EXECUTE ON FUNCTION public.can_attach_capture_authorization(text) TO authenticated;
+DO $g$ BEGIN IF to_regprocedure('public.can_attach_capture_authorization(text)') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.can_attach_capture_authorization(text) FROM PUBLIC, anon'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.can_attach_capture_authorization(text)') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.can_attach_capture_authorization(text) TO authenticated'; END IF; END $g$;
 
 DROP POLICY IF EXISTS capture_authorization_own_insert ON storage.objects;
 CREATE POLICY capture_authorization_own_insert ON storage.objects FOR INSERT TO authenticated
@@ -36,5 +36,5 @@ BEGIN
          authorization_file_mime_type = _mime, authorization_file_size = _size
    WHERE id = _capture_id;
 END $$;
-REVOKE ALL ON FUNCTION public.attach_own_capture_authorization(uuid, text, text, text, bigint) FROM PUBLIC, anon;
-GRANT EXECUTE ON FUNCTION public.attach_own_capture_authorization(uuid, text, text, text, bigint) TO authenticated;
+DO $g$ BEGIN IF to_regprocedure('public.attach_own_capture_authorization(uuid, text, text, text, bigint)') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.attach_own_capture_authorization(uuid, text, text, text, bigint) FROM PUBLIC, anon'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.attach_own_capture_authorization(uuid, text, text, text, bigint)') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.attach_own_capture_authorization(uuid, text, text, text, bigint) TO authenticated'; END IF; END $g$;

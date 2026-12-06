@@ -29,8 +29,8 @@ BEGIN
 END;
 $function$
 ;
-REVOKE ALL ON FUNCTION public.dashboard_company_ticket_average(integer,integer) FROM PUBLIC, anon;
-GRANT EXECUTE ON FUNCTION public.dashboard_company_ticket_average(integer,integer) TO authenticated;
+DO $g$ BEGIN IF to_regprocedure('public.dashboard_company_ticket_average(integer,integer)') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.dashboard_company_ticket_average(integer,integer) FROM PUBLIC, anon'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.dashboard_company_ticket_average(integer,integer)') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.dashboard_company_ticket_average(integer,integer) TO authenticated'; END IF; END $g$;
 
 CREATE OR REPLACE FUNCTION public.dashboard_top_three_sales(_year integer, _month integer DEFAULT NULL::integer)
  RETURNS TABLE(broker_id uuid, broker_name text, ranking_position bigint)
@@ -88,5 +88,5 @@ BEGIN
 END;
 $function$
 ;
-REVOKE ALL ON FUNCTION public.dashboard_top_three_sales(integer,integer) FROM PUBLIC, anon;
-GRANT EXECUTE ON FUNCTION public.dashboard_top_three_sales(integer,integer) TO authenticated;
+DO $g$ BEGIN IF to_regprocedure('public.dashboard_top_three_sales(integer,integer)') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.dashboard_top_three_sales(integer,integer) FROM PUBLIC, anon'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.dashboard_top_three_sales(integer,integer)') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.dashboard_top_three_sales(integer,integer) TO authenticated'; END IF; END $g$;

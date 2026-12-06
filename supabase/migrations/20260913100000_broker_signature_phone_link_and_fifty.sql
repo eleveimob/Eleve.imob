@@ -73,8 +73,8 @@ BEGIN
 END;
 $$;
 
-REVOKE ALL ON FUNCTION public.create_broker_signature_link(uuid) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION public.create_broker_signature_link(uuid) TO authenticated;
+DO $g$ BEGIN IF to_regprocedure('public.create_broker_signature_link(uuid)') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.create_broker_signature_link(uuid) FROM PUBLIC'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.create_broker_signature_link(uuid)') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.create_broker_signature_link(uuid) TO authenticated'; END IF; END $g$;
 
 -- Leitura pública mínima: o celular precisa saber para qual pasta de corretor
 -- enviar o arquivo, mas nada além disso é exposto.
@@ -91,8 +91,8 @@ AS $$
   WHERE l.short_code = upper(trim(_code));
 $$;
 
-REVOKE ALL ON FUNCTION public.get_public_broker_signature_link(text) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION public.get_public_broker_signature_link(text) TO anon, authenticated;
+DO $g$ BEGIN IF to_regprocedure('public.get_public_broker_signature_link(text)') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.get_public_broker_signature_link(text) FROM PUBLIC'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.get_public_broker_signature_link(text)') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.get_public_broker_signature_link(text) TO anon, authenticated'; END IF; END $g$;
 
 -- O celular envia o PNG diretamente para o Storage (ver policies abaixo) e
 -- então chama esta função para confirmar o upload e vincular a assinatura.
@@ -147,8 +147,8 @@ BEGIN
 END;
 $$;
 
-REVOKE ALL ON FUNCTION public.submit_broker_signature_link(text) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION public.submit_broker_signature_link(text) TO anon, authenticated;
+DO $g$ BEGIN IF to_regprocedure('public.submit_broker_signature_link(text)') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.submit_broker_signature_link(text) FROM PUBLIC'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.submit_broker_signature_link(text)') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.submit_broker_signature_link(text) TO anon, authenticated'; END IF; END $g$;
 
 -- Permite que o celular (sem login) envie o PNG diretamente para a pasta do
 -- corretor, mas só enquanto existir um link pendente e não expirado para
@@ -259,8 +259,8 @@ BEGIN
 END;
 $$;
 
-REVOKE ALL ON FUNCTION public.create_capture_authorization_link(text, uuid, uuid[]) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION public.create_capture_authorization_link(text, uuid, uuid[]) TO authenticated;
+DO $g$ BEGIN IF to_regprocedure('public.create_capture_authorization_link(text, uuid, uuid[])') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.create_capture_authorization_link(text, uuid, uuid[]) FROM PUBLIC'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.create_capture_authorization_link(text, uuid, uuid[])') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.create_capture_authorization_link(text, uuid, uuid[]) TO authenticated'; END IF; END $g$;
 
 -- Propaga os sócios da captação (fifty = 1 sócio; com 2+ sócios, o sistema de
 -- ranking hoje só modela um sócio adicional, então o primeiro é usado como

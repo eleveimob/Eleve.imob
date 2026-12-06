@@ -54,8 +54,8 @@ LANGUAGE sql STABLE SECURITY DEFINER SET search_path = '' AS $$
       WHERE t.active AND (p.broker_id = t.manager_broker_id OR p.broker_id = t.sub_manager_broker_id)
         AND (m.broker_id = s.broker_id OR m.broker_id = s.fifty_broker_id)))
 $$;
-REVOKE ALL ON FUNCTION public.sale_decider_users(uuid) FROM PUBLIC, anon, authenticated;
-GRANT EXECUTE ON FUNCTION public.sale_decider_users(uuid) TO service_role;
+DO $g$ BEGIN IF to_regprocedure('public.sale_decider_users(uuid)') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.sale_decider_users(uuid) FROM PUBLIC, anon, authenticated'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.sale_decider_users(uuid)') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.sale_decider_users(uuid) TO service_role'; END IF; END $g$;
 
 -- Fila do gerente: pendentes de assinatura e vendas dos últimos 3 dias que ele pode decidir. Sem comissão.
 CREATE OR REPLACE FUNCTION public.manager_sales_queue()
@@ -72,8 +72,8 @@ LANGUAGE sql STABLE SECURITY DEFINER SET search_path = '' AS $$
     AND (s.status::text = 'pending_signature' OR s.created_at > now() - interval '3 days')
   ORDER BY s.created_at DESC
 $$;
-REVOKE ALL ON FUNCTION public.manager_sales_queue() FROM PUBLIC, anon;
-GRANT EXECUTE ON FUNCTION public.manager_sales_queue() TO authenticated;
+DO $g$ BEGIN IF to_regprocedure('public.manager_sales_queue()') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.manager_sales_queue() FROM PUBLIC, anon'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.manager_sales_queue()') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.manager_sales_queue() TO authenticated'; END IF; END $g$;
 
 CREATE OR REPLACE FUNCTION public.manager_decide_sale(_sale_id uuid, _action text)
 RETURNS text LANGUAGE plpgsql SECURITY DEFINER SET search_path = '' AS $$
@@ -98,5 +98,5 @@ BEGIN
   RETURN CASE WHEN _action = 'sign' THEN 'signed' ELSE 'approved' END;
 END;
 $$;
-REVOKE ALL ON FUNCTION public.manager_decide_sale(uuid, text) FROM PUBLIC, anon;
-GRANT EXECUTE ON FUNCTION public.manager_decide_sale(uuid, text) TO authenticated;
+DO $g$ BEGIN IF to_regprocedure('public.manager_decide_sale(uuid, text)') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.manager_decide_sale(uuid, text) FROM PUBLIC, anon'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.manager_decide_sale(uuid, text)') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.manager_decide_sale(uuid, text) TO authenticated'; END IF; END $g$;

@@ -19,4 +19,4 @@ DROP TRIGGER IF EXISTS trg_protect_sale_participants_after_payment ON public.sal
 CREATE TRIGGER trg_protect_sale_participants_after_payment
 BEFORE UPDATE OF broker_id,fifty_broker_id,is_fifty,seller_partner_ids,captor_broker_ids,manager_broker_ids
 ON public.sales FOR EACH ROW EXECUTE FUNCTION public.protect_sale_participants_after_payment();
-REVOKE ALL ON FUNCTION public.protect_sale_participants_after_payment() FROM PUBLIC,anon,authenticated;
+DO $g$ BEGIN IF to_regprocedure('public.protect_sale_participants_after_payment()') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.protect_sale_participants_after_payment() FROM PUBLIC,anon,authenticated'; END IF; END $g$;

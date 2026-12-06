@@ -218,8 +218,8 @@ BEGIN
   RETURN jsonb_build_object('ok', true, 'completed', finished, 'proof', proof, 'signed_at', stamp);
 END;
 $function$;
-REVOKE ALL ON FUNCTION public.esign_sign(text, text, text, jsonb) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION public.esign_sign(text, text, text, jsonb) TO anon, authenticated;
+DO $g$ BEGIN IF to_regprocedure('public.esign_sign(text, text, text, jsonb)') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.esign_sign(text, text, text, jsonb) FROM PUBLIC'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.esign_sign(text, text, text, jsonb)') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.esign_sign(text, text, text, jsonb) TO anon, authenticated'; END IF; END $g$;
 
 CREATE OR REPLACE FUNCTION public.esign_signature_level(_document_id uuid)
 RETURNS text LANGUAGE sql STABLE SECURITY DEFINER SET search_path TO ''
@@ -231,4 +231,4 @@ AS $function$
                           OR (s.signed_at < timestamptz '2026-11-14 00:00:00-03' AND (s.selfie_jpg IS NOT NULL OR s.doc_front IS NOT NULL)))) THEN 'simple'
     ELSE 'advanced' END;
 $function$;
-REVOKE ALL ON FUNCTION public.esign_signature_level(uuid) FROM PUBLIC, anon, authenticated;
+DO $g$ BEGIN IF to_regprocedure('public.esign_signature_level(uuid)') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.esign_signature_level(uuid) FROM PUBLIC, anon, authenticated'; END IF; END $g$;

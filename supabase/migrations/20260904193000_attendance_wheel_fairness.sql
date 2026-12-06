@@ -169,13 +169,13 @@ BEGIN
 END;
 $$;
 
-REVOKE ALL
+DO $g$ BEGIN IF to_regprocedure('public.draw_attendance_order(uuid)') IS NOT NULL THEN EXECUTE 'REVOKE ALL
 ON FUNCTION public.draw_attendance_order(uuid)
-FROM PUBLIC;
+FROM PUBLIC'; END IF; END $g$;
 
-GRANT EXECUTE
+DO $g$ BEGIN IF to_regprocedure('public.draw_attendance_order(uuid)') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE
 ON FUNCTION public.draw_attendance_order(uuid)
-TO authenticated, service_role;
+TO authenticated, service_role'; END IF; END $g$;
 
 -- =========================================================
 -- 4. GERA A EQUIPE DO DIA SEM RESETAR STATUS REAIS
@@ -275,13 +275,13 @@ BEGIN
 END;
 $$;
 
-REVOKE ALL
+DO $g$ BEGIN IF to_regprocedure('public.generate_attendance_order(uuid[])') IS NOT NULL THEN EXECUTE 'REVOKE ALL
 ON FUNCTION public.generate_attendance_order(uuid[])
-FROM PUBLIC;
+FROM PUBLIC'; END IF; END $g$;
 
-GRANT EXECUTE
+DO $g$ BEGIN IF to_regprocedure('public.generate_attendance_order(uuid[])') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE
 ON FUNCTION public.generate_attendance_order(uuid[])
-TO authenticated, service_role;
+TO authenticated, service_role'; END IF; END $g$;
 
 -- =========================================================
 -- 5. RETORNA UM AUSENTE PARA A FILA ATUAL
@@ -343,13 +343,13 @@ BEGIN
 END;
 $$;
 
-REVOKE ALL
+DO $g$ BEGIN IF to_regprocedure('public.restore_attendance_entry(uuid)') IS NOT NULL THEN EXECUTE 'REVOKE ALL
 ON FUNCTION public.restore_attendance_entry(uuid)
-FROM PUBLIC;
+FROM PUBLIC'; END IF; END $g$;
 
-GRANT EXECUTE
+DO $g$ BEGIN IF to_regprocedure('public.restore_attendance_entry(uuid)') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE
 ON FUNCTION public.restore_attendance_entry(uuid)
-TO authenticated, service_role;
+TO authenticated, service_role'; END IF; END $g$;
 
 SELECT
   'ROLETA ALEATORIA, HISTORICO E RETORNO DE AUSENTES INSTALADOS COM SUCESSO'

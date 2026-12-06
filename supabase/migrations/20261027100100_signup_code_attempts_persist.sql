@@ -19,5 +19,5 @@ begin
   update public.signup_verifications set attempts = attempts + 1 where user_id = me;
   return false;
 end $$;
-revoke all on function public.verify_signup_code(text) from public, anon;
-grant execute on function public.verify_signup_code(text) to authenticated;
+DO $g$ BEGIN IF to_regprocedure('public.verify_signup_code(text)') IS NOT NULL THEN EXECUTE 'revoke all on function public.verify_signup_code(text) from public, anon'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.verify_signup_code(text)') IS NOT NULL THEN EXECUTE 'grant execute on function public.verify_signup_code(text) to authenticated'; END IF; END $g$;

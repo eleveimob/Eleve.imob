@@ -51,5 +51,5 @@ AS $$
   WHERE r.broker_id = public.current_broker_id();
 $$;
 
-REVOKE ALL ON FUNCTION public.my_ranking_position(integer, integer) FROM PUBLIC, anon;
-GRANT EXECUTE ON FUNCTION public.my_ranking_position(integer, integer) TO authenticated, service_role;
+DO $g$ BEGIN IF to_regprocedure('public.my_ranking_position(integer, integer)') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.my_ranking_position(integer, integer) FROM PUBLIC, anon'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.my_ranking_position(integer, integer)') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.my_ranking_position(integer, integer) TO authenticated, service_role'; END IF; END $g$;

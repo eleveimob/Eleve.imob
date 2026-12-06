@@ -178,7 +178,7 @@ LANGUAGE sql STABLE SECURITY DEFINER SET search_path = public AS $$
   WHERE b.active
   GROUP BY b.id;
 $$;
-GRANT EXECUTE ON FUNCTION public.ranking_summary(integer, integer) TO authenticated;
+DO $g$ BEGIN IF to_regprocedure('public.ranking_summary(integer, integer)') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.ranking_summary(integer, integer) TO authenticated'; END IF; END $g$;
 
 -- RLS for all management tables.
 ALTER TABLE public.monthly_goals ENABLE ROW LEVEL SECURITY;

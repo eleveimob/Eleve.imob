@@ -44,7 +44,7 @@ BEGIN
 END;
 $$;
 
-REVOKE ALL ON FUNCTION public.backup_list_tables() FROM PUBLIC, anon, authenticated;
-REVOKE ALL ON FUNCTION public.backup_table_page(text, integer, integer) FROM PUBLIC, anon, authenticated;
-GRANT EXECUTE ON FUNCTION public.backup_list_tables() TO service_role;
-GRANT EXECUTE ON FUNCTION public.backup_table_page(text, integer, integer) TO service_role;
+DO $g$ BEGIN IF to_regprocedure('public.backup_list_tables()') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.backup_list_tables() FROM PUBLIC, anon, authenticated'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.backup_table_page(text, integer, integer)') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.backup_table_page(text, integer, integer) FROM PUBLIC, anon, authenticated'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.backup_list_tables()') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.backup_list_tables() TO service_role'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.backup_table_page(text, integer, integer)') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.backup_table_page(text, integer, integer) TO service_role'; END IF; END $g$;

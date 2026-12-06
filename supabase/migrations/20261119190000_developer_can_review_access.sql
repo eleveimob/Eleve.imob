@@ -15,8 +15,8 @@ RETURNS boolean LANGUAGE sql STABLE SECURITY DEFINER SET search_path = '' AS $$
       )
     ), false);
 $$;
-REVOKE ALL ON FUNCTION public.can_review_access(uuid) FROM PUBLIC, anon;
-GRANT EXECUTE ON FUNCTION public.can_review_access(uuid) TO authenticated, service_role;
+DO $g$ BEGIN IF to_regprocedure('public.can_review_access(uuid)') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.can_review_access(uuid) FROM PUBLIC, anon'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.can_review_access(uuid)') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.can_review_access(uuid) TO authenticated, service_role'; END IF; END $g$;
 
 DROP POLICY IF EXISTS eleve_reviewer_pending_profiles_read ON public.profiles;
 CREATE POLICY eleve_reviewer_pending_profiles_read ON public.profiles FOR SELECT TO authenticated

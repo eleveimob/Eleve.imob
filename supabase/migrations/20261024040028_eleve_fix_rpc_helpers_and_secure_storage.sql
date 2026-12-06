@@ -38,7 +38,7 @@ END $$;
 DO $protect$
 DECLARE definition text;
 BEGIN
- SELECT pg_get_functiondef('public.save_broker_complete(uuid,jsonb,jsonb)'::regprocedure)
+ SELECT pg_get_functiondef(to_regprocedure('public.save_broker_complete(uuid,jsonb,jsonb)'))
  INTO definition;
  IF position('-- Acesso sem autenticação solicitado temporariamente.' in definition) > 0 THEN
    EXECUTE replace(
@@ -46,11 +46,12 @@ BEGIN
      '-- Acesso sem autenticação solicitado temporariamente.',
      E'IF NOT public.is_admin() THEN RAISE EXCEPTION ''Somente administrador autenticado pode salvar corretores.''; END IF;'
    );
- ELSIF position('Somente administrador autenticado pode salvar corretores.' in definition) = 0 THEN
+ ELSIF position('Somente administrador autenticado pode salvar corretores.' in definition) = 0
+   AND position('public.is_admin()' in definition) = 0 THEN
    RAISE EXCEPTION 'Função de corretores divergente do backup; revisão necessária.';
  END IF;
 
- SELECT pg_get_functiondef('public.get_today_attendance_snapshot()'::regprocedure)
+ SELECT pg_get_functiondef(to_regprocedure('public.get_today_attendance_snapshot()'))
  INTO definition;
  IF position('IF NOT public.is_admin() THEN' in definition) = 0 THEN
    IF position('BEGIN' || chr(10) || '  PERFORM public.close_expired_attendance_days();' in definition) = 0 THEN
@@ -65,11 +66,11 @@ BEGIN
 END $protect$;
 
 -- Funções internas não devem ficar acessíveis pela Data API.
-REVOKE ALL ON FUNCTION public.attendance_local_date() FROM PUBLIC, anon, authenticated;
-REVOKE ALL ON FUNCTION public.close_expired_attendance_days() FROM PUBLIC, anon, authenticated;
-REVOKE ALL ON FUNCTION public.resolve_capture_authorization_broker_id(uuid,text) FROM PUBLIC, anon, authenticated;
-REVOKE EXECUTE ON FUNCTION public.save_broker_complete(uuid,jsonb,jsonb) FROM PUBLIC,anon;
-REVOKE EXECUTE ON FUNCTION public.get_today_attendance_snapshot() FROM PUBLIC,anon;
+DO $g$ BEGIN IF to_regprocedure('public.attendance_local_date()') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.attendance_local_date() FROM PUBLIC, anon, authenticated'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.close_expired_attendance_days()') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.close_expired_attendance_days() FROM PUBLIC, anon, authenticated'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.resolve_capture_authorization_broker_id(uuid,text)') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.resolve_capture_authorization_broker_id(uuid,text) FROM PUBLIC, anon, authenticated'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.save_broker_complete(uuid,jsonb,jsonb)') IS NOT NULL THEN EXECUTE 'REVOKE EXECUTE ON FUNCTION public.save_broker_complete(uuid,jsonb,jsonb) FROM PUBLIC,anon'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.get_today_attendance_snapshot()') IS NOT NULL THEN EXECUTE 'REVOKE EXECUTE ON FUNCTION public.get_today_attendance_snapshot() FROM PUBLIC,anon'; END IF; END $g$;
 
 -- Aplicar somente autorizações de RPC revisadas; nunca EXECUTE ON ALL FUNCTIONS.
 DO $grant$

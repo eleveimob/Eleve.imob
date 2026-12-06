@@ -282,17 +282,17 @@ BEGIN
 END;
 $$;
 
-GRANT EXECUTE
+DO $g$ BEGIN IF to_regprocedure('public.generate_financial_authorization(uuid, numeric, uuid, uuid)') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE
 ON FUNCTION public.generate_financial_authorization(uuid, numeric, uuid, uuid)
-TO authenticated, service_role;
+TO authenticated, service_role'; END IF; END $g$;
 
-GRANT EXECUTE
+DO $g$ BEGIN IF to_regprocedure('public.authorize_financial_payment(uuid)') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE
 ON FUNCTION public.authorize_financial_payment(uuid)
-TO authenticated, service_role;
+TO authenticated, service_role'; END IF; END $g$;
 
-GRANT EXECUTE
+DO $g$ BEGIN IF to_regprocedure('public.register_financial_payment(uuid, numeric, uuid, uuid)') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE
 ON FUNCTION public.register_financial_payment(uuid, numeric, uuid, uuid)
-TO authenticated, service_role;
+TO authenticated, service_role'; END IF; END $g$;
 
 CREATE OR REPLACE FUNCTION public.touch_updated_at()
 RETURNS trigger

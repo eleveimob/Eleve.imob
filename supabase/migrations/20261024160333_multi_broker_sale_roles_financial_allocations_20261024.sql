@@ -45,7 +45,7 @@ END $$;
 DROP TRIGGER IF EXISTS trg_sync_sale_captors_to_capture ON public.sales;
 CREATE TRIGGER trg_sync_sale_captors_to_capture AFTER INSERT OR UPDATE OF captor_broker_ids,property_code ON public.sales
 FOR EACH ROW EXECUTE FUNCTION public.sync_sale_captors_to_existing_capture();
-REVOKE ALL ON FUNCTION public.sync_sale_captors_to_existing_capture() FROM PUBLIC,anon,authenticated;
+DO $g$ BEGIN IF to_regprocedure('public.sync_sale_captors_to_existing_capture()') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.sync_sale_captors_to_existing_capture() FROM PUBLIC,anon,authenticated'; END IF; END $g$;
 
 -- Cálculo financeiro por pessoa. Partes são distribuídas sem repetir o total das categorias.
 CREATE TABLE IF NOT EXISTS public.financial_participant_allocations (
@@ -112,7 +112,7 @@ DROP TRIGGER IF EXISTS trg_rebuild_financial_participants ON public.financial_pa
 CREATE TRIGGER trg_rebuild_financial_participants AFTER INSERT OR UPDATE OF seller_amount,seller_amount_2,captor_amount,captor_amount_2,manager_amount,
 seller_broker_id,seller_broker_2_id,captor_broker_id,captor_broker_2_id,manager_broker_id
 ON public.financial_payments FOR EACH ROW EXECUTE FUNCTION public.rebuild_financial_participant_allocations();
-REVOKE ALL ON FUNCTION public.rebuild_financial_participant_allocations() FROM PUBLIC,anon,authenticated;
+DO $g$ BEGIN IF to_regprocedure('public.rebuild_financial_participant_allocations()') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.rebuild_financial_participant_allocations() FROM PUBLIC,anon,authenticated'; END IF; END $g$;
 
 CREATE OR REPLACE FUNCTION public.resync_allocations_for_sale()
 RETURNS trigger LANGUAGE plpgsql SECURITY DEFINER SET search_path='' AS $$
@@ -133,11 +133,11 @@ BEGIN
   IF NOT FOUND THEN RETURN; END IF;
   UPDATE public.financial_payments SET manager_amount=manager_amount WHERE id=_payment_id;
 END $$;
-REVOKE ALL ON FUNCTION public.rebuild_financial_participant_allocations_for_id(uuid) FROM PUBLIC,anon,authenticated;
+DO $g$ BEGIN IF to_regprocedure('public.rebuild_financial_participant_allocations_for_id(uuid)') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.rebuild_financial_participant_allocations_for_id(uuid) FROM PUBLIC,anon,authenticated'; END IF; END $g$;
 DROP TRIGGER IF EXISTS trg_resync_sale_allocations ON public.sales;
 CREATE TRIGGER trg_resync_sale_allocations AFTER UPDATE OF seller_partner_ids,captor_broker_ids,manager_broker_ids,fifty_broker_id ON public.sales
 FOR EACH ROW EXECUTE FUNCTION public.resync_allocations_for_sale();
-REVOKE ALL ON FUNCTION public.resync_allocations_for_sale() FROM PUBLIC,anon,authenticated;
+DO $g$ BEGIN IF to_regprocedure('public.resync_allocations_for_sale()') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.resync_allocations_for_sale() FROM PUBLIC,anon,authenticated'; END IF; END $g$;
 
 -- Histórico: a partir de agora participações são rastreáveis inclusive em pagamentos legados.
 UPDATE public.financial_payments SET manager_amount=manager_amount;
@@ -159,5 +159,5 @@ LANGUAGE sql STABLE SECURITY DEFINER SET search_path='' AS $$
  GROUP BY fp.id,s.id,s.property_code,s.sale_date,fp.payment_status,fp.paid_at
  ORDER BY s.sale_date DESC;
 $$;
-REVOKE ALL ON FUNCTION public.my_financial_results(integer,integer) FROM PUBLIC,anon;
-GRANT EXECUTE ON FUNCTION public.my_financial_results(integer,integer) TO authenticated;
+DO $g$ BEGIN IF to_regprocedure('public.my_financial_results(integer,integer)') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.my_financial_results(integer,integer) FROM PUBLIC,anon'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.my_financial_results(integer,integer)') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.my_financial_results(integer,integer) TO authenticated'; END IF; END $g$;

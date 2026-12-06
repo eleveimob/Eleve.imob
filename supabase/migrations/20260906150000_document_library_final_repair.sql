@@ -19,8 +19,8 @@ AS $$
   );
 $$;
 
-GRANT EXECUTE ON FUNCTION public.is_admin(uuid) TO authenticated;
-GRANT EXECUTE ON FUNCTION public.is_admin(uuid) TO service_role;
+DO $g$ BEGIN IF to_regprocedure('public.is_admin(uuid)') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.is_admin(uuid) TO authenticated'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.is_admin(uuid)') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.is_admin(uuid) TO service_role'; END IF; END $g$;
 
 CREATE TABLE IF NOT EXISTS public.document_files (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
@@ -108,7 +108,7 @@ BEGIN
 END;
 $$;
 
-GRANT EXECUTE ON FUNCTION public.ensure_document_library() TO authenticated;
-GRANT EXECUTE ON FUNCTION public.ensure_document_library() TO service_role;
+DO $g$ BEGIN IF to_regprocedure('public.ensure_document_library()') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.ensure_document_library() TO authenticated'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.ensure_document_library()') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.ensure_document_library() TO service_role'; END IF; END $g$;
 
 SELECT 'BIBLIOTECA ELEVE REPARADA COM SUCESSO' AS resultado;

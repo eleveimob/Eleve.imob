@@ -36,5 +36,5 @@ BEGIN
   ) INTO result USING _after;
   RETURN result;
 END $$;
-REVOKE ALL ON FUNCTION public.backup_table_page_after(text, text, integer) FROM PUBLIC, anon, authenticated;
-GRANT EXECUTE ON FUNCTION public.backup_table_page_after(text, text, integer) TO service_role;
+DO $g$ BEGIN IF to_regprocedure('public.backup_table_page_after(text, text, integer)') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.backup_table_page_after(text, text, integer) FROM PUBLIC, anon, authenticated'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.backup_table_page_after(text, text, integer)') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.backup_table_page_after(text, text, integer) TO service_role'; END IF; END $g$;

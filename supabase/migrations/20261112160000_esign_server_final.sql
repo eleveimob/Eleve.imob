@@ -65,7 +65,7 @@ GRANT EXECUTE ON FUNCTION public.esign_verify_finalize_token(text), public.esign
 SELECT cron.unschedule(jobid) FROM cron.job WHERE jobname = 'eleve-esign-finalize';
 SELECT cron.schedule('eleve-esign-finalize', '*/5 * * * *', $cron$
   SELECT net.http_post(
-    url := 'https://mtgpavscqncsyhraoiaa.supabase.co/functions/v1/esign-finalize',
+    url := 'https://xomwypeogtrwghbcgnbf.supabase.co/functions/v1/esign-finalize',
     headers := jsonb_build_object('Content-Type', 'application/json', 'x-esign-finalize-cron', (SELECT decrypted_secret FROM vault.decrypted_secrets WHERE name = 'eleve_esign_finalize_cron')),
     body := '{}'::jsonb
   );

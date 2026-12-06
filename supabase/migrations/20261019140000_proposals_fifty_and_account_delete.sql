@@ -65,8 +65,8 @@ BEGIN
 END;
 $$;
 
-REVOKE ALL ON FUNCTION public.admin_delete_user(uuid) FROM PUBLIC, anon;
-GRANT EXECUTE ON FUNCTION public.admin_delete_user(uuid) TO authenticated, service_role;
+DO $g$ BEGIN IF to_regprocedure('public.admin_delete_user(uuid)') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.admin_delete_user(uuid) FROM PUBLIC, anon'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.admin_delete_user(uuid)') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.admin_delete_user(uuid) TO authenticated, service_role'; END IF; END $g$;
 
 -- =========================================================
 -- 3. Links úteis: logo personalizado (opcional)

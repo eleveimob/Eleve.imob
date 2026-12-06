@@ -59,8 +59,8 @@ BEGIN
 END;
 $$;
 
-REVOKE ALL ON FUNCTION public.close_expired_attendance_days() FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION public.close_expired_attendance_days() TO authenticated, service_role;
+DO $g$ BEGIN IF to_regprocedure('public.close_expired_attendance_days()') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.close_expired_attendance_days() FROM PUBLIC'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.close_expired_attendance_days()') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.close_expired_attendance_days() TO authenticated, service_role'; END IF; END $g$;
 
 -- =========================================================
 -- 3. HISTÓRICO: ESTADO INICIAL X MUDANÇA REAL
@@ -235,8 +235,8 @@ BEGIN
 END;
 $$;
 
-REVOKE ALL ON FUNCTION public.draw_attendance_order(uuid) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION public.draw_attendance_order(uuid) TO authenticated, service_role;
+DO $g$ BEGIN IF to_regprocedure('public.draw_attendance_order(uuid)') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.draw_attendance_order(uuid) FROM PUBLIC'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.draw_attendance_order(uuid)') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.draw_attendance_order(uuid) TO authenticated, service_role'; END IF; END $g$;
 
 -- =========================================================
 -- 5. GERA A SESSÃO DO DIA
@@ -328,8 +328,8 @@ BEGIN
 END;
 $$;
 
-REVOKE ALL ON FUNCTION public.generate_attendance_order(uuid[]) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION public.generate_attendance_order(uuid[]) TO authenticated, service_role;
+DO $g$ BEGIN IF to_regprocedure('public.generate_attendance_order(uuid[])') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.generate_attendance_order(uuid[]) FROM PUBLIC'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.generate_attendance_order(uuid[])') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.generate_attendance_order(uuid[]) TO authenticated, service_role'; END IF; END $g$;
 
 -- =========================================================
 -- 6. ALTERAÇÃO DE STATUS SOMENTE NA ROLETA ATUAL
@@ -370,8 +370,8 @@ BEGIN
 END;
 $$;
 
-REVOKE ALL ON FUNCTION public.update_attendance_status(uuid, public.attendance_status) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION public.update_attendance_status(uuid, public.attendance_status) TO authenticated, service_role;
+DO $g$ BEGIN IF to_regprocedure('public.update_attendance_status(uuid, public.attendance_status)') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.update_attendance_status(uuid, public.attendance_status) FROM PUBLIC'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.update_attendance_status(uuid, public.attendance_status)') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.update_attendance_status(uuid, public.attendance_status) TO authenticated, service_role'; END IF; END $g$;
 
 -- =========================================================
 -- 7. RETORNO DO AUSENTE À FILA ATUAL
@@ -429,8 +429,8 @@ BEGIN
 END;
 $$;
 
-REVOKE ALL ON FUNCTION public.restore_attendance_entry(uuid) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION public.restore_attendance_entry(uuid) TO authenticated, service_role;
+DO $g$ BEGIN IF to_regprocedure('public.restore_attendance_entry(uuid)') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.restore_attendance_entry(uuid) FROM PUBLIC'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.restore_attendance_entry(uuid)') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.restore_attendance_entry(uuid) TO authenticated, service_role'; END IF; END $g$;
 
 -- =========================================================
 -- 8. SNAPSHOT EXCLUSIVO DA ROLETA ATUAL
@@ -516,8 +516,8 @@ BEGIN
 END;
 $$;
 
-REVOKE ALL ON FUNCTION public.get_today_attendance_snapshot() FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION public.get_today_attendance_snapshot() TO authenticated, service_role;
+DO $g$ BEGIN IF to_regprocedure('public.get_today_attendance_snapshot()') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.get_today_attendance_snapshot() FROM PUBLIC'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.get_today_attendance_snapshot()') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.get_today_attendance_snapshot() TO authenticated, service_role'; END IF; END $g$;
 
 -- =========================================================
 -- 9. RELATÓRIO MENSAL COMPLETO
@@ -725,8 +725,8 @@ BEGIN
 END;
 $$;
 
-REVOKE ALL ON FUNCTION public.attendance_monthly_report_json(integer, integer) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION public.attendance_monthly_report_json(integer, integer) TO authenticated, service_role;
+DO $g$ BEGIN IF to_regprocedure('public.attendance_monthly_report_json(integer, integer)') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.attendance_monthly_report_json(integer, integer) FROM PUBLIC'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.attendance_monthly_report_json(integer, integer)') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.attendance_monthly_report_json(integer, integer) TO authenticated, service_role'; END IF; END $g$;
 
 -- =========================================================
 -- 10. CONFIRMAÇÃO

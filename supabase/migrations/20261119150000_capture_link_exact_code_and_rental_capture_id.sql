@@ -19,8 +19,8 @@ BEGIN
   RETURN QUERY SELECT l.id, l.status, l.seller_name, l.expires_at, l.kind FROM public.capture_authorization_links l WHERE l.id = resolved_id AND l.status <> 'cancelled';
 END;
 $function$;
-REVOKE ALL ON FUNCTION public.get_public_capture_authorization_link(text) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION public.get_public_capture_authorization_link(text) TO anon, authenticated, service_role;
+DO $g$ BEGIN IF to_regprocedure('public.get_public_capture_authorization_link(text)') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.get_public_capture_authorization_link(text) FROM PUBLIC'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.get_public_capture_authorization_link(text)') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.get_public_capture_authorization_link(text) TO anon, authenticated, service_role'; END IF; END $g$;
 
 CREATE OR REPLACE FUNCTION public.submit_capture_authorization(_link_id text, _payload jsonb)
 RETURNS uuid LANGUAGE plpgsql SECURITY DEFINER SET search_path TO 'public' AS $function$
@@ -39,8 +39,8 @@ BEGIN
   RETURN public.submit_capture_authorization_by_id(resolved_link_id, _payload);
 END;
 $function$;
-REVOKE ALL ON FUNCTION public.submit_capture_authorization(text, jsonb) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION public.submit_capture_authorization(text, jsonb) TO anon, authenticated, service_role;
+DO $g$ BEGIN IF to_regprocedure('public.submit_capture_authorization(text, jsonb)') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.submit_capture_authorization(text, jsonb) FROM PUBLIC'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.submit_capture_authorization(text, jsonb)') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.submit_capture_authorization(text, jsonb) TO anon, authenticated, service_role'; END IF; END $g$;
 
 ALTER TABLE public.rentals ADD COLUMN IF NOT EXISTS capture_id uuid REFERENCES public.property_captures(id) ON DELETE SET NULL;
 CREATE INDEX IF NOT EXISTS rentals_capture_id_idx ON public.rentals (capture_id) WHERE capture_id IS NOT NULL;

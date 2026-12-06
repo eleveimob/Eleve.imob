@@ -3,7 +3,7 @@
 DO $do$
 DECLARE def text;
 BEGIN
-  def := pg_get_functiondef('public.lead_dashboard(date,date,uuid,text,timestamptz)'::regprocedure);
+  def := pg_get_functiondef(to_regprocedure('public.lead_dashboard(date,date,uuid,text,timestamptz)'));
   IF position('NOT director OR l.owner_broker_id IS NULL' IN def) = 0 THEN
     def := regexp_replace(def, 'eff := CASE WHEN director THEN _broker ELSE NULL END;', 'eff := NULL;');
     def := regexp_replace(def, 'FROM l\s+GROUP BY l\.owner_broker_id\s*\)', 'FROM l WHERE NOT director OR l.owner_broker_id IS NULL GROUP BY l.owner_broker_id )');

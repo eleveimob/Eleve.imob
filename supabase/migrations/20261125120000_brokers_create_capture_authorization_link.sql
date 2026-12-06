@@ -3,7 +3,7 @@
 DO $do$
 DECLARE def text;
 BEGIN
-  def := pg_get_functiondef('public.create_capture_authorization_link(text,uuid,uuid[],text)'::regprocedure);
+  def := pg_get_functiondef(to_regprocedure('public.create_capture_authorization_link(text,uuid,uuid[],text)'));
   IF position('eleve_approved_broker_id' IN def) = 0 THEN
     def := replace(def, 'IF NOT public.is_admin() THEN RAISE EXCEPTION ''Somente gestor autorizado pode criar links.''; END IF;',
       'IF NOT (public.is_admin() OR (public.eleve_approved_broker_id() IS NOT NULL AND public.has_page_access(''captures'', true) AND _seller_broker_id = public.eleve_approved_broker_id())) THEN RAISE EXCEPTION ''Você só pode criar links de autorização em seu próprio nome.''; END IF;');

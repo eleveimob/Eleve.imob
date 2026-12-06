@@ -21,7 +21,7 @@ create index if not exists whatsapp_conversations_followup_idx
 DO $secret$
 BEGIN
   IF NOT EXISTS (SELECT 1 FROM vault.secrets WHERE name = 'eleve_whatsapp_cron_secret') THEN
-    PERFORM vault.create_secret(encode(gen_random_bytes(32), 'hex'), 'eleve_whatsapp_cron_secret', 'Token do pg_cron para a retomada de contato do bot de WhatsApp');
+    PERFORM vault.create_secret(encode(extensions.gen_random_bytes(32), 'hex'), 'eleve_whatsapp_cron_secret', 'Token do pg_cron para a retomada de contato do bot de WhatsApp');
   END IF;
 END $secret$;
 
@@ -32,14 +32,14 @@ as $$
     select 1 from vault.decrypted_secrets d where d.name = 'eleve_whatsapp_cron_secret' and d.decrypted_secret = _token
   ), false)
 $$;
-revoke all on function public.eleve_verify_whatsapp_cron_token(text) from public, anon, authenticated;
-grant execute on function public.eleve_verify_whatsapp_cron_token(text) to service_role;
+DO $g$ BEGIN IF to_regprocedure('public.eleve_verify_whatsapp_cron_token(text)') IS NOT NULL THEN EXECUTE 'revoke all on function public.eleve_verify_whatsapp_cron_token(text) from public, anon, authenticated'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.eleve_verify_whatsapp_cron_token(text)') IS NOT NULL THEN EXECUTE 'grant execute on function public.eleve_verify_whatsapp_cron_token(text) to service_role'; END IF; END $g$;
 
 -- 4) A cada minuto: quem está há 10 min sem responder ao bot recebe UMA retomada.
 select cron.unschedule(jobid) from cron.job where jobname = 'eleve-whatsapp-followup';
 select cron.schedule('eleve-whatsapp-followup', '* * * * *', $cron$
   select net.http_post(
-    url := 'https://mtgpavscqncsyhraoiaa.supabase.co/functions/v1/whatsapp-bot',
+    url := 'https://xomwypeogtrwghbcgnbf.supabase.co/functions/v1/whatsapp-bot',
     headers := jsonb_build_object(
       'Content-Type', 'application/json',
       'x-whatsapp-cron-secret', (select decrypted_secret from vault.decrypted_secrets where name = 'eleve_whatsapp_cron_secret')

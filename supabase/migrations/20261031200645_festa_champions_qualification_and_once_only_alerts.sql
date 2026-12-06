@@ -56,8 +56,8 @@ begin
   'captures_missing',greatest(0,48-v_caps),
   'computed_at',now());
 end $$;
-revoke all on function public.my_festa_champions_progress() from public,anon;
-grant execute on function public.my_festa_champions_progress() to authenticated;
+DO $g$ BEGIN IF to_regprocedure('public.my_festa_champions_progress()') IS NOT NULL THEN EXECUTE 'revoke all on function public.my_festa_champions_progress() from public,anon'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.my_festa_champions_progress()') IS NOT NULL THEN EXECUTE 'grant execute on function public.my_festa_champions_progress() to authenticated'; END IF; END $g$;
 
 create or replace function public.claim_my_festa_champions_alert()
 returns jsonb language plpgsql security definer set search_path='' as $$
@@ -74,5 +74,5 @@ begin
  if v_id is null then return null;end if;
  return v_progress||jsonb_build_object('alert_id',v_id,'kind',v_kind);
 end $$;
-revoke all on function public.claim_my_festa_champions_alert() from public,anon;
-grant execute on function public.claim_my_festa_champions_alert() to authenticated;
+DO $g$ BEGIN IF to_regprocedure('public.claim_my_festa_champions_alert()') IS NOT NULL THEN EXECUTE 'revoke all on function public.claim_my_festa_champions_alert() from public,anon'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.claim_my_festa_champions_alert()') IS NOT NULL THEN EXECUTE 'grant execute on function public.claim_my_festa_champions_alert() to authenticated'; END IF; END $g$;

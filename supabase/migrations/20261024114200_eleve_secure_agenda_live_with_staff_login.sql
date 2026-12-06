@@ -27,7 +27,7 @@ BEGIN
  WHERE i.id=_item_id AND a.id=i.agenda_id AND a.share_code=_code;
  RETURN FOUND;
 END $$;
-REVOKE ALL ON FUNCTION public.get_public_meeting_agenda(text) FROM PUBLIC,anon;
-REVOKE ALL ON FUNCTION public.toggle_public_meeting_agenda_item(text,uuid,boolean) FROM PUBLIC,anon;
-GRANT EXECUTE ON FUNCTION public.get_public_meeting_agenda(text) TO authenticated;
-GRANT EXECUTE ON FUNCTION public.toggle_public_meeting_agenda_item(text,uuid,boolean) TO authenticated;
+DO $g$ BEGIN IF to_regprocedure('public.get_public_meeting_agenda(text)') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.get_public_meeting_agenda(text) FROM PUBLIC,anon'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.toggle_public_meeting_agenda_item(text,uuid,boolean)') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.toggle_public_meeting_agenda_item(text,uuid,boolean) FROM PUBLIC,anon'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.get_public_meeting_agenda(text)') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.get_public_meeting_agenda(text) TO authenticated'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.toggle_public_meeting_agenda_item(text,uuid,boolean)') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.toggle_public_meeting_agenda_item(text,uuid,boolean) TO authenticated'; END IF; END $g$;

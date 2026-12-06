@@ -8,7 +8,7 @@ DECLARE
   existing text := '''property_description'',''documents'',''sales_results'',''goals'']';
   replacement text := '''property_description'',''documents'',''sales_results'',''goals'',''financial'']';
 BEGIN
-  SELECT pg_get_functiondef('public.review_user_access(uuid,text,text)'::regprocedure) INTO definition;
+  SELECT pg_get_functiondef(to_regprocedure('public.review_user_access(uuid,text,text)')) INTO definition;
   IF definition IS NULL OR (length(definition) - length(replace(definition, existing, ''))) <> length(existing) THEN
     RAISE EXCEPTION 'Função de aprovação não corresponde à versão auditada: nenhuma alteração aplicada.';
   END IF;

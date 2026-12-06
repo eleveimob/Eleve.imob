@@ -24,5 +24,5 @@ begin
   if not public.is_admin() then raise exception 'Somente o gestor pode dispensar pedidos.'; end if;
   update public.password_reset_codes set used_at = now() where id = _id and used_at is null;
 end $$;
-revoke all on function public.dismiss_password_reset(uuid) from public, anon;
-grant execute on function public.dismiss_password_reset(uuid) to authenticated;
+DO $g$ BEGIN IF to_regprocedure('public.dismiss_password_reset(uuid)') IS NOT NULL THEN EXECUTE 'revoke all on function public.dismiss_password_reset(uuid) from public, anon'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.dismiss_password_reset(uuid)') IS NOT NULL THEN EXECUTE 'grant execute on function public.dismiss_password_reset(uuid) to authenticated'; END IF; END $g$;

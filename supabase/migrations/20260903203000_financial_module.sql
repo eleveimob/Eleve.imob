@@ -183,13 +183,13 @@ BEGIN
 END;
 $$;
 
-GRANT EXECUTE
+DO $g$ BEGIN IF to_regprocedure('public.register_financial_payment(uuid, numeric, uuid, uuid)') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE
 ON FUNCTION public.register_financial_payment(uuid, numeric, uuid, uuid)
-TO authenticated;
+TO authenticated'; END IF; END $g$;
 
-GRANT EXECUTE
+DO $g$ BEGIN IF to_regprocedure('public.register_financial_payment(uuid, numeric, uuid, uuid)') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE
 ON FUNCTION public.register_financial_payment(uuid, numeric, uuid, uuid)
-TO service_role;
+TO service_role'; END IF; END $g$;
 
 DROP TRIGGER IF EXISTS financial_payments_touch
 ON public.financial_payments;

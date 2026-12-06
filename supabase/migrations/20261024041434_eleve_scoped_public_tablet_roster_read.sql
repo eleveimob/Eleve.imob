@@ -15,7 +15,7 @@ BEGIN
        photo_url=EXCLUDED.photo_url,active=EXCLUDED.active,updated_at=now();
   RETURN NEW;
 END $$;
-REVOKE EXECUTE ON FUNCTION public.sync_attendance_checkin_snapshot_broker_trigger() FROM PUBLIC,anon,authenticated;
+DO $g$ BEGIN IF to_regprocedure('public.sync_attendance_checkin_snapshot_broker_trigger()') IS NOT NULL THEN EXECUTE 'REVOKE EXECUTE ON FUNCTION public.sync_attendance_checkin_snapshot_broker_trigger() FROM PUBLIC,anon,authenticated'; END IF; END $g$;
 UPDATE public.attendance_checkin_snapshot s
   SET active=b.active FROM public.brokers b WHERE b.id=s.broker_id;
 

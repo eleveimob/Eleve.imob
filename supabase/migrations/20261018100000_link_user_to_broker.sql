@@ -66,5 +66,5 @@ BEGIN
 END;
 $$;
 
-REVOKE ALL ON FUNCTION public.link_user_to_broker(uuid, uuid) FROM PUBLIC, anon;
-GRANT EXECUTE ON FUNCTION public.link_user_to_broker(uuid, uuid) TO authenticated, service_role;
+DO $g$ BEGIN IF to_regprocedure('public.link_user_to_broker(uuid, uuid)') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.link_user_to_broker(uuid, uuid) FROM PUBLIC, anon'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.link_user_to_broker(uuid, uuid)') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.link_user_to_broker(uuid, uuid) TO authenticated, service_role'; END IF; END $g$;

@@ -279,9 +279,9 @@ SET seller_broker_id = public.resolve_capture_authorization_broker_id(link.creat
 WHERE link.seller_broker_id IS NULL
   AND public.resolve_capture_authorization_broker_id(link.created_by, link.seller_name) IS NOT NULL;
 
-REVOKE ALL ON FUNCTION public.resolve_capture_authorization_broker_id(uuid, text) FROM PUBLIC;
-REVOKE ALL ON FUNCTION public.sync_signed_capture_authorization_to_capture() FROM PUBLIC;
-REVOKE ALL ON FUNCTION public.assign_capture_authorization_property_code(text, text) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION public.assign_capture_authorization_property_code(text, text) TO authenticated;
+DO $g$ BEGIN IF to_regprocedure('public.resolve_capture_authorization_broker_id(uuid, text)') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.resolve_capture_authorization_broker_id(uuid, text) FROM PUBLIC'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.sync_signed_capture_authorization_to_capture()') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.sync_signed_capture_authorization_to_capture() FROM PUBLIC'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.assign_capture_authorization_property_code(text, text)') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.assign_capture_authorization_property_code(text, text) FROM PUBLIC'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.assign_capture_authorization_property_code(text, text)') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.assign_capture_authorization_property_code(text, text) TO authenticated'; END IF; END $g$;
 
 SELECT 'CORRETOR RESPONSÁVEL RECUPERADO E CAPTAÇÕES ANTIGAS SINCRONIZADAS' AS resultado;

@@ -7,8 +7,8 @@ AS $$
    AND p.approved AND p.access_status='approved'
    AND p.assigned_role IN ('gerente','administrativo','juridico')),false);
 $$;
-REVOKE ALL ON FUNCTION public.eleve_staff_can(text,boolean) FROM PUBLIC,anon;
-GRANT EXECUTE ON FUNCTION public.eleve_staff_can(text,boolean) TO authenticated;
+DO $g$ BEGIN IF to_regprocedure('public.eleve_staff_can(text,boolean)') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.eleve_staff_can(text,boolean) FROM PUBLIC,anon'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.eleve_staff_can(text,boolean)') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.eleve_staff_can(text,boolean) TO authenticated'; END IF; END $g$;
 
 DO $policy$
 BEGIN

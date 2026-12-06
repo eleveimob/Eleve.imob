@@ -183,10 +183,10 @@ AS $$
   LIMIT greatest(1, least(coalesce(p_limit, 25), 50));
 $$;
 
-REVOKE ALL ON FUNCTION public.normalize_city_address(text) FROM PUBLIC, anon;
-GRANT EXECUTE ON FUNCTION public.normalize_city_address(text) TO authenticated;
-REVOKE ALL ON FUNCTION public.search_city_property_candidates(text, text, text, integer) FROM PUBLIC, anon;
-GRANT EXECUTE ON FUNCTION public.search_city_property_candidates(text, text, text, integer) TO authenticated;
+DO $g$ BEGIN IF to_regprocedure('public.normalize_city_address(text)') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.normalize_city_address(text) FROM PUBLIC, anon'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.normalize_city_address(text)') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.normalize_city_address(text) TO authenticated'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.search_city_property_candidates(text, text, text, integer)') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.search_city_property_candidates(text, text, text, integer) FROM PUBLIC, anon'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.search_city_property_candidates(text, text, text, integer)') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.search_city_property_candidates(text, text, text, integer) TO authenticated'; END IF; END $g$;
 
 CREATE TABLE IF NOT EXISTS public.active_capture_prospects (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),

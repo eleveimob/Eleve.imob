@@ -32,8 +32,8 @@ BEGIN
 EXCEPTION WHEN others THEN RETURN false;
 END;
 $$;
-REVOKE ALL ON FUNCTION public.proposal_link_valid_date(text) FROM PUBLIC, anon, authenticated;
-GRANT EXECUTE ON FUNCTION public.proposal_link_valid_date(text) TO service_role;
+DO $g$ BEGIN IF to_regprocedure('public.proposal_link_valid_date(text)') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.proposal_link_valid_date(text) FROM PUBLIC, anon, authenticated'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.proposal_link_valid_date(text)') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.proposal_link_valid_date(text) TO service_role'; END IF; END $g$;
 
 -- Igual à versão de 20261113140000, mais a validação das datas (nascimento do proponente e do segundo, validade da proposta).
 -- STABLE (e não IMMUTABLE) porque a data de nascimento é comparada com o dia de hoje.
@@ -79,5 +79,5 @@ BEGIN
   RETURN out;
 END;
 $$;
-REVOKE ALL ON FUNCTION public.proposal_link_clean_form(jsonb) FROM PUBLIC, anon, authenticated;
-GRANT EXECUTE ON FUNCTION public.proposal_link_clean_form(jsonb) TO service_role;
+DO $g$ BEGIN IF to_regprocedure('public.proposal_link_clean_form(jsonb)') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.proposal_link_clean_form(jsonb) FROM PUBLIC, anon, authenticated'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.proposal_link_clean_form(jsonb)') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.proposal_link_clean_form(jsonb) TO service_role'; END IF; END $g$;

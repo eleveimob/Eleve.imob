@@ -50,7 +50,7 @@ BEGIN
 END;
 $$;
 
-REVOKE ALL ON FUNCTION public.cancel_capture_authorization_link(text) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION public.cancel_capture_authorization_link(text) TO authenticated;
+DO $g$ BEGIN IF to_regprocedure('public.cancel_capture_authorization_link(text)') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.cancel_capture_authorization_link(text) FROM PUBLIC'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.cancel_capture_authorization_link(text)') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.cancel_capture_authorization_link(text) TO authenticated'; END IF; END $g$;
 
 SELECT 'CANCELAMENTO DE AUTORIZAÇÕES CORRIGIDO COM SUCESSO' AS resultado;

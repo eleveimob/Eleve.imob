@@ -251,8 +251,8 @@ BEGIN
   );
 END;
 $$;
-REVOKE ALL ON FUNCTION public.duty_week_for_download() FROM PUBLIC, anon;
-GRANT EXECUTE ON FUNCTION public.duty_week_for_download() TO authenticated;
+DO $g$ BEGIN IF to_regprocedure('public.duty_week_for_download()') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.duty_week_for_download() FROM PUBLIC, anon'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.duty_week_for_download()') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.duty_week_for_download() TO authenticated'; END IF; END $g$;
 
 /* ----------------------------------------------------------------------------------------- auditoria */
 
@@ -341,8 +341,8 @@ BEGIN
   END IF;
 END;
 $$;
-REVOKE ALL ON FUNCTION public.set_user_access_role(uuid, text) FROM PUBLIC, anon;
-GRANT EXECUTE ON FUNCTION public.set_user_access_role(uuid, text) TO authenticated;
+DO $g$ BEGIN IF to_regprocedure('public.set_user_access_role(uuid, text)') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.set_user_access_role(uuid, text) FROM PUBLIC, anon'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.set_user_access_role(uuid, text)') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.set_user_access_role(uuid, text) TO authenticated'; END IF; END $g$;
 
 /* ----------------------------------------------------------------------------------------- autorização de pagamento: gerada → assinada → paga */
 
@@ -509,8 +509,8 @@ BEGIN
   RETURN payment_row.id;
 END;
 $function$;
-REVOKE ALL ON FUNCTION public.sign_financial_authorization(uuid) FROM PUBLIC, anon;
-GRANT EXECUTE ON FUNCTION public.sign_financial_authorization(uuid) TO authenticated;
+DO $g$ BEGIN IF to_regprocedure('public.sign_financial_authorization(uuid)') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.sign_financial_authorization(uuid) FROM PUBLIC, anon'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.sign_financial_authorization(uuid)') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.sign_financial_authorization(uuid) TO authenticated'; END IF; END $g$;
 
 -- 3) Só a Secretária PAGA, e só depois da assinatura do Gestor.
 CREATE OR REPLACE FUNCTION public.authorize_financial_payment(_sale_id uuid)

@@ -98,13 +98,13 @@ BEGIN
 END;
 $$;
 
-REVOKE ALL
+DO $g$ BEGIN IF to_regprocedure('public.get_today_attendance_snapshot()') IS NOT NULL THEN EXECUTE 'REVOKE ALL
 ON FUNCTION public.get_today_attendance_snapshot()
-FROM PUBLIC;
+FROM PUBLIC'; END IF; END $g$;
 
-GRANT EXECUTE
+DO $g$ BEGIN IF to_regprocedure('public.get_today_attendance_snapshot()') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE
 ON FUNCTION public.get_today_attendance_snapshot()
-TO authenticated, service_role;
+TO authenticated, service_role'; END IF; END $g$;
 
 -- Reforça o relatório mensal: cada evento só pertence ao dia cuja data local
 -- coincide com a attendance_date da roleta. Eventos legados fora dessa janela
@@ -327,12 +327,12 @@ BEGIN
 END;
 $$;
 
-REVOKE ALL
+DO $g$ BEGIN IF to_regprocedure('public.attendance_monthly_report_json(integer, integer)') IS NOT NULL THEN EXECUTE 'REVOKE ALL
 ON FUNCTION public.attendance_monthly_report_json(integer, integer)
-FROM PUBLIC;
+FROM PUBLIC'; END IF; END $g$;
 
-GRANT EXECUTE
+DO $g$ BEGIN IF to_regprocedure('public.attendance_monthly_report_json(integer, integer)') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE
 ON FUNCTION public.attendance_monthly_report_json(integer, integer)
-TO authenticated, service_role;
+TO authenticated, service_role'; END IF; END $g$;
 
 SELECT 'HISTORICO DA ROLETA ISOLADO POR DATA COM SUCESSO' AS resultado;

@@ -133,5 +133,5 @@ BEGIN
      WHERE s.status <> 'cancelled' AND public.normalize_property_code(s.property_code) IS NOT NULL
      GROUP BY 1 HAVING count(*) > 1 ORDER BY 1;
 END $$;
-REVOKE ALL ON FUNCTION public.list_duplicate_sales() FROM PUBLIC, anon;
-GRANT EXECUTE ON FUNCTION public.list_duplicate_sales() TO authenticated;
+DO $g$ BEGIN IF to_regprocedure('public.list_duplicate_sales()') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.list_duplicate_sales() FROM PUBLIC, anon'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.list_duplicate_sales()') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.list_duplicate_sales() TO authenticated'; END IF; END $g$;

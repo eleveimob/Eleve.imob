@@ -217,8 +217,8 @@ BEGIN
 END;
 $$;
 
-REVOKE ALL ON FUNCTION public.checkin_attendance_kiosk(uuid, text) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION public.checkin_attendance_kiosk(uuid, text) TO anon, authenticated, service_role;
+DO $g$ BEGIN IF to_regprocedure('public.checkin_attendance_kiosk(uuid, text)') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.checkin_attendance_kiosk(uuid, text) FROM PUBLIC'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.checkin_attendance_kiosk(uuid, text)') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.checkin_attendance_kiosk(uuid, text) TO anon, authenticated, service_role'; END IF; END $g$;
 
 -- =========================================================
 -- 4. EXTRAI A LÓGICA DE SORTEIO/GERAÇÃO PARA FUNÇÕES INTERNAS
@@ -323,8 +323,8 @@ BEGIN
 END;
 $$;
 
-REVOKE ALL ON FUNCTION public._draw_attendance_order_core(uuid) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION public._draw_attendance_order_core(uuid) TO service_role;
+DO $g$ BEGIN IF to_regprocedure('public._draw_attendance_order_core(uuid)') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public._draw_attendance_order_core(uuid) FROM PUBLIC'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public._draw_attendance_order_core(uuid)') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public._draw_attendance_order_core(uuid) TO service_role'; END IF; END $g$;
 
 CREATE OR REPLACE FUNCTION public.draw_attendance_order(
   _day_id uuid
@@ -343,8 +343,8 @@ BEGIN
 END;
 $$;
 
-REVOKE ALL ON FUNCTION public.draw_attendance_order(uuid) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION public.draw_attendance_order(uuid) TO authenticated, service_role;
+DO $g$ BEGIN IF to_regprocedure('public.draw_attendance_order(uuid)') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.draw_attendance_order(uuid) FROM PUBLIC'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.draw_attendance_order(uuid)') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.draw_attendance_order(uuid) TO authenticated, service_role'; END IF; END $g$;
 
 CREATE OR REPLACE FUNCTION public._generate_attendance_order_core(
   _broker_ids uuid[],
@@ -427,8 +427,8 @@ BEGIN
 END;
 $$;
 
-REVOKE ALL ON FUNCTION public._generate_attendance_order_core(uuid[], uuid) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION public._generate_attendance_order_core(uuid[], uuid) TO service_role;
+DO $g$ BEGIN IF to_regprocedure('public._generate_attendance_order_core(uuid[], uuid)') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public._generate_attendance_order_core(uuid[], uuid) FROM PUBLIC'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public._generate_attendance_order_core(uuid[], uuid)') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public._generate_attendance_order_core(uuid[], uuid) TO service_role'; END IF; END $g$;
 
 CREATE OR REPLACE FUNCTION public.generate_attendance_order(
   _broker_ids uuid[]
@@ -447,8 +447,8 @@ BEGIN
 END;
 $$;
 
-REVOKE ALL ON FUNCTION public.generate_attendance_order(uuid[]) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION public.generate_attendance_order(uuid[]) TO authenticated, service_role;
+DO $g$ BEGIN IF to_regprocedure('public.generate_attendance_order(uuid[])') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.generate_attendance_order(uuid[]) FROM PUBLIC'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.generate_attendance_order(uuid[])') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.generate_attendance_order(uuid[]) TO authenticated, service_role'; END IF; END $g$;
 
 -- =========================================================
 -- 5. SORTEIO AUTOMÁTICO ÀS 09:30 (America/Sao_Paulo)
@@ -503,8 +503,8 @@ BEGIN
 END;
 $$;
 
-REVOKE ALL ON FUNCTION public.auto_draw_attendance_if_due() FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION public.auto_draw_attendance_if_due() TO service_role;
+DO $g$ BEGIN IF to_regprocedure('public.auto_draw_attendance_if_due()') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.auto_draw_attendance_if_due() FROM PUBLIC'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.auto_draw_attendance_if_due()') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.auto_draw_attendance_if_due() TO service_role'; END IF; END $g$;
 
 SELECT cron.unschedule('eleve-auto-draw-attendance')
 WHERE EXISTS (SELECT 1 FROM cron.job WHERE jobname = 'eleve-auto-draw-attendance');

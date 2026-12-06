@@ -11,8 +11,8 @@ BEGIN
    UPDATE public.brokers SET name=clean_name, updated_at=now() WHERE id=linked_broker;
  END IF;
 END $$;
-REVOKE ALL ON FUNCTION public.update_my_display_name(text) FROM PUBLIC,anon;
-GRANT EXECUTE ON FUNCTION public.update_my_display_name(text) TO authenticated;
+DO $g$ BEGIN IF to_regprocedure('public.update_my_display_name(text)') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.update_my_display_name(text) FROM PUBLIC,anon'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.update_my_display_name(text)') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.update_my_display_name(text) TO authenticated'; END IF; END $g$;
 CREATE OR REPLACE FUNCTION public.admin_delete_user(_user_id uuid)
 RETURNS void LANGUAGE plpgsql SECURITY DEFINER SET search_path = '' AS $$
 DECLARE target_email text;
@@ -27,5 +27,5 @@ BEGIN
  DELETE FROM public.profiles WHERE id=_user_id;
  DELETE FROM auth.users WHERE id=_user_id;
 END $$;
-REVOKE ALL ON FUNCTION public.admin_delete_user(uuid) FROM PUBLIC,anon;
-GRANT EXECUTE ON FUNCTION public.admin_delete_user(uuid) TO authenticated;
+DO $g$ BEGIN IF to_regprocedure('public.admin_delete_user(uuid)') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.admin_delete_user(uuid) FROM PUBLIC,anon'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.admin_delete_user(uuid)') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.admin_delete_user(uuid) TO authenticated'; END IF; END $g$;

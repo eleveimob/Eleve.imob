@@ -29,7 +29,7 @@ AS $$
    WHERE b.archived_at IS NULL
    GROUP BY b.id, b.name, b.photo_url
 $$;
-REVOKE ALL ON FUNCTION public.sales_ranking_credits(integer, integer) FROM PUBLIC, anon, authenticated;
+DO $g$ BEGIN IF to_regprocedure('public.sales_ranking_credits(integer, integer)') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.sales_ranking_credits(integer, integer) FROM PUBLIC, anon, authenticated'; END IF; END $g$;
 
 CREATE OR REPLACE FUNCTION public.sales_ranking_board(_year integer, _month integer DEFAULT NULL)
 RETURNS TABLE(broker_id uuid, broker_name text, photo_url text, sales_count numeric, sales_vgv numeric)
@@ -44,8 +44,8 @@ BEGIN
     FROM public.sales_ranking_credits(_year, _month) c
    ORDER BY c.signed_count DESC, c.signed_vgv DESC, c.broker_name;
 END $$;
-REVOKE ALL ON FUNCTION public.sales_ranking_board(integer, integer) FROM PUBLIC, anon;
-GRANT EXECUTE ON FUNCTION public.sales_ranking_board(integer, integer) TO authenticated;
+DO $g$ BEGIN IF to_regprocedure('public.sales_ranking_board(integer, integer)') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.sales_ranking_board(integer, integer) FROM PUBLIC, anon'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.sales_ranking_board(integer, integer)') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.sales_ranking_board(integer, integer) TO authenticated'; END IF; END $g$;
 
 CREATE OR REPLACE FUNCTION public.my_ranking_position(_year integer, _month integer DEFAULT NULL)
 RETURNS jsonb
@@ -70,5 +70,5 @@ AS $$
     FROM ranked r
    WHERE r.broker_id = public.current_broker_id();
 $$;
-REVOKE ALL ON FUNCTION public.my_ranking_position(integer, integer) FROM PUBLIC, anon;
-GRANT EXECUTE ON FUNCTION public.my_ranking_position(integer, integer) TO authenticated, service_role;
+DO $g$ BEGIN IF to_regprocedure('public.my_ranking_position(integer, integer)') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.my_ranking_position(integer, integer) FROM PUBLIC, anon'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.my_ranking_position(integer, integer)') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.my_ranking_position(integer, integer) TO authenticated, service_role'; END IF; END $g$;

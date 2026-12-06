@@ -84,8 +84,8 @@ AS $$
       )
   );
 $$;
-REVOKE ALL ON FUNCTION public.can_access_certificate_dossier(uuid) FROM PUBLIC, anon;
-GRANT EXECUTE ON FUNCTION public.can_access_certificate_dossier(uuid) TO authenticated, service_role;
+DO $g$ BEGIN IF to_regprocedure('public.can_access_certificate_dossier(uuid)') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.can_access_certificate_dossier(uuid) FROM PUBLIC, anon'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.can_access_certificate_dossier(uuid)') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.can_access_certificate_dossier(uuid) TO authenticated, service_role'; END IF; END $g$;
 
 ALTER TABLE public.certificate_dossiers ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.certificate_parties ENABLE ROW LEVEL SECURITY;

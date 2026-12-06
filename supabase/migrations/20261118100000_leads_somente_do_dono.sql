@@ -9,8 +9,8 @@ AS $function$
   SELECT p.broker_id FROM public.profiles p
   WHERE p.id = (SELECT auth.uid()) AND p.approved IS TRUE AND p.access_status = 'approved' AND p.broker_id IS NOT NULL LIMIT 1
 $function$;
-REVOKE ALL ON FUNCTION public.eleve_own_broker_id() FROM PUBLIC, anon;
-GRANT EXECUTE ON FUNCTION public.eleve_own_broker_id() TO authenticated;
+DO $g$ BEGIN IF to_regprocedure('public.eleve_own_broker_id()') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.eleve_own_broker_id() FROM PUBLIC, anon'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.eleve_own_broker_id()') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.eleve_own_broker_id() TO authenticated'; END IF; END $g$;
 
 -- ---- leads
 DROP POLICY IF EXISTS "leads read" ON public.leads;

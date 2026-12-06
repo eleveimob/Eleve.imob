@@ -25,6 +25,6 @@ AS $$
   GROUP BY s.broker_id;
 $$;
 
-REVOKE ALL ON FUNCTION public.ranking_summary(integer, integer) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION public.ranking_summary(integer, integer) TO authenticated;
-GRANT EXECUTE ON FUNCTION public.ranking_summary(integer, integer) TO service_role;
+DO $g$ BEGIN IF to_regprocedure('public.ranking_summary(integer, integer)') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.ranking_summary(integer, integer) FROM PUBLIC'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.ranking_summary(integer, integer)') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.ranking_summary(integer, integer) TO authenticated'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.ranking_summary(integer, integer)') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.ranking_summary(integer, integer) TO service_role'; END IF; END $g$;

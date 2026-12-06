@@ -41,8 +41,8 @@ BEGIN
 END;
 $$;
 
-REVOKE ALL ON FUNCTION public.save_broker_authorization_signature_path(uuid, text) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION public.save_broker_authorization_signature_path(uuid, text) TO authenticated;
+DO $g$ BEGIN IF to_regprocedure('public.save_broker_authorization_signature_path(uuid, text)') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.save_broker_authorization_signature_path(uuid, text) FROM PUBLIC'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.save_broker_authorization_signature_path(uuid, text)') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.save_broker_authorization_signature_path(uuid, text) TO authenticated'; END IF; END $g$;
 
 INSERT INTO storage.buckets (
   id,

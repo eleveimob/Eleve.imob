@@ -22,7 +22,7 @@ $function$;
 DO $do$
 DECLARE def text;
 BEGIN
-  def := pg_get_functiondef('public.replace_user_page_permissions(uuid,jsonb)'::regprocedure);
+  def := pg_get_functiondef(to_regprocedure('public.replace_user_page_permissions(uuid,jsonb)'));
   IF position('''esign''' IN def) = 0 THEN
     def := replace(def, '''backups''', '''backups'', ''leads'', ''rentals'', ''certificates'', ''active_capture'', ''esign'', ''whatsapp'', ''market'', ''history''');
     IF position('''esign''' IN def) = 0 THEN RAISE EXCEPTION 'replace_user_page_permissions: lista não encontrada'; END IF;

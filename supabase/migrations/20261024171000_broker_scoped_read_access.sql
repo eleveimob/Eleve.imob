@@ -50,8 +50,8 @@ AS $function$
     WHERE s.id = _search_id AND s.created_by = (SELECT auth.uid())
   );
 $function$;
-REVOKE ALL ON FUNCTION public.eleve_owns_property_search(uuid) FROM PUBLIC, anon;
-GRANT EXECUTE ON FUNCTION public.eleve_owns_property_search(uuid) TO authenticated;
+DO $g$ BEGIN IF to_regprocedure('public.eleve_owns_property_search(uuid)') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.eleve_owns_property_search(uuid) FROM PUBLIC, anon'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.eleve_owns_property_search(uuid)') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.eleve_owns_property_search(uuid) TO authenticated'; END IF; END $g$;
 
 DROP POLICY IF EXISTS "eleve_own_property_searches_read" ON public.assisted_property_searches;
 CREATE POLICY "eleve_own_property_searches_read" ON public.assisted_property_searches FOR SELECT TO authenticated
@@ -83,8 +83,8 @@ AS $function$
       )
   );
 $function$;
-REVOKE ALL ON FUNCTION public.eleve_owns_capture_link(uuid) FROM PUBLIC, anon;
-GRANT EXECUTE ON FUNCTION public.eleve_owns_capture_link(uuid) TO authenticated;
+DO $g$ BEGIN IF to_regprocedure('public.eleve_owns_capture_link(uuid)') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.eleve_owns_capture_link(uuid) FROM PUBLIC, anon'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.eleve_owns_capture_link(uuid)') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.eleve_owns_capture_link(uuid) TO authenticated'; END IF; END $g$;
 
 DROP POLICY IF EXISTS "eleve_broker_own_capture_links_read" ON public.capture_authorization_links;
 CREATE POLICY "eleve_broker_own_capture_links_read" ON public.capture_authorization_links FOR SELECT TO authenticated

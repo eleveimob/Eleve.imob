@@ -32,5 +32,5 @@ BEGIN
   DELETE FROM public.property_captures WHERE id = c.id;
 END;
 $$;
-REVOKE ALL ON FUNCTION public.delete_capture(uuid, text) FROM PUBLIC, anon;
-GRANT EXECUTE ON FUNCTION public.delete_capture(uuid, text) TO authenticated;
+DO $g$ BEGIN IF to_regprocedure('public.delete_capture(uuid, text)') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.delete_capture(uuid, text) FROM PUBLIC, anon'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.delete_capture(uuid, text)') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.delete_capture(uuid, text) TO authenticated'; END IF; END $g$;

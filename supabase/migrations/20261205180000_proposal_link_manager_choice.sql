@@ -58,5 +58,5 @@ BEGIN
 END;
 $$;
 
-REVOKE ALL ON FUNCTION public.create_proposal_link(text, text, text, numeric, text, text, text, uuid[], uuid, integer, uuid, text, boolean, uuid) FROM PUBLIC, anon;
-GRANT EXECUTE ON FUNCTION public.create_proposal_link(text, text, text, numeric, text, text, text, uuid[], uuid, integer, uuid, text, boolean, uuid) TO authenticated;
+DO $g$ BEGIN IF to_regprocedure('public.create_proposal_link(text, text, text, numeric, text, text, text, uuid[], uuid, integer, uuid, text, boolean, uuid)') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.create_proposal_link(text, text, text, numeric, text, text, text, uuid[], uuid, integer, uuid, text, boolean, uuid) FROM PUBLIC, anon'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.create_proposal_link(text, text, text, numeric, text, text, text, uuid[], uuid, integer, uuid, text, boolean, uuid)') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.create_proposal_link(text, text, text, numeric, text, text, text, uuid[], uuid, integer, uuid, text, boolean, uuid) TO authenticated'; END IF; END $g$;

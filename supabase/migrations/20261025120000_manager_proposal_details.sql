@@ -12,8 +12,8 @@ AS $$
            OR (p.fifty_broker_id IS NOT NULL AND public.eleve_manages_broker(p.fifty_broker_id)))
   );
 $$;
-REVOKE ALL ON FUNCTION public.manager_can_read_proposal_file(text) FROM public, anon;
-GRANT EXECUTE ON FUNCTION public.manager_can_read_proposal_file(text) TO authenticated;
+DO $g$ BEGIN IF to_regprocedure('public.manager_can_read_proposal_file(text)') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.manager_can_read_proposal_file(text) FROM public, anon'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.manager_can_read_proposal_file(text)') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.manager_can_read_proposal_file(text) TO authenticated'; END IF; END $g$;
 
 DROP POLICY IF EXISTS eleve_proposal_files_read ON storage.objects;
 CREATE POLICY eleve_proposal_files_read ON storage.objects FOR SELECT TO authenticated

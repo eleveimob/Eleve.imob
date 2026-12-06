@@ -70,5 +70,5 @@ DROP TRIGGER IF EXISTS audit_proposal_status_transition ON public.purchase_propo
 CREATE TRIGGER audit_proposal_status_transition
 AFTER UPDATE OF status ON public.purchase_proposals
 FOR EACH ROW EXECUTE FUNCTION public.audit_proposal_status_transition();
-REVOKE ALL ON FUNCTION public.guard_broker_proposal_status_update() FROM PUBLIC,anon,authenticated;
-REVOKE ALL ON FUNCTION public.audit_proposal_status_transition() FROM PUBLIC,anon,authenticated;
+DO $g$ BEGIN IF to_regprocedure('public.guard_broker_proposal_status_update()') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.guard_broker_proposal_status_update() FROM PUBLIC,anon,authenticated'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.audit_proposal_status_transition()') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.audit_proposal_status_transition() FROM PUBLIC,anon,authenticated'; END IF; END $g$;

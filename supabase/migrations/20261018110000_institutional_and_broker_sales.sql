@@ -95,8 +95,8 @@ AS $$
   LIMIT 1;
 $$;
 
-REVOKE ALL ON FUNCTION public.get_public_meeting_agenda(text) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION public.get_public_meeting_agenda(text) TO anon, authenticated, service_role;
+DO $g$ BEGIN IF to_regprocedure('public.get_public_meeting_agenda(text)') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.get_public_meeting_agenda(text) FROM PUBLIC'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.get_public_meeting_agenda(text)') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.get_public_meeting_agenda(text) TO anon, authenticated, service_role'; END IF; END $g$;
 
 -- Marcar/desmarcar um item direto no link live (quem tem o link da pauta pode riscar os itens dela).
 CREATE OR REPLACE FUNCTION public.toggle_public_meeting_agenda_item(_code text, _item_id uuid, _done boolean)
@@ -121,8 +121,8 @@ BEGIN
 END;
 $$;
 
-REVOKE ALL ON FUNCTION public.toggle_public_meeting_agenda_item(text, uuid, boolean) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION public.toggle_public_meeting_agenda_item(text, uuid, boolean) TO anon, authenticated, service_role;
+DO $g$ BEGIN IF to_regprocedure('public.toggle_public_meeting_agenda_item(text, uuid, boolean)') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.toggle_public_meeting_agenda_item(text, uuid, boolean) FROM PUBLIC'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.toggle_public_meeting_agenda_item(text, uuid, boolean)') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.toggle_public_meeting_agenda_item(text, uuid, boolean) TO anon, authenticated, service_role'; END IF; END $g$;
 
 -- =========================================================
 -- 2. CONSTITUIÇÃO / REGRAS GERAIS DOS CORRETORES

@@ -169,4 +169,4 @@ BEGIN
 END;
 $$;
 
-GRANT EXECUTE ON FUNCTION public.draw_attendance_order(uuid) TO authenticated;
+DO $g$ BEGIN IF to_regprocedure('public.draw_attendance_order(uuid)') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.draw_attendance_order(uuid) TO authenticated'; END IF; END $g$;

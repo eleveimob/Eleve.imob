@@ -40,5 +40,5 @@ AS $$
     );
 $$;
 
-REVOKE ALL ON FUNCTION public.my_receivables_forecast() FROM PUBLIC, anon;
-GRANT EXECUTE ON FUNCTION public.my_receivables_forecast() TO authenticated, service_role;
+DO $g$ BEGIN IF to_regprocedure('public.my_receivables_forecast()') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.my_receivables_forecast() FROM PUBLIC, anon'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.my_receivables_forecast()') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.my_receivables_forecast() TO authenticated, service_role'; END IF; END $g$;

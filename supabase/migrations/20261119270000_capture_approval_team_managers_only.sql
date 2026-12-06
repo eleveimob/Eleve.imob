@@ -12,8 +12,8 @@ RETURNS boolean LANGUAGE sql STABLE SECURITY DEFINER SET search_path = '' AS $$
         OR (t.sub_manager_broker_id IS NOT NULL AND t.sub_manager_broker_id <> _broker_id))
   )
 $$;
-REVOKE ALL ON FUNCTION public.capture_has_team_approver(uuid) FROM PUBLIC, anon;
-GRANT EXECUTE ON FUNCTION public.capture_has_team_approver(uuid) TO authenticated, service_role;
+DO $g$ BEGIN IF to_regprocedure('public.capture_has_team_approver(uuid)') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.capture_has_team_approver(uuid) FROM PUBLIC, anon'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.capture_has_team_approver(uuid)') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.capture_has_team_approver(uuid) TO authenticated, service_role'; END IF; END $g$;
 
 CREATE OR REPLACE FUNCTION public.can_decide_capture(_broker_id uuid, _fifty_broker_id uuid DEFAULT NULL::uuid)
 RETURNS boolean LANGUAGE plpgsql STABLE SECURITY DEFINER SET search_path = '' AS $$

@@ -23,9 +23,9 @@ CREATE OR REPLACE FUNCTION public.replace_user_page_permissions(_target_user_id 
  INSERT INTO public.user_page_permissions(user_id,page_key,can_manage) SELECT _target_user_id,item->>'page_key',(item->>'can_manage')::boolean FROM jsonb_array_elements(coalesce(_permissions,'[]'::jsonb)) item ON CONFLICT(user_id,page_key) DO UPDATE SET can_manage=EXCLUDED.can_manage,updated_at=now();
 END; $$;
 GRANT SELECT ON public.user_page_permissions TO authenticated;
-GRANT EXECUTE ON FUNCTION public.has_page_access(text,boolean,uuid) TO authenticated;
-GRANT EXECUTE ON FUNCTION public.my_page_permissions() TO authenticated;
-GRANT EXECUTE ON FUNCTION public.replace_user_page_permissions(uuid,jsonb) TO authenticated;
+DO $g$ BEGIN IF to_regprocedure('public.has_page_access(text,boolean,uuid)') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.has_page_access(text,boolean,uuid) TO authenticated'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.my_page_permissions()') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.my_page_permissions() TO authenticated'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.replace_user_page_permissions(uuid,jsonb)') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.replace_user_page_permissions(uuid,jsonb) TO authenticated'; END IF; END $g$;
 DROP POLICY IF EXISTS "eleve_broker_own_sales_read" ON public.sales;
 DROP POLICY IF EXISTS "eleve_broker_sales_read" ON public.sales;
 DROP POLICY IF EXISTS "eleve_broker_sales_insert" ON public.sales;

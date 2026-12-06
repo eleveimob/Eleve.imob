@@ -9,7 +9,7 @@ BEGIN
   RETURN coalesce(_hidden, false);
 END;
 $$;
-REVOKE ALL ON FUNCTION public.set_my_assistant_hidden(boolean) FROM PUBLIC, anon;
-GRANT EXECUTE ON FUNCTION public.set_my_assistant_hidden(boolean) TO authenticated;
+DO $g$ BEGIN IF to_regprocedure('public.set_my_assistant_hidden(boolean)') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.set_my_assistant_hidden(boolean) FROM PUBLIC, anon'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.set_my_assistant_hidden(boolean)') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.set_my_assistant_hidden(boolean) TO authenticated'; END IF; END $g$;
 
 NOTIFY pgrst, 'reload schema';

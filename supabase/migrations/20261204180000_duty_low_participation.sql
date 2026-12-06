@@ -38,6 +38,6 @@ BEGIN
   ) INTO result;
   RETURN result;
 END $$;
-REVOKE ALL ON FUNCTION public.duty_low_participation() FROM PUBLIC, anon;
-GRANT EXECUTE ON FUNCTION public.duty_low_participation() TO authenticated, service_role;
+DO $g$ BEGIN IF to_regprocedure('public.duty_low_participation()') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.duty_low_participation() FROM PUBLIC, anon'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.duty_low_participation()') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.duty_low_participation() TO authenticated, service_role'; END IF; END $g$;
 GRANT SELECT ON public.duty_schedule_editors TO service_role;

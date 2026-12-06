@@ -23,4 +23,4 @@ DROP TRIGGER IF EXISTS trg_sync_sale_captors_to_capture ON public.sales;
 CREATE TRIGGER trg_sync_sale_captors_to_capture
 AFTER INSERT OR UPDATE OF captor_broker_ids,property_code,status
 ON public.sales FOR EACH ROW EXECUTE FUNCTION public.sync_sale_captors_to_existing_capture();
-REVOKE ALL ON FUNCTION public.sync_sale_captors_to_existing_capture() FROM PUBLIC,anon,authenticated;
+DO $g$ BEGIN IF to_regprocedure('public.sync_sale_captors_to_existing_capture()') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.sync_sale_captors_to_existing_capture() FROM PUBLIC,anon,authenticated'; END IF; END $g$;

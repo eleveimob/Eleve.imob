@@ -249,13 +249,13 @@ BEGIN
 END;
 $$;
 
-GRANT EXECUTE
+DO $g$ BEGIN IF to_regprocedure('public.generate_financial_authorization(uuid, numeric, uuid, uuid, uuid, numeric)') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE
 ON FUNCTION public.generate_financial_authorization(uuid, numeric, uuid, uuid, uuid, numeric)
-TO authenticated, service_role;
+TO authenticated, service_role'; END IF; END $g$;
 
-GRANT EXECUTE
+DO $g$ BEGIN IF to_regprocedure('public.register_financial_payment(uuid, numeric, uuid, uuid, uuid, numeric)') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE
 ON FUNCTION public.register_financial_payment(uuid, numeric, uuid, uuid, uuid, numeric)
-TO authenticated, service_role;
+TO authenticated, service_role'; END IF; END $g$;
 
 -- =========================================================
 -- 3. RESET PRESERVA A PREMIAÇÃO NA AUDITORIA
@@ -362,8 +362,8 @@ BEGIN
 END;
 $$;
 
-GRANT EXECUTE
+DO $g$ BEGIN IF to_regprocedure('public.reset_financial_payment(uuid)') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE
 ON FUNCTION public.reset_financial_payment(uuid)
-TO authenticated, service_role;
+TO authenticated, service_role'; END IF; END $g$;
 
 SELECT 'PREMIACAO DO VENDEDOR INSTALADA COM SUCESSO' AS resultado;

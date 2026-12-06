@@ -8,7 +8,7 @@
 select cron.unschedule(jobid) from cron.job where jobname = 'eleve-whatsapp-followup';
 select cron.schedule('eleve-whatsapp-followup', '* * * * *', $cron$
   select net.http_post(
-    url := 'https://mtgpavscqncsyhraoiaa.supabase.co/functions/v1/whatsapp-bot',
+    url := 'https://xomwypeogtrwghbcgnbf.supabase.co/functions/v1/whatsapp-bot',
     headers := jsonb_build_object(
       'Content-Type', 'application/json',
       'x-whatsapp-cron-secret', (select decrypted_secret from vault.decrypted_secrets where name = 'eleve_whatsapp_cron_secret')

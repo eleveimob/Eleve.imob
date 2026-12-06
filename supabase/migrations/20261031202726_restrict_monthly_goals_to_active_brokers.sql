@@ -21,7 +21,7 @@ AS $$
   ), false);
 $$;
 
-REVOKE ALL ON FUNCTION public.is_eligible_monthly_goal_broker(uuid) FROM PUBLIC, anon, authenticated;
+DO $g$ BEGIN IF to_regprocedure('public.is_eligible_monthly_goal_broker(uuid)') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.is_eligible_monthly_goal_broker(uuid) FROM PUBLIC, anon, authenticated'; END IF; END $g$;
 
 CREATE OR REPLACE FUNCTION public.monthly_goal_broker_candidates()
 RETURNS TABLE (broker_id uuid, broker_name text)
@@ -45,8 +45,8 @@ BEGIN
 END;
 $$;
 
-REVOKE ALL ON FUNCTION public.monthly_goal_broker_candidates() FROM PUBLIC, anon;
-GRANT EXECUTE ON FUNCTION public.monthly_goal_broker_candidates() TO authenticated;
+DO $g$ BEGIN IF to_regprocedure('public.monthly_goal_broker_candidates()') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.monthly_goal_broker_candidates() FROM PUBLIC, anon'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.monthly_goal_broker_candidates()') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.monthly_goal_broker_candidates() TO authenticated'; END IF; END $g$;
 
 CREATE OR REPLACE FUNCTION public.guard_monthly_goal_broker()
 RETURNS trigger
@@ -69,7 +69,7 @@ BEGIN
 END;
 $$;
 
-REVOKE ALL ON FUNCTION public.guard_monthly_goal_broker() FROM PUBLIC, anon, authenticated;
+DO $g$ BEGIN IF to_regprocedure('public.guard_monthly_goal_broker()') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.guard_monthly_goal_broker() FROM PUBLIC, anon, authenticated'; END IF; END $g$;
 DROP TRIGGER IF EXISTS monthly_goals_guard_broker ON public.monthly_goals;
 CREATE TRIGGER monthly_goals_guard_broker
 BEFORE INSERT OR UPDATE OF broker_id, month, year, sales_target, vgv_target,
@@ -107,7 +107,7 @@ BEGIN
 END;
 $$;
 
-REVOKE ALL ON FUNCTION public.audit_monthly_goal_change() FROM PUBLIC, anon, authenticated;
+DO $g$ BEGIN IF to_regprocedure('public.audit_monthly_goal_change()') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.audit_monthly_goal_change() FROM PUBLIC, anon, authenticated'; END IF; END $g$;
 DROP TRIGGER IF EXISTS monthly_goals_audit ON public.monthly_goals;
 CREATE TRIGGER monthly_goals_audit
 AFTER INSERT OR UPDATE OF sales_target, vgv_target, captures_target, capture_value_target ON public.monthly_goals

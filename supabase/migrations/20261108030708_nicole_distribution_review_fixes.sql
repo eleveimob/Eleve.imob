@@ -1,5 +1,5 @@
-REVOKE ALL ON FUNCTION public.nicole_next_broker() FROM PUBLIC, anon, authenticated;
-GRANT EXECUTE ON FUNCTION public.nicole_next_broker() TO service_role;
+DO $g$ BEGIN IF to_regprocedure('public.nicole_next_broker()') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.nicole_next_broker() FROM PUBLIC, anon, authenticated'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.nicole_next_broker()') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.nicole_next_broker() TO service_role'; END IF; END $g$;
 
 CREATE OR REPLACE FUNCTION public.assign_leads(_lead_ids uuid[], _broker_id uuid)
  RETURNS integer LANGUAGE plpgsql SECURITY DEFINER SET search_path TO ''
@@ -97,5 +97,5 @@ BEGIN
     FROM public.leads l WHERE l.id = q.lead_id AND q.status = 'pendente' AND l.owner_broker_id IS NOT NULL;
   RETURN done;
 END $$;
-REVOKE ALL ON FUNCTION public.nicole_auto_distribute_overdue() FROM PUBLIC, anon, authenticated;
-GRANT EXECUTE ON FUNCTION public.nicole_auto_distribute_overdue() TO service_role;
+DO $g$ BEGIN IF to_regprocedure('public.nicole_auto_distribute_overdue()') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.nicole_auto_distribute_overdue() FROM PUBLIC, anon, authenticated'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.nicole_auto_distribute_overdue()') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.nicole_auto_distribute_overdue() TO service_role'; END IF; END $g$;

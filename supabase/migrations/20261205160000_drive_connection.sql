@@ -30,7 +30,7 @@ RETURNS jsonb LANGUAGE sql SECURITY DEFINER SET search_path = '' AS $$
     'folder_id', (SELECT decrypted_secret FROM vault.decrypted_secrets WHERE name = 'eleve_drive_folder_id'));
 $$;
 
-REVOKE ALL ON FUNCTION public.eleve_set_drive_connection(text, text) FROM PUBLIC, anon, authenticated;
-REVOKE ALL ON FUNCTION public.eleve_get_drive_connection() FROM PUBLIC, anon, authenticated;
-GRANT EXECUTE ON FUNCTION public.eleve_set_drive_connection(text, text) TO service_role;
-GRANT EXECUTE ON FUNCTION public.eleve_get_drive_connection() TO service_role;
+DO $g$ BEGIN IF to_regprocedure('public.eleve_set_drive_connection(text, text)') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.eleve_set_drive_connection(text, text) FROM PUBLIC, anon, authenticated'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.eleve_get_drive_connection()') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.eleve_get_drive_connection() FROM PUBLIC, anon, authenticated'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.eleve_set_drive_connection(text, text)') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.eleve_set_drive_connection(text, text) TO service_role'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.eleve_get_drive_connection()') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.eleve_get_drive_connection() TO service_role'; END IF; END $g$;

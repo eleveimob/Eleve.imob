@@ -20,8 +20,8 @@ AS $$
     AND EXISTS (SELECT 1 FROM public.duty_schedule_editors e WHERE e.user_id = (SELECT auth.uid()))
   )
 $$;
-REVOKE ALL ON FUNCTION public.can_edit_duty_schedules() FROM PUBLIC, anon;
-GRANT EXECUTE ON FUNCTION public.can_edit_duty_schedules() TO authenticated;
+DO $g$ BEGIN IF to_regprocedure('public.can_edit_duty_schedules()') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.can_edit_duty_schedules() FROM PUBLIC, anon'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.can_edit_duty_schedules()') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.can_edit_duty_schedules() TO authenticated'; END IF; END $g$;
 
 DROP POLICY IF EXISTS "duty schedules editor write" ON public.duty_schedules;
 CREATE POLICY "duty schedules editor write" ON public.duty_schedules FOR ALL TO authenticated

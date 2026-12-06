@@ -110,5 +110,5 @@ SELECT id,'attendance',false FROM public.profiles
 WHERE assigned_role='corretor' AND approved IS TRUE AND access_status='approved'
 ON CONFLICT (user_id,page_key) DO UPDATE SET can_manage=false,updated_at=now();
 
-REVOKE ALL ON FUNCTION public.get_today_attendance_snapshot() FROM PUBLIC,anon;
-GRANT EXECUTE ON FUNCTION public.get_today_attendance_snapshot() TO authenticated;
+DO $g$ BEGIN IF to_regprocedure('public.get_today_attendance_snapshot()') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.get_today_attendance_snapshot() FROM PUBLIC,anon'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.get_today_attendance_snapshot()') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.get_today_attendance_snapshot() TO authenticated'; END IF; END $g$;

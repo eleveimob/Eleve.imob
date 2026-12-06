@@ -3,8 +3,8 @@
 CREATE OR REPLACE FUNCTION public.commercial_competence(_occurred_on date)
 RETURNS date LANGUAGE sql IMMUTABLE STRICT PARALLEL SAFE SET search_path TO ''
 AS $$ SELECT date_trunc('month',_occurred_on - interval '5 days')::date $$;
-REVOKE ALL ON FUNCTION public.commercial_competence(date) FROM PUBLIC,anon;
-GRANT EXECUTE ON FUNCTION public.commercial_competence(date) TO authenticated;
+DO $g$ BEGIN IF to_regprocedure('public.commercial_competence(date)') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.commercial_competence(date) FROM PUBLIC,anon'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.commercial_competence(date)') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.commercial_competence(date) TO authenticated'; END IF; END $g$;
 
 ALTER TABLE public.sales ADD COLUMN IF NOT EXISTS proposal_date date;
 COMMENT ON COLUMN public.sales.proposal_date IS
@@ -43,7 +43,7 @@ DROP TRIGGER IF EXISTS sync_sale_proposal_as_commercial_date ON public.sales;
 CREATE TRIGGER sync_sale_proposal_as_commercial_date
 BEFORE INSERT OR UPDATE OF sale_date,proposal_date ON public.sales
 FOR EACH ROW EXECUTE FUNCTION public.sync_sale_proposal_as_commercial_date();
-REVOKE ALL ON FUNCTION public.sync_sale_proposal_as_commercial_date() FROM PUBLIC,anon,authenticated;
+DO $g$ BEGIN IF to_regprocedure('public.sync_sale_proposal_as_commercial_date()') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.sync_sale_proposal_as_commercial_date() FROM PUBLIC,anon,authenticated'; END IF; END $g$;
 CREATE INDEX IF NOT EXISTS sales_commercial_competence_idx ON public.sales (public.commercial_competence(sale_date))
 WHERE status = 'signed';
 CREATE INDEX IF NOT EXISTS property_captures_commercial_competence_idx

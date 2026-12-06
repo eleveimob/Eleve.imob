@@ -14,7 +14,7 @@ END;
 $function$;
 DROP TRIGGER IF EXISTS esign_sanitize_evidence_trg ON public.esign_signers;
 CREATE TRIGGER esign_sanitize_evidence_trg BEFORE UPDATE ON public.esign_signers FOR EACH ROW EXECUTE FUNCTION public.esign_sanitize_evidence();
-REVOKE ALL ON FUNCTION public.esign_sanitize_evidence() FROM PUBLIC, anon, authenticated;
+DO $g$ BEGIN IF to_regprocedure('public.esign_sanitize_evidence()') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.esign_sanitize_evidence() FROM PUBLIC, anon, authenticated'; END IF; END $g$;
 
 -- Consulta pública por hash sem varredura completa.
 CREATE INDEX IF NOT EXISTS esign_documents_final_sha_idx ON public.esign_documents (final_sha256) WHERE final_sha256 IS NOT NULL;

@@ -124,8 +124,8 @@ RETURNS boolean LANGUAGE sql STABLE SECURITY DEFINER SET search_path = '' AS $$
       OR (public.current_broker_id() IS NOT NULL AND public.current_broker_id() = ANY (coalesce(_managers, '{}')))
       OR (public.eleve_is_team_manager('proposals') AND _broker_id = ANY (public.eleve_team_broker_ids()))));
 $$;
-REVOKE ALL ON FUNCTION public.proposal_link_visible(uuid, uuid, uuid[], uuid[]) FROM PUBLIC, anon;
-GRANT EXECUTE ON FUNCTION public.proposal_link_visible(uuid, uuid, uuid[], uuid[]) TO authenticated;
+DO $g$ BEGIN IF to_regprocedure('public.proposal_link_visible(uuid, uuid, uuid[], uuid[])') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.proposal_link_visible(uuid, uuid, uuid[], uuid[]) FROM PUBLIC, anon'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.proposal_link_visible(uuid, uuid, uuid[], uuid[])') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.proposal_link_visible(uuid, uuid, uuid[], uuid[]) TO authenticated'; END IF; END $g$;
 
 DROP POLICY IF EXISTS proposal_links_read ON public.proposal_links;
 CREATE POLICY proposal_links_read ON public.proposal_links FOR SELECT TO authenticated
@@ -210,8 +210,8 @@ BEGIN
   RETURN jsonb_build_object('id', link_id, 'token', token, 'code', code, 'expires_at', expires);
 END;
 $$;
-REVOKE ALL ON FUNCTION public.create_proposal_link(text, text, text, numeric, text, text, text, uuid[], uuid, integer, uuid) FROM PUBLIC, anon;
-GRANT EXECUTE ON FUNCTION public.create_proposal_link(text, text, text, numeric, text, text, text, uuid[], uuid, integer, uuid) TO authenticated;
+DO $g$ BEGIN IF to_regprocedure('public.create_proposal_link(text, text, text, numeric, text, text, text, uuid[], uuid, integer, uuid)') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.create_proposal_link(text, text, text, numeric, text, text, text, uuid[], uuid, integer, uuid) FROM PUBLIC, anon'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.create_proposal_link(text, text, text, numeric, text, text, text, uuid[], uuid, integer, uuid)') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.create_proposal_link(text, text, text, numeric, text, text, text, uuid[], uuid, integer, uuid) TO authenticated'; END IF; END $g$;
 
 -- Quem pode mexer no link já criado: quem criou, o responsável e o Gestor.
 CREATE OR REPLACE FUNCTION public.proposal_link_can_manage(_l public.proposal_links)
@@ -219,8 +219,8 @@ RETURNS boolean LANGUAGE sql STABLE SECURITY DEFINER SET search_path = '' AS $$
   SELECT coalesce(public.is_admin(), false) OR _l.created_by = (SELECT auth.uid())
       OR (_l.broker_id IS NOT NULL AND _l.broker_id = public.eleve_approved_broker_id() AND public.has_page_access('proposals', true));
 $$;
-REVOKE ALL ON FUNCTION public.proposal_link_can_manage(public.proposal_links) FROM PUBLIC, anon;
-GRANT EXECUTE ON FUNCTION public.proposal_link_can_manage(public.proposal_links) TO authenticated;
+DO $g$ BEGIN IF to_regprocedure('public.proposal_link_can_manage(public.proposal_links)') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.proposal_link_can_manage(public.proposal_links) FROM PUBLIC, anon'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.proposal_link_can_manage(public.proposal_links)') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.proposal_link_can_manage(public.proposal_links) TO authenticated'; END IF; END $g$;
 
 -- Reenviar / gerar novo código: troca token E código (os antigos deixam de valer) e reabre o prazo de tentativas.
 CREATE OR REPLACE FUNCTION public.reissue_proposal_link(_link_id uuid, _valid_days integer DEFAULT NULL)
@@ -242,8 +242,8 @@ BEGIN
   RETURN jsonb_build_object('id', l.id, 'token', token, 'code', code, 'expires_at', expires);
 END;
 $$;
-REVOKE ALL ON FUNCTION public.reissue_proposal_link(uuid, integer) FROM PUBLIC, anon;
-GRANT EXECUTE ON FUNCTION public.reissue_proposal_link(uuid, integer) TO authenticated;
+DO $g$ BEGIN IF to_regprocedure('public.reissue_proposal_link(uuid, integer)') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.reissue_proposal_link(uuid, integer) FROM PUBLIC, anon'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.reissue_proposal_link(uuid, integer)') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.reissue_proposal_link(uuid, integer) TO authenticated'; END IF; END $g$;
 
 CREATE OR REPLACE FUNCTION public.cancel_proposal_link(_link_id uuid)
 RETURNS void LANGUAGE plpgsql SECURITY DEFINER SET search_path = '' AS $$
@@ -257,8 +257,8 @@ BEGIN
   PERFORM public.proposal_link_log(l.id, 'cancelled', NULL, NULL, jsonb_build_object('by', (SELECT auth.uid())));
 END;
 $$;
-REVOKE ALL ON FUNCTION public.cancel_proposal_link(uuid) FROM PUBLIC, anon;
-GRANT EXECUTE ON FUNCTION public.cancel_proposal_link(uuid) TO authenticated;
+DO $g$ BEGIN IF to_regprocedure('public.cancel_proposal_link(uuid)') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.cancel_proposal_link(uuid) FROM PUBLIC, anon'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.cancel_proposal_link(uuid)') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.cancel_proposal_link(uuid) TO authenticated'; END IF; END $g$;
 
 -- ------------------------------------------------------------------------------------------------------------------------------
 -- Lado do cliente (SOMENTE service_role, pela Edge Function proposal-link)
@@ -452,8 +452,8 @@ BEGIN
                             'signature_level', s.signature_level, 'auth_method', s.auth_method, 'events', total, 'chain_ok', chain_ok);
 END;
 $$;
-REVOKE ALL ON FUNCTION public.proposal_link_verify(text) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION public.proposal_link_verify(text) TO anon, authenticated;
+DO $g$ BEGIN IF to_regprocedure('public.proposal_link_verify(text)') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.proposal_link_verify(text) FROM PUBLIC'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.proposal_link_verify(text)') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.proposal_link_verify(text) TO anon, authenticated'; END IF; END $g$;
 
 -- Tempo real: o corretor (e parceiros) recebem o aviso quando o cliente conclui (RLS filtra quem enxerga cada linha).
 DO $$ BEGIN

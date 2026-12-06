@@ -62,8 +62,8 @@ BEGIN
   RETURN jsonb_build_object('id', link_id, 'token', token, 'code', CASE WHEN _deliver THEN NULL ELSE code END, 'expires_at', expires);
 END;
 $$;
-REVOKE ALL ON FUNCTION public.create_proposal_link(text, text, text, numeric, text, text, text, uuid[], uuid, integer, uuid, text, boolean) FROM PUBLIC, anon;
-GRANT EXECUTE ON FUNCTION public.create_proposal_link(text, text, text, numeric, text, text, text, uuid[], uuid, integer, uuid, text, boolean) TO authenticated;
+DO $g$ BEGIN IF to_regprocedure('public.create_proposal_link(text, text, text, numeric, text, text, text, uuid[], uuid, integer, uuid, text, boolean)') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.create_proposal_link(text, text, text, numeric, text, text, text, uuid[], uuid, integer, uuid, text, boolean) FROM PUBLIC, anon'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.create_proposal_link(text, text, text, numeric, text, text, text, uuid[], uuid, integer, uuid, text, boolean)') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.create_proposal_link(text, text, text, numeric, text, text, text, uuid[], uuid, integer, uuid, text, boolean) TO authenticated'; END IF; END $g$;
 
 CREATE OR REPLACE FUNCTION public.reissue_proposal_link(_link_id uuid, _valid_days integer DEFAULT NULL, _deliver boolean DEFAULT false)
 RETURNS jsonb LANGUAGE plpgsql SECURITY DEFINER SET search_path = '' AS $$
@@ -86,8 +86,8 @@ BEGIN
   RETURN jsonb_build_object('id', l.id, 'token', token, 'code', CASE WHEN private THEN NULL ELSE code END, 'expires_at', expires);
 END;
 $$;
-REVOKE ALL ON FUNCTION public.reissue_proposal_link(uuid, integer, boolean) FROM PUBLIC, anon;
-GRANT EXECUTE ON FUNCTION public.reissue_proposal_link(uuid, integer, boolean) TO authenticated;
+DO $g$ BEGIN IF to_regprocedure('public.reissue_proposal_link(uuid, integer, boolean)') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.reissue_proposal_link(uuid, integer, boolean) FROM PUBLIC, anon'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.reissue_proposal_link(uuid, integer, boolean)') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.reissue_proposal_link(uuid, integer, boolean) TO authenticated'; END IF; END $g$;
 
 CREATE OR REPLACE FUNCTION public.proposal_link_unlock(_token text, _cpf text, _code text, _ip text, _agent text)
 RETURNS jsonb LANGUAGE plpgsql SECURITY DEFINER SET search_path = '' AS $$
@@ -183,8 +183,8 @@ BEGIN
                             'lead_id', l.lead_id, 'lead_document_path', CASE WHEN lead_moved THEN lead_path END, 'signature_level', sig_level);
 END;
 $$;
-REVOKE ALL ON FUNCTION public.proposal_link_finish(text, text, text, jsonb, text, text, text, text, text, text, text, text, text, timestamptz, uuid) FROM PUBLIC, anon, authenticated;
-GRANT EXECUTE ON FUNCTION public.proposal_link_finish(text, text, text, jsonb, text, text, text, text, text, text, text, text, text, timestamptz, uuid) TO service_role;
+DO $g$ BEGIN IF to_regprocedure('public.proposal_link_finish(text, text, text, jsonb, text, text, text, text, text, text, text, text, text, timestamptz, uuid)') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.proposal_link_finish(text, text, text, jsonb, text, text, text, text, text, text, text, text, text, timestamptz, uuid) FROM PUBLIC, anon, authenticated'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.proposal_link_finish(text, text, text, jsonb, text, text, text, text, text, text, text, text, text, timestamptz, uuid)') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.proposal_link_finish(text, text, text, jsonb, text, text, text, text, text, text, text, text, text, timestamptz, uuid) TO service_role'; END IF; END $g$;
 
 -- Gera o código de acesso de um link privado e o devolve SÓ ao service_role (Edge Function proposal-link-send), que o envia ao cliente.
 CREATE OR REPLACE FUNCTION public.proposal_link_issue_code(_link_id uuid)
@@ -200,8 +200,8 @@ BEGIN
                             'property_code', l.property_code, 'expires_at', l.expires_at);
 END;
 $$;
-REVOKE ALL ON FUNCTION public.proposal_link_issue_code(uuid) FROM PUBLIC, anon, authenticated;
-GRANT EXECUTE ON FUNCTION public.proposal_link_issue_code(uuid) TO service_role;
+DO $g$ BEGIN IF to_regprocedure('public.proposal_link_issue_code(uuid)') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.proposal_link_issue_code(uuid) FROM PUBLIC, anon, authenticated'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.proposal_link_issue_code(uuid)') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.proposal_link_issue_code(uuid) TO service_role'; END IF; END $g$;
 
 CREATE OR REPLACE FUNCTION public.proposal_link_record_delivery(_link_id uuid, _channel text, _masked text, _ok boolean)
 RETURNS void LANGUAGE plpgsql SECURITY DEFINER SET search_path = '' AS $$
@@ -215,5 +215,5 @@ BEGIN
   END IF;
 END;
 $$;
-REVOKE ALL ON FUNCTION public.proposal_link_record_delivery(uuid, text, text, boolean) FROM PUBLIC, anon, authenticated;
-GRANT EXECUTE ON FUNCTION public.proposal_link_record_delivery(uuid, text, text, boolean) TO service_role;
+DO $g$ BEGIN IF to_regprocedure('public.proposal_link_record_delivery(uuid, text, text, boolean)') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.proposal_link_record_delivery(uuid, text, text, boolean) FROM PUBLIC, anon, authenticated'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.proposal_link_record_delivery(uuid, text, text, boolean)') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.proposal_link_record_delivery(uuid, text, text, boolean) TO service_role'; END IF; END $g$;

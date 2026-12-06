@@ -16,7 +16,7 @@ BEGIN
 END
 $rename$;
 
-REVOKE ALL ON FUNCTION public.submit_capture_authorization_by_id(uuid, jsonb) FROM PUBLIC, anon, authenticated;
+DO $g$ BEGIN IF to_regprocedure('public.submit_capture_authorization_by_id(uuid, jsonb)') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.submit_capture_authorization_by_id(uuid, jsonb) FROM PUBLIC, anon, authenticated'; END IF; END $g$;
 
 CREATE OR REPLACE FUNCTION public.submit_capture_authorization(_link_id text, _payload jsonb)
 RETURNS uuid
@@ -48,5 +48,5 @@ BEGIN
 END;
 $function$;
 
-REVOKE ALL ON FUNCTION public.submit_capture_authorization(text, jsonb) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION public.submit_capture_authorization(text, jsonb) TO anon, authenticated;
+DO $g$ BEGIN IF to_regprocedure('public.submit_capture_authorization(text, jsonb)') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.submit_capture_authorization(text, jsonb) FROM PUBLIC'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.submit_capture_authorization(text, jsonb)') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.submit_capture_authorization(text, jsonb) TO anon, authenticated'; END IF; END $g$;

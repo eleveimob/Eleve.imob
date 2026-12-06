@@ -12,5 +12,5 @@ LANGUAGE sql STABLE SECURITY DEFINER SET search_path='' AS $$
   GROUP BY a.role
   ORDER BY a.role
 $$;
-REVOKE ALL ON FUNCTION public.my_financial_role_totals(integer,integer) FROM PUBLIC,anon;
-GRANT EXECUTE ON FUNCTION public.my_financial_role_totals(integer,integer) TO authenticated;
+DO $g$ BEGIN IF to_regprocedure('public.my_financial_role_totals(integer,integer)') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.my_financial_role_totals(integer,integer) FROM PUBLIC,anon'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.my_financial_role_totals(integer,integer)') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.my_financial_role_totals(integer,integer) TO authenticated'; END IF; END $g$;

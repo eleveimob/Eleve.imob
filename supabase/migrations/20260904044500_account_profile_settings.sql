@@ -65,7 +65,7 @@ BEGIN
 END;
 $$;
 
-REVOKE ALL ON FUNCTION public.update_my_account_avatar(text) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION public.update_my_account_avatar(text) TO authenticated, service_role;
+DO $g$ BEGIN IF to_regprocedure('public.update_my_account_avatar(text)') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.update_my_account_avatar(text) FROM PUBLIC'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.update_my_account_avatar(text)') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.update_my_account_avatar(text) TO authenticated, service_role'; END IF; END $g$;
 
 SELECT 'CONFIGURACOES DE PERFIL INSTALADAS COM SUCESSO' AS resultado;

@@ -250,6 +250,6 @@ $function$;
 REVOKE ALL ON FUNCTION public.esign_image_ok(text, integer, integer), public.esign_client_ip() FROM PUBLIC, anon, authenticated;
 REVOKE ALL ON FUNCTION public.esign_invalidate_final(uuid, text), public.esign_extend_deadline(uuid, timestamptz) FROM PUBLIC, anon;
 GRANT EXECUTE ON FUNCTION public.esign_invalidate_final(uuid, text), public.esign_extend_deadline(uuid, timestamptz) TO authenticated;
-REVOKE ALL ON FUNCTION public.esign_sign(text, text, text, jsonb) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION public.esign_sign(text, text, text, jsonb) TO anon, authenticated;
+DO $g$ BEGIN IF to_regprocedure('public.esign_sign(text, text, text, jsonb)') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.esign_sign(text, text, text, jsonb) FROM PUBLIC'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.esign_sign(text, text, text, jsonb)') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.esign_sign(text, text, text, jsonb) TO anon, authenticated'; END IF; END $g$;
 REVOKE ALL ON FUNCTION public.esign_guard_documents(), public.esign_guard_files(), public.esign_sanitize_evidence() FROM PUBLIC, anon, authenticated;

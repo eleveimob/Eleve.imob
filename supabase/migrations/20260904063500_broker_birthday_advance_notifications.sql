@@ -54,12 +54,12 @@ BEGIN
 END;
 $$;
 
-REVOKE ALL
+DO $g$ BEGIN IF to_regprocedure('public.manager_broker_birthdays_upcoming(integer)') IS NOT NULL THEN EXECUTE 'REVOKE ALL
 ON FUNCTION public.manager_broker_birthdays_upcoming(integer)
-FROM PUBLIC;
+FROM PUBLIC'; END IF; END $g$;
 
-GRANT EXECUTE
+DO $g$ BEGIN IF to_regprocedure('public.manager_broker_birthdays_upcoming(integer)') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE
 ON FUNCTION public.manager_broker_birthdays_upcoming(integer)
-TO authenticated, service_role;
+TO authenticated, service_role'; END IF; END $g$;
 
 SELECT 'LEMBRETES DE ANIVERSARIO COM 3 DIAS DE ANTECEDENCIA INSTALADOS COM SUCESSO' AS resultado;

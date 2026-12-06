@@ -85,7 +85,7 @@ BEGIN
   END IF;
   RETURN NEW;
 END $$;
-REVOKE ALL ON FUNCTION public.contract_sheet_check_same_owner() FROM PUBLIC, anon, authenticated;
+DO $g$ BEGIN IF to_regprocedure('public.contract_sheet_check_same_owner()') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.contract_sheet_check_same_owner() FROM PUBLIC, anon, authenticated'; END IF; END $g$;
 
 DROP TRIGGER IF EXISTS contract_sheet_same_owner ON public.contract_sheet_parties;
 CREATE TRIGGER contract_sheet_same_owner BEFORE INSERT OR UPDATE ON public.contract_sheet_parties FOR EACH ROW EXECUTE FUNCTION public.contract_sheet_check_same_owner();

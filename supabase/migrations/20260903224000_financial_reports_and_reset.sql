@@ -162,8 +162,8 @@ BEGIN
 END;
 $$;
 
-GRANT EXECUTE
+DO $g$ BEGIN IF to_regprocedure('public.reset_financial_payment(uuid)') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE
 ON FUNCTION public.reset_financial_payment(uuid)
-TO authenticated, service_role;
+TO authenticated, service_role'; END IF; END $g$;
 
 SELECT 'RELATORIO FINANCEIRO E RESET COM AUDITORIA INSTALADOS COM SUCESSO' AS resultado;

@@ -6,8 +6,8 @@ AS $$
   AND p.assigned_role IN ('corretor','broker')
   AND p.broker_id IS NOT NULL LIMIT 1
 $$;
-REVOKE ALL ON FUNCTION public.eleve_approved_broker_id() FROM PUBLIC,anon;
-GRANT EXECUTE ON FUNCTION public.eleve_approved_broker_id() TO authenticated;
+DO $g$ BEGIN IF to_regprocedure('public.eleve_approved_broker_id()') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.eleve_approved_broker_id() FROM PUBLIC,anon'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.eleve_approved_broker_id()') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.eleve_approved_broker_id() TO authenticated'; END IF; END $g$;
 CREATE OR REPLACE FUNCTION public.eleve_is_approved_staff(_roles text[])
 RETURNS boolean LANGUAGE sql STABLE SECURITY DEFINER SET search_path=''
 AS $$
@@ -16,8 +16,8 @@ AS $$
  AND p.approved IS TRUE AND p.access_status='approved'
  AND p.assigned_role=ANY(_roles)),false);
 $$;
-REVOKE ALL ON FUNCTION public.eleve_is_approved_staff(text[]) FROM PUBLIC,anon;
-GRANT EXECUTE ON FUNCTION public.eleve_is_approved_staff(text[]) TO authenticated;
+DO $g$ BEGIN IF to_regprocedure('public.eleve_is_approved_staff(text[])') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.eleve_is_approved_staff(text[]) FROM PUBLIC,anon'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.eleve_is_approved_staff(text[])') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.eleve_is_approved_staff(text[]) TO authenticated'; END IF; END $g$;
 -- Os perfis com cargo empresarial aprovado podem usar apenas os módulos necessários.
 DROP POLICY IF EXISTS eleve_staff_sales ON public.sales;
 CREATE POLICY eleve_staff_sales ON public.sales FOR ALL TO authenticated

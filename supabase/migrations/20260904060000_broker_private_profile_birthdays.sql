@@ -373,8 +373,8 @@ BEGIN
 END;
 $$;
 
-REVOKE ALL ON FUNCTION public.save_broker_complete(uuid, jsonb, jsonb) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION public.save_broker_complete(uuid, jsonb, jsonb) TO authenticated, service_role;
+DO $g$ BEGIN IF to_regprocedure('public.save_broker_complete(uuid, jsonb, jsonb)') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.save_broker_complete(uuid, jsonb, jsonb) FROM PUBLIC'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.save_broker_complete(uuid, jsonb, jsonb)') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.save_broker_complete(uuid, jsonb, jsonb) TO authenticated, service_role'; END IF; END $g$;
 
 -- =========================================================
 -- 7. ANIVERSÁRIOS DO DIA: SOMENTE GESTOR
@@ -415,7 +415,7 @@ BEGIN
 END;
 $$;
 
-REVOKE ALL ON FUNCTION public.manager_broker_birthdays_today() FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION public.manager_broker_birthdays_today() TO authenticated, service_role;
+DO $g$ BEGIN IF to_regprocedure('public.manager_broker_birthdays_today()') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.manager_broker_birthdays_today() FROM PUBLIC'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.manager_broker_birthdays_today()') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.manager_broker_birthdays_today() TO authenticated, service_role'; END IF; END $g$;
 
 SELECT 'CADASTRO PRIVADO DE CORRETORES E ANIVERSARIOS INSTALADOS COM SUCESSO' AS resultado;

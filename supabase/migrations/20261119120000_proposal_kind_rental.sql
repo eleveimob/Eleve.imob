@@ -42,7 +42,7 @@ BEGIN
   RETURN NEW;
 END;
 $$;
-REVOKE ALL ON FUNCTION public.proposal_link_mark_rental() FROM PUBLIC, anon, authenticated;
+DO $g$ BEGIN IF to_regprocedure('public.proposal_link_mark_rental()') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.proposal_link_mark_rental() FROM PUBLIC, anon, authenticated'; END IF; END $g$;
 
 DROP TRIGGER IF EXISTS proposal_link_mark_rental ON public.proposal_links;
 CREATE TRIGGER proposal_link_mark_rental AFTER UPDATE OF proposal_id ON public.proposal_links

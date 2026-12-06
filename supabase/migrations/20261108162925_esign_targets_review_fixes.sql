@@ -36,5 +36,5 @@ AS $function$
     floor(extract(epoch FROM now()) / 259200)::bigint::text
     FROM d WHERE d.status IN ('pending', 'in_progress') AND (d.expires_at IS NULL OR d.expires_at >= now() + interval '2 days') AND d.last_activity < now() - interval '3 days';
 $function$;
-REVOKE ALL ON FUNCTION public.esign_notification_targets() FROM PUBLIC, anon, authenticated;
-GRANT EXECUTE ON FUNCTION public.esign_notification_targets() TO service_role;
+DO $g$ BEGIN IF to_regprocedure('public.esign_notification_targets()') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.esign_notification_targets() FROM PUBLIC, anon, authenticated'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.esign_notification_targets()') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.esign_notification_targets() TO service_role'; END IF; END $g$;

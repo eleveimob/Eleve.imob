@@ -21,16 +21,16 @@ RETURNS void LANGUAGE sql SECURITY DEFINER SET search_path = '' AS $$
     SET new_id = EXCLUDED.new_id, batch_id = EXCLUDED.batch_id, action = EXCLUDED.action, source_hash = EXCLUDED.source_hash,
         reason = EXCLUDED.reason, meta = EXCLUDED.meta, previous = EXCLUDED.previous, updated_at = now();
 $$;
-REVOKE ALL ON FUNCTION public.legacy_map_put(text, text, uuid, uuid, text, text, text, jsonb, jsonb) FROM PUBLIC, anon, authenticated;
-GRANT EXECUTE ON FUNCTION public.legacy_map_put(text, text, uuid, uuid, text, text, text, jsonb, jsonb) TO service_role;
+DO $g$ BEGIN IF to_regprocedure('public.legacy_map_put(text, text, uuid, uuid, text, text, text, jsonb, jsonb)') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.legacy_map_put(text, text, uuid, uuid, text, text, text, jsonb, jsonb) FROM PUBLIC, anon, authenticated'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.legacy_map_put(text, text, uuid, uuid, text, text, text, jsonb, jsonb)') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.legacy_map_put(text, text, uuid, uuid, text, text, text, jsonb, jsonb) TO service_role'; END IF; END $g$;
 
 -- Devolve a linha do mapa se o registro já foi tratado (inserido, mesclado ou ignorado); quarentena não conta (será reavaliada).
 CREATE OR REPLACE FUNCTION public.legacy_done(_entity text, _legacy text)
 RETURNS boolean LANGUAGE sql STABLE SECURITY DEFINER SET search_path = '' AS $$
   SELECT EXISTS (SELECT 1 FROM public.legacy_import_map WHERE entity = _entity AND legacy_id = _legacy AND action IN ('inserted', 'merged', 'ignored'))
 $$;
-REVOKE ALL ON FUNCTION public.legacy_done(text, text) FROM PUBLIC, anon, authenticated;
-GRANT EXECUTE ON FUNCTION public.legacy_done(text, text) TO service_role;
+DO $g$ BEGIN IF to_regprocedure('public.legacy_done(text, text)') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.legacy_done(text, text) FROM PUBLIC, anon, authenticated'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.legacy_done(text, text)') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.legacy_done(text, text) TO service_role'; END IF; END $g$;
 
 -- ---------------------------------------------------------------- captação
 CREATE OR REPLACE FUNCTION public.legacy_imp_capture(_batch uuid, r jsonb)
@@ -92,8 +92,8 @@ RETURNS boolean LANGUAGE sql STABLE SECURITY DEFINER SET search_path = '' AS $$
     SELECT 1 FROM public.brokers b JOIN public.profiles p ON p.broker_id = b.id
      WHERE b.id = _coord AND b.active IS TRUE AND b.archived_at IS NULL AND p.approved IS TRUE AND p.access_status = 'approved')
 $$;
-REVOKE ALL ON FUNCTION public.legacy_coordinator_ok(uuid, uuid, uuid) FROM PUBLIC, anon, authenticated;
-GRANT EXECUTE ON FUNCTION public.legacy_coordinator_ok(uuid, uuid, uuid) TO service_role;
+DO $g$ BEGIN IF to_regprocedure('public.legacy_coordinator_ok(uuid, uuid, uuid)') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.legacy_coordinator_ok(uuid, uuid, uuid) FROM PUBLIC, anon, authenticated'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.legacy_coordinator_ok(uuid, uuid, uuid)') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.legacy_coordinator_ok(uuid, uuid, uuid) TO service_role'; END IF; END $g$;
 
 CREATE OR REPLACE FUNCTION public.legacy_uuid_array(_j jsonb)
 RETURNS uuid[] LANGUAGE sql IMMUTABLE SET search_path = '' AS $$
@@ -387,8 +387,8 @@ BEGIN
   END IF;
   RETURN jsonb_build_object('counts', v_counts, 'reasons', v_reasons);
 END $$;
-REVOKE ALL ON FUNCTION public.legacy_import_apply(uuid, jsonb, boolean) FROM PUBLIC, anon, authenticated;
-GRANT EXECUTE ON FUNCTION public.legacy_import_apply(uuid, jsonb, boolean) TO service_role;
+DO $g$ BEGIN IF to_regprocedure('public.legacy_import_apply(uuid, jsonb, boolean)') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.legacy_import_apply(uuid, jsonb, boolean) FROM PUBLIC, anon, authenticated'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.legacy_import_apply(uuid, jsonb, boolean)') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.legacy_import_apply(uuid, jsonb, boolean) TO service_role'; END IF; END $g$;
 REVOKE ALL ON FUNCTION public.legacy_imp_capture(uuid, jsonb), public.legacy_imp_sale(uuid, jsonb), public.legacy_imp_rental(uuid, jsonb), public.legacy_imp_lead(uuid, jsonb),
   public.legacy_imp_history(uuid, jsonb), public.legacy_imp_finance(uuid, jsonb), public.legacy_imp_record(uuid, jsonb) FROM PUBLIC, anon, authenticated;
 GRANT EXECUTE ON FUNCTION public.legacy_imp_capture(uuid, jsonb), public.legacy_imp_sale(uuid, jsonb), public.legacy_imp_rental(uuid, jsonb), public.legacy_imp_lead(uuid, jsonb),
@@ -449,8 +449,8 @@ BEGIN
   UPDATE public.legacy_import_batches SET status = 'rolled_back', finished_at = now() WHERE id = _batch;
   RETURN jsonb_build_object('removed', removed, 'merged_restored', restored);
 END $$;
-REVOKE ALL ON FUNCTION public.legacy_import_rollback(uuid) FROM PUBLIC, anon, authenticated;
-GRANT EXECUTE ON FUNCTION public.legacy_import_rollback(uuid) TO service_role;
+DO $g$ BEGIN IF to_regprocedure('public.legacy_import_rollback(uuid)') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.legacy_import_rollback(uuid) FROM PUBLIC, anon, authenticated'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.legacy_import_rollback(uuid)') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.legacy_import_rollback(uuid) TO service_role'; END IF; END $g$;
 
 -- ---------------------------------------------------------------- consultas de conferência (só service_role; sem dado pessoal)
 CREATE OR REPLACE FUNCTION public.legacy_import_status()
@@ -461,8 +461,8 @@ RETURNS jsonb LANGUAGE sql STABLE SECURITY DEFINER SET search_path = '' AS $$
     'quarantine_reasons', coalesce((SELECT jsonb_object_agg(entity || ': ' || coalesce(reason, '?'), n) FROM (SELECT entity, reason, count(*) n FROM public.legacy_import_map WHERE action = 'quarantine' GROUP BY 1, 2) t), '{}'::jsonb),
     'batches', coalesce((SELECT jsonb_agg(jsonb_build_object('id', id, 'status', status, 'file_hash', left(file_hash, 12))) FROM public.legacy_import_batches), '[]'::jsonb));
 $$;
-REVOKE ALL ON FUNCTION public.legacy_import_status() FROM PUBLIC, anon, authenticated;
-GRANT EXECUTE ON FUNCTION public.legacy_import_status() TO service_role;
+DO $g$ BEGIN IF to_regprocedure('public.legacy_import_status()') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.legacy_import_status() FROM PUBLIC, anon, authenticated'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.legacy_import_status()') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.legacy_import_status() TO service_role'; END IF; END $g$;
 
 -- Totais por corretor do que foi importado (para conferir com o backup): negócios, valores, captações e financeiro.
 CREATE OR REPLACE FUNCTION public.legacy_import_totals()
@@ -481,8 +481,8 @@ RETURNS jsonb LANGUAGE sql STABLE SECURITY DEFINER SET search_path = '' AS $$
     'incomes', coalesce((SELECT jsonb_object_agg(u, jsonb_build_object('n', n, 'cents', v)) FROM fi), '{}'::jsonb),
     'expenses', coalesce((SELECT jsonb_object_agg(u, jsonb_build_object('n', n, 'cents', v)) FROM fe), '{}'::jsonb));
 $$;
-REVOKE ALL ON FUNCTION public.legacy_import_totals() FROM PUBLIC, anon, authenticated;
-GRANT EXECUTE ON FUNCTION public.legacy_import_totals() TO service_role;
+DO $g$ BEGIN IF to_regprocedure('public.legacy_import_totals()') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.legacy_import_totals() FROM PUBLIC, anon, authenticated'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.legacy_import_totals()') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.legacy_import_totals() TO service_role'; END IF; END $g$;
 
 -- Auditoria de dono: registros importados sem dono certo (deve ser 0 em tudo).
 CREATE OR REPLACE FUNCTION public.legacy_import_audit()
@@ -500,8 +500,8 @@ RETURNS jsonb LANGUAGE sql STABLE SECURITY DEFINER SET search_path = '' AS $$
         AND NOT EXISTS (SELECT 1 FROM public.leads WHERE id = m.new_id) AND NOT EXISTS (SELECT 1 FROM public.personal_incomes WHERE id = m.new_id) AND NOT EXISTS (SELECT 1 FROM public.personal_expenses WHERE id = m.new_id)),
     'activities_assigned_legado', (SELECT count(*) FROM public.lead_activities WHERE kind = 'assigned' AND body LIKE '[Sistema anterior]%'));
 $$;
-REVOKE ALL ON FUNCTION public.legacy_import_audit() FROM PUBLIC, anon, authenticated;
-GRANT EXECUTE ON FUNCTION public.legacy_import_audit() TO service_role;
+DO $g$ BEGIN IF to_regprocedure('public.legacy_import_audit()') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.legacy_import_audit() FROM PUBLIC, anon, authenticated'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.legacy_import_audit()') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.legacy_import_audit() TO service_role'; END IF; END $g$;
 
 -- Contagens das tabelas que registram aviso, mensagem, alarme ou tarefa: antes x depois da importação têm de ser iguais.
 CREATE OR REPLACE FUNCTION public.legacy_import_side_effects()
@@ -521,5 +521,5 @@ RETURNS jsonb LANGUAGE sql STABLE SECURITY DEFINER SET search_path = '' AS $$
     'financial_payments', (SELECT count(*) FROM public.financial_payments),
     'ranking_prize_events', (SELECT count(*) FROM public.ranking_prize_events));
 $$;
-REVOKE ALL ON FUNCTION public.legacy_import_side_effects() FROM PUBLIC, anon, authenticated;
-GRANT EXECUTE ON FUNCTION public.legacy_import_side_effects() TO service_role;
+DO $g$ BEGIN IF to_regprocedure('public.legacy_import_side_effects()') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.legacy_import_side_effects() FROM PUBLIC, anon, authenticated'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.legacy_import_side_effects()') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.legacy_import_side_effects() TO service_role'; END IF; END $g$;

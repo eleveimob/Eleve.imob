@@ -103,6 +103,6 @@ WHERE link.status = 'submitted'
     WHERE capture.authorization_link_id = link.id
   );
 
-REVOKE ALL ON FUNCTION public.sync_signed_capture_authorization_to_capture() FROM PUBLIC;
+DO $g$ BEGIN IF to_regprocedure('public.sync_signed_capture_authorization_to_capture()') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.sync_signed_capture_authorization_to_capture() FROM PUBLIC'; END IF; END $g$;
 
 SELECT 'AUTORIZAÇÕES ASSINADAS SINCRONIZADAS COM IMÓVEIS CAPTADOS' AS resultado;

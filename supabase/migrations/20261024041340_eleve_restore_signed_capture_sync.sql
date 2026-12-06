@@ -67,5 +67,5 @@ BEGIN
  FOR EACH ROW EXECUTE FUNCTION public.sync_signed_capture_authorization_to_capture();
  END IF;
 END $$;
-REVOKE EXECUTE ON FUNCTION public.sync_signed_capture_authorization_to_capture() FROM PUBLIC,anon,authenticated;
+DO $g$ BEGIN IF to_regprocedure('public.sync_signed_capture_authorization_to_capture()') IS NOT NULL THEN EXECUTE 'REVOKE EXECUTE ON FUNCTION public.sync_signed_capture_authorization_to_capture() FROM PUBLIC,anon,authenticated'; END IF; END $g$;
 -- Não atualizar retroativamente registros com assinatura ausente. O usuário poderá confirmar cada histórico antes da migração.

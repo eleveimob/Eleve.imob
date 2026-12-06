@@ -22,5 +22,5 @@ BEGIN
   ORDER BY coalesce(e.status = 'present', false) DESC, e.draw_order NULLS LAST, b.name;
 END;
 $$;
-REVOKE ALL ON FUNCTION public.lead_targets() FROM PUBLIC, anon;
-GRANT EXECUTE ON FUNCTION public.lead_targets() TO authenticated;
+DO $g$ BEGIN IF to_regprocedure('public.lead_targets()') IS NOT NULL THEN EXECUTE 'REVOKE ALL ON FUNCTION public.lead_targets() FROM PUBLIC, anon'; END IF; END $g$;
+DO $g$ BEGIN IF to_regprocedure('public.lead_targets()') IS NOT NULL THEN EXECUTE 'GRANT EXECUTE ON FUNCTION public.lead_targets() TO authenticated'; END IF; END $g$;
