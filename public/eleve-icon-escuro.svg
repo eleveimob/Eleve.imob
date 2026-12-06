@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 110" role="img" aria-label="ELEVE">
+  <defs>
+    <linearGradient id="eleve-arm" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#5B6B80"/>
+      <stop offset=".55" stop-color="#2A3B57"/>
+      <stop offset="1" stop-color="#0B1A33"/>
+    </linearGradient>
+    <linearGradient id="eleve-spine" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1F3354"/>
+      <stop offset="1" stop-color="#050B16"/>
+    </linearGradient>
+    <linearGradient id="eleve-base" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#0B1A33"/>
+      <stop offset="1" stop-color="#46586F"/>
+    </linearGradient>
+  </defs>
+  <polygon points="14,32 80,10 80,24 28,41" fill="url(#eleve-arm)"/>
+  <polygon points="14,32 28,41 28,69 14,78" fill="url(#eleve-spine)"/>
+  <polygon points="14,78 28,69 80,86 80,100" fill="url(#eleve-base)"/>
+  <polygon points="36,60 76,46 76,58 36,72" fill="url(#eleve-arm)"/>
+  <polyline points="14,32 80,10" stroke="#5B6B80" stroke-width=".8" fill="none" opacity=".9"/>
+</svg>

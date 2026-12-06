@@ -1,0 +1,65 @@
+{
+  "_comentario": "Massa FICTÍCIA do resumo de leads. Usada pelo teste em TypeScript (src/lib/leadDashboard.test.ts) e para gerar o teste em SQL (scripts/gen-lead-dashboard-sql-test.mjs). 'now' é fixo para os números 'de agora' (atrasado, parado) não mudarem.",
+  "now": "2026-11-13T15:00:00Z",
+  "from": "2026-11-01",
+  "to": "2026-11-30",
+  "brokers": [
+    { "id": "00000000-0000-4000-8000-0000000000c2", "name": "Cor A Teste" },
+    { "id": "00000000-0000-4000-8000-0000000000d2", "name": "Cor B Teste" }
+  ],
+  "leads": [
+    { "id": "00000000-0000-4000-8000-000000000a01", "created_at": "2026-11-02T13:00:00Z", "first_contact_at": null, "last_activity_at": null, "updated_at": "2026-11-02T13:00:00Z", "stage": "new", "source": "chaves_na_mao", "temperature": "alta", "transaction": "venda", "property_price": 500000, "next_action_at": null, "archived_at": null, "archived_reason": null, "owner_broker_id": "00000000-0000-4000-8000-0000000000c2", "fifty_broker_ids": [], "tags": [] },
+    { "id": "00000000-0000-4000-8000-000000000a02", "created_at": "2026-11-02T14:00:00Z", "first_contact_at": "2026-11-02T14:30:00Z", "last_activity_at": "2026-11-12T12:00:00Z", "updated_at": "2026-11-12T12:00:00Z", "stage": "contacted", "source": "imovel_web", "temperature": "media", "transaction": "venda", "property_price": 300000, "next_action_at": "2026-11-12T10:00:00Z", "archived_at": null, "archived_reason": null, "owner_broker_id": "00000000-0000-4000-8000-0000000000c2", "fifty_broker_ids": [], "tags": [] },
+    { "id": "00000000-0000-4000-8000-000000000a03", "created_at": "2026-11-03T12:00:00Z", "first_contact_at": "2026-11-03T12:10:00Z", "last_activity_at": "2026-11-13T10:00:00Z", "updated_at": "2026-11-13T10:00:00Z", "stage": "visit", "source": "whatsapp", "temperature": "alta", "transaction": "aluguel", "property_price": 2000, "next_action_at": null, "archived_at": null, "archived_reason": null, "owner_broker_id": "00000000-0000-4000-8000-0000000000c2", "fifty_broker_ids": [], "tags": ["Bot WhatsApp"] },
+    { "id": "00000000-0000-4000-8000-000000000a04", "created_at": "2026-11-04T18:00:00Z", "first_contact_at": "2026-11-04T19:00:00Z", "last_activity_at": "2026-11-12T12:00:00Z", "updated_at": "2026-11-12T12:00:00Z", "stage": "proposal", "source": "plantao", "temperature": "alta", "transaction": "venda", "property_price": 800000, "next_action_at": "2026-11-20T12:00:00Z", "archived_at": null, "archived_reason": null, "owner_broker_id": "00000000-0000-4000-8000-0000000000c2", "fifty_broker_ids": [], "tags": [] },
+    { "id": "00000000-0000-4000-8000-000000000a05", "created_at": "2026-11-05T11:00:00Z", "first_contact_at": "2026-11-05T11:20:00Z", "last_activity_at": "2026-11-09T12:00:00Z", "updated_at": "2026-11-09T12:00:00Z", "stage": "won", "source": "c2s", "temperature": null, "transaction": "venda", "property_price": 600000, "next_action_at": null, "archived_at": null, "archived_reason": null, "owner_broker_id": "00000000-0000-4000-8000-0000000000c2", "fifty_broker_ids": [], "tags": [] },
+    { "id": "00000000-0000-4000-8000-000000000a06", "created_at": "2026-11-06T02:30:00Z", "first_contact_at": "2026-11-06T03:30:00Z", "last_activity_at": "2026-11-09T12:00:00Z", "updated_at": "2026-11-09T12:00:00Z", "stage": "won", "source": "manual", "temperature": "baixa", "transaction": null, "property_price": 450000, "next_action_at": null, "archived_at": null, "archived_reason": null, "owner_broker_id": "00000000-0000-4000-8000-0000000000c2", "fifty_broker_ids": [], "tags": [] },
+    { "id": "00000000-0000-4000-8000-000000000a07", "created_at": "2026-11-09T13:00:00Z", "first_contact_at": "2026-11-09T15:00:00Z", "last_activity_at": "2026-11-13T09:00:00Z", "updated_at": "2026-11-13T09:00:00Z", "stage": "contacted", "source": "facebook", "temperature": "baixa", "transaction": "venda", "property_price": 250000, "next_action_at": null, "archived_at": null, "archived_reason": null, "owner_broker_id": "00000000-0000-4000-8000-0000000000c2", "fifty_broker_ids": ["00000000-0000-4000-8000-0000000000d2"], "tags": [] },
+    { "id": "00000000-0000-4000-8000-000000000a08", "created_at": "2026-11-10T13:00:00Z", "first_contact_at": null, "last_activity_at": "2026-11-12T12:00:00Z", "updated_at": "2026-11-12T12:00:00Z", "stage": "new", "source": "facebook", "temperature": null, "transaction": "venda", "property_price": null, "next_action_at": null, "archived_at": "2026-11-12T12:00:00Z", "archived_reason": "Perdido: sem resposta / sumiu", "owner_broker_id": "00000000-0000-4000-8000-0000000000c2", "fifty_broker_ids": [], "tags": [] },
+    { "id": "00000000-0000-4000-8000-000000000a09", "created_at": "2026-11-10T14:00:00Z", "first_contact_at": "2026-11-10T14:10:00Z", "last_activity_at": "2026-11-12T12:00:00Z", "updated_at": "2026-11-12T12:00:00Z", "stage": "contacted", "source": "facebook", "temperature": "media", "transaction": "venda", "property_price": 900000, "next_action_at": null, "archived_at": "2026-11-12T12:00:00Z", "archived_reason": "Perdido: valor acima do orçamento", "owner_broker_id": "00000000-0000-4000-8000-0000000000c2", "fifty_broker_ids": [], "tags": [] },
+    { "id": "00000000-0000-4000-8000-000000000a10", "created_at": "2026-11-11T13:00:00Z", "first_contact_at": "2026-11-11T13:05:00Z", "last_activity_at": "2026-11-12T12:00:00Z", "updated_at": "2026-11-12T12:00:00Z", "stage": "won", "source": "facebook", "temperature": "alta", "transaction": "venda", "property_price": 350000, "next_action_at": null, "archived_at": null, "archived_reason": null, "owner_broker_id": "00000000-0000-4000-8000-0000000000c2", "fifty_broker_ids": [], "tags": [] },
+    { "id": "00000000-0000-4000-8000-000000000a11", "created_at": "2026-10-30T13:00:00Z", "first_contact_at": "2026-11-03T13:00:00Z", "last_activity_at": "2026-11-03T13:00:00Z", "updated_at": "2026-11-03T13:00:00Z", "stage": "contacted", "source": "manual", "temperature": null, "transaction": null, "property_price": null, "next_action_at": null, "archived_at": null, "archived_reason": null, "owner_broker_id": "00000000-0000-4000-8000-0000000000c2", "fifty_broker_ids": [], "tags": [] },
+    { "id": "00000000-0000-4000-8000-000000000b01", "created_at": "2026-11-03T13:00:00Z", "first_contact_at": "2026-11-03T13:40:00Z", "last_activity_at": "2026-11-12T12:00:00Z", "updated_at": "2026-11-12T12:00:00Z", "stage": "contacted", "source": "manual", "temperature": "media", "transaction": "aluguel", "property_price": 1500, "next_action_at": null, "archived_at": null, "archived_reason": null, "owner_broker_id": "00000000-0000-4000-8000-0000000000d2", "fifty_broker_ids": [], "tags": [] },
+    { "id": "00000000-0000-4000-8000-000000000b02", "created_at": "2026-11-04T13:00:00Z", "first_contact_at": "2026-11-04T13:10:00Z", "last_activity_at": "2026-11-12T12:00:00Z", "updated_at": "2026-11-12T12:00:00Z", "stage": "won", "source": "manual", "temperature": "alta", "transaction": "venda", "property_price": 200000, "next_action_at": null, "archived_at": null, "archived_reason": null, "owner_broker_id": "00000000-0000-4000-8000-0000000000d2", "fifty_broker_ids": [], "tags": [] }
+  ],
+  "activities": [
+    { "lead_id": "00000000-0000-4000-8000-000000000a02", "kind": "call", "occurred_at": "2026-11-03T13:00:00Z", "created_at": "2026-11-03T13:00:00Z" },
+    { "lead_id": "00000000-0000-4000-8000-000000000a02", "kind": "whatsapp", "occurred_at": null, "created_at": "2026-11-04T13:00:00Z" },
+    { "lead_id": "00000000-0000-4000-8000-000000000a02", "kind": "note", "occurred_at": null, "created_at": "2026-11-04T13:30:00Z" },
+    { "lead_id": "00000000-0000-4000-8000-000000000a03", "kind": "visit", "occurred_at": "2026-11-10T14:00:00Z", "created_at": "2026-11-10T14:00:00Z" },
+    { "lead_id": "00000000-0000-4000-8000-000000000a03", "kind": "visit", "occurred_at": "2026-11-11T14:00:00Z", "created_at": "2026-11-11T14:00:00Z" },
+    { "lead_id": "00000000-0000-4000-8000-000000000a04", "kind": "meeting", "occurred_at": "2026-11-11T14:00:00Z", "created_at": "2026-11-11T14:00:00Z" },
+    { "lead_id": "00000000-0000-4000-8000-000000000a05", "kind": "email", "occurred_at": "2026-10-31T14:00:00Z", "created_at": "2026-10-31T14:00:00Z" },
+    { "lead_id": "00000000-0000-4000-8000-000000000b01", "kind": "call", "occurred_at": "2026-11-05T13:00:00Z", "created_at": "2026-11-05T13:00:00Z" }
+  ],
+  "conversations": [
+    { "id": "00000000-0000-4000-8000-0000000000e1", "phone": "5512900000001", "lead_id": "00000000-0000-4000-8000-000000000a03", "created_at": "2026-11-03T11:50:00Z", "handed_off_at": "2026-11-03T12:05:00Z", "status": "human" },
+    { "id": "00000000-0000-4000-8000-0000000000e2", "phone": "5512900000002", "lead_id": null, "created_at": "2026-11-04T11:50:00Z", "handed_off_at": null, "status": "bot" }
+  ],
+  "dutyReports": [
+    { "id": "00000000-0000-4000-8000-0000000000f1", "broker_id": "00000000-0000-4000-8000-0000000000c2", "duty_date": "2026-11-07", "had_service": true },
+    { "id": "00000000-0000-4000-8000-0000000000f2", "broker_id": "00000000-0000-4000-8000-0000000000d2", "duty_date": "2026-11-08", "had_service": true }
+  ],
+  "dutyEntries": [
+    { "report_id": "00000000-0000-4000-8000-0000000000f1", "broker_id": "00000000-0000-4000-8000-0000000000c2", "attended_at": "2026-11-07T15:00:00Z" },
+    { "report_id": "00000000-0000-4000-8000-0000000000f1", "broker_id": "00000000-0000-4000-8000-0000000000c2", "attended_at": "2026-11-07T16:00:00Z" },
+    { "report_id": "00000000-0000-4000-8000-0000000000f2", "broker_id": "00000000-0000-4000-8000-0000000000d2", "attended_at": "2026-11-08T15:00:00Z" }
+  ],
+  "roulette": [
+    { "broker_id": "00000000-0000-4000-8000-0000000000c2", "date": "2026-11-03", "status": "present" },
+    { "broker_id": "00000000-0000-4000-8000-0000000000c2", "date": "2026-11-04", "status": "service" },
+    { "broker_id": "00000000-0000-4000-8000-0000000000c2", "date": "2026-11-05", "status": "absent" },
+    { "broker_id": "00000000-0000-4000-8000-0000000000d2", "date": "2026-11-03", "status": "present" }
+  ],
+  "proposals": [
+    { "id": "00000000-0000-4000-8000-0000000000a1", "lead_id": "00000000-0000-4000-8000-000000000a04", "proposal_date": "2026-11-08", "offered_value": 790000 },
+    { "id": "00000000-0000-4000-8000-0000000000a2", "lead_id": "00000000-0000-4000-8000-000000000a05", "proposal_date": "2026-11-09", "offered_value": 590000 },
+    { "id": "00000000-0000-4000-8000-0000000000a3", "lead_id": "00000000-0000-4000-8000-000000000b02", "proposal_date": "2026-11-10", "offered_value": 200000 }
+  ],
+  "scopes": {
+    "director": { "director": true, "me": null, "broker": null },
+    "director_filter_a": { "director": true, "me": null, "broker": "00000000-0000-4000-8000-0000000000c2" },
+    "broker_a": { "director": false, "me": "00000000-0000-4000-8000-0000000000c2", "broker": null },
+    "broker_b": { "director": false, "me": "00000000-0000-4000-8000-0000000000d2", "broker": null }
+  }
+}

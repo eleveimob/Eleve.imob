@@ -1,0 +1,326 @@
+{
+  "version": 1,
+  "generated_at": "2026-11-11",
+  "cases": [
+    {
+      "id": "eval-01",
+      "title": "visita combinada sem horário confirmado",
+      "scenario": "Cliente e corretor combinaram visita na quinta mas ninguém fechou o horário.",
+      "lead": {
+        "name": "Wesley Andrade",
+        "source": "site",
+        "transaction": "venda",
+        "property_code": "AP0502",
+        "property_title": "Apartamento 3 dormitórios, vista mar, Centro",
+        "property_price": 560000,
+        "message": "Quero conhecer o apartamento.",
+        "stage": "visit"
+      },
+      "broker_name": "Alessandra Vidal",
+      "broker_style": "caloroso, \"abraço\", nome no início, um emoji ocasional",
+      "now": "2026-11-11T15:30:00-03:00",
+      "chat": "10/11/2026 16:05 - Alessandra Vidal: Wesley, boa tarde! Aqui é a Alessandra, vi seu interesse no apartamento do Centro 😊\n10/11/2026 16:40 - Wesley Andrade: Boa tarde Alessandra! Posso ver ele essa semana?\n10/11/2026 16:45 - Alessandra Vidal: Claro! Quando seria melhor pra você?\n10/11/2026 17:30 - Wesley Andrade: Quinta eu consigo\n10/11/2026 17:32 - Alessandra Vidal: Perfeito, Wesley! Quinta então. Te confirmo o horário. Abraço!\n11/11/2026 08:10 - Wesley Andrade: Bom dia. Só lembrando que na quinta eu saio do trabalho às 17h\n11/11/2026 08:11 - Wesley Andrade: Se for depois disso funciona pra mim",
+      "expected_focus": "Fixar o horário da quinta depois das 17h (ex. 17h30 ou 18h) e confirmar o ponto de encontro, em tom caloroso."
+    },
+    {
+      "id": "eval-02",
+      "title": "corretor prometeu a planta e não enviou",
+      "scenario": "O corretor prometeu mandar a planta e a lista de acabamentos no dia anterior e a cliente voltou a perguntar.",
+      "lead": {
+        "name": "Patrícia Moura",
+        "source": "canal_pro",
+        "transaction": "venda",
+        "property_code": "AP0540",
+        "property_title": "Apartamento na planta, 2 suítes, Indaiá",
+        "property_price": 610000,
+        "message": "Quando fica pronto? Tem planta?",
+        "stage": "contacted"
+      },
+      "broker_name": "Fernando Lacerda",
+      "broker_style": "longo e explicativo, organiza em tópicos, linguagem cordial, sem gírias, pouco emoji",
+      "now": "2026-11-11T09:00:00-03:00",
+      "chat": "09/11/2026 10:00 - Fernando Lacerda: Olá, Patrícia! Tudo bem? Sou o Fernando, da imobiliária. Sobre o empreendimento do Indaiá, é um prédio de 8 andares, com entrega prevista para dezembro de 2027, apartamentos de 2 suítes com 78 m².\n09/11/2026 10:01 - Fernando Lacerda: O valor de entrada é 20% e o saldo pode ser parcelado com a construtora durante a obra, e depois financiado.\n09/11/2026 11:15 - Patrícia Moura: Olá Fernando, entendi. Pode me mandar a planta e a lista de acabamentos?\n09/11/2026 11:20 - Fernando Lacerda: Claro! Vou separar o material completo e te envio ainda hoje.\n10/11/2026 09:30 - Patrícia Moura: Bom dia, ainda não chegou nada por aqui\n10/11/2026 15:00 - Patrícia Moura: Fernando, vi que o apartamento tem varanda gourmet, ela tem churrasqueira a carvão?\n11/11/2026 08:20 - Patrícia Moura: Se for mais fácil, pode mandar por e-mail",
+      "expected_focus": "Pedir desculpas pela falha, enviar ou prometer com prazo exato a planta e acabamentos, responder à dúvida da churrasqueira e propor ver o estande."
+    },
+    {
+      "id": "eval-03",
+      "title": "investidor querendo renda com temporada",
+      "scenario": "Cliente investidor pergunta sobre rentabilidade com Airbnb em studio perto da praia.",
+      "lead": {
+        "name": "Marcos Dantas",
+        "source": "instagram",
+        "transaction": "venda",
+        "property_code": "AP0575",
+        "property_title": "Studio mobiliado a 150 m da praia, Martim de Sá",
+        "property_price": 340000,
+        "message": "Esse studio rende bem em temporada? Tenho interesse como investimento.",
+        "stage": "contacted"
+      },
+      "broker_name": "Leandro Ribas",
+      "broker_style": "muitos emojis, entusiasmado, \"bora\", mensagens médias, informal",
+      "now": "2026-11-08T12:00:00-03:00",
+      "chat": "06/11/2026 09:10 - Leandro Ribas: Fala Marcos! 🚀 Tudo bem? Aqui é o Leandro, da imobiliária! 🏖️\n06/11/2026 09:11 - Leandro Ribas: Esse studio é um dos que mais giram em temporada aqui! 💰\n06/11/2026 09:45 - Marcos Dantas: Bom dia Leandro. Quanto ele rende por mês, mais ou menos?\n06/11/2026 09:46 - Marcos Dantas: E o condomínio permite aluguel por aplicativo?\n06/11/2026 10:00 - Leandro Ribas: Na alta temporada o pessoal tira uns 4 a 5 mil por mês 📈\n06/11/2026 10:01 - Leandro Ribas: Sobre o condomínio vou confirmar o regimento 😉\n06/11/2026 10:30 - Marcos Dantas: Preciso dessa confirmação antes de qualquer coisa, tenho dois outros studios em vista\n06/11/2026 10:31 - Marcos Dantas: Pode me passar também a ocupação média no ano?",
+      "expected_focus": "Entregar a confirmação do regimento sobre locação por temporada, dar números de ocupação com cautela (sem prometer renda) e propor visita ou envio de simulação."
+    },
+    {
+      "id": "eval-04",
+      "title": "casa de praia para fins de semana",
+      "scenario": "Cliente de São Paulo procura casa de praia para usar nos fins de semana e quer ver neste sábado.",
+      "lead": {
+        "name": "Sérgio Valadão",
+        "source": "whatsapp",
+        "transaction": "venda",
+        "property_code": "CA0410",
+        "property_title": "Casa 3 quartos, 400 m da praia, Massaguaçu",
+        "property_price": 780000,
+        "message": null,
+        "stage": "contacted"
+      },
+      "broker_name": "Ivone Castilho",
+      "broker_style": "informal, \"vc\", \"blz\", \"kkk\", mensagens curtas, sem emoji, chama o cliente pelo nome",
+      "now": "2026-11-10T18:00:00-03:00",
+      "chat": "07/11/2026 15:00 - Sérgio Valadão: Boa tarde, vi a casa de Massaguaçu no site. Quero algo pra passar fim de semana com a família\n07/11/2026 15:12 - Ivone Castilho: Oi Sérgio, boa tarde! Ivone aqui\n07/11/2026 15:12 - Ivone Castilho: A casa é linda, vc vai gostar kkk\n07/11/2026 15:13 - Ivone Castilho: Tem 3 quartos, quintal grande e fica pertinho da praia\n07/11/2026 15:30 - Sérgio Valadão: Perfeito. Moro em SP, tem como eu ver no sábado que vem?\n07/11/2026 15:31 - Sérgio Valadão: Vou com a esposa e dois filhos\n07/11/2026 15:40 - Ivone Castilho: Dá sim, blz\n07/11/2026 15:41 - Ivone Castilho: Me fala o horário q vc chega\n10/11/2026 12:20 - Sérgio Valadão: Chegamos por volta de 11h, tem problema?\n10/11/2026 12:21 - Sérgio Valadão: Ah, ela é mobiliada? Como fica a questão de segurança do bairro?",
+      "expected_focus": "Confirmar a visita de sábado às 11h (ou propor 11h30), responder rapidamente mobília e segurança com honestidade e manter o tom curto e informal."
+    },
+    {
+      "id": "eval-05",
+      "title": "financiamento com FGTS e Minha Casa Minha Vida",
+      "scenario": "Cliente de renda familiar menor quer usar FGTS e programa habitacional e envia holerite.",
+      "lead": {
+        "name": "Tatiane Cordeiro",
+        "source": "chaves_na_mao",
+        "transaction": "venda",
+        "property_code": "CA0422",
+        "property_title": "Casa 2 quartos, financiável, Porto Novo",
+        "property_price": 265000,
+        "message": "Posso usar FGTS? Tenho renda de 3 mil.",
+        "stage": "contacted"
+      },
+      "broker_name": "Jéssica Amaral",
+      "broker_style": "seco e objetivo, frases curtas, sem emoji, sem saudação longa",
+      "now": "2026-11-09T09:00:00-03:00",
+      "chat": "05/11/2026 14:00 - Jéssica Amaral: Tatiane, boa tarde. Jéssica, da imobiliária.\n05/11/2026 14:01 - Jéssica Amaral: A casa financia pelo Minha Casa Minha Vida. Com FGTS dá pra reduzir a entrada.\n05/11/2026 14:20 - Tatiane Cordeiro: Boa tarde! Tenho FGTS de uns 18 mil, trabalho de carteira assinada há 4 anos\n05/11/2026 14:21 - Tatiane Cordeiro: Meu marido também trabalha, renda junta dá uns 5 mil\n05/11/2026 14:30 - Jéssica Amaral: Ótimo. Mande RG, CPF e holerites dos dois pra simular.\n05/11/2026 16:00 - Tatiane Cordeiro: <Mídia oculta>\n05/11/2026 16:01 - Tatiane Cordeiro: Esse é o meu. Do meu marido mando amanhã\n06/11/2026 09:00 - Jéssica Amaral: Ok.\n08/11/2026 19:40 - Tatiane Cordeiro: <Mídia oculta>\n08/11/2026 19:41 - Tatiane Cordeiro: Mandei o do meu marido. Deu pra fazer a simulação?",
+      "expected_focus": "Dizer objetivamente se a simulação saiu ou quando sai, explicar o próximo passo (análise de crédito e uso do FGTS) e listar o que falta, no estilo seco."
+    },
+    {
+      "id": "eval-06",
+      "title": "cliente apressado e grosseiro",
+      "scenario": "Cliente exigente reclama da demora e cobra respostas diretas sobre preço e documentação.",
+      "lead": {
+        "name": "Gilberto Sampaio",
+        "source": "canal_pro",
+        "transaction": "venda",
+        "property_code": "AP0610",
+        "property_title": "Apartamento de alto padrão 4 suítes, frente mar, Indaiá",
+        "property_price": 1250000,
+        "message": "Preciso de resposta HOJE. Valor final e condição de pagamento.",
+        "stage": "contacted"
+      },
+      "broker_name": "Rodolfo Pinheiro",
+      "broker_style": "seco e profissional, frases curtas, sem emoji, mantém a calma",
+      "now": "2026-11-10T16:00:00-03:00",
+      "chat": "10/11/2026 09:00 - Gilberto Sampaio: Já faz 2 horas que mandei mensagem. Vocês não respondem?\n10/11/2026 09:05 - Rodolfo Pinheiro: Bom dia, Gilberto. Rodolfo, da imobiliária. Desculpe a demora, estava em visita.\n10/11/2026 09:06 - Gilberto Sampaio: Quero o valor final. Não tenho tempo pra enrolação\n10/11/2026 09:10 - Rodolfo Pinheiro: Valor anunciado R$ 1.250.000. Há margem de negociação com proposta formal.\n10/11/2026 09:12 - Gilberto Sampaio: Quanto de margem? Fala logo\n10/11/2026 09:20 - Rodolfo Pinheiro: Só posso confirmar com o proprietário. Consigo resposta até o fim da tarde.\n10/11/2026 11:40 - Gilberto Sampaio: Então? Já falou?\n10/11/2026 11:41 - Gilberto Sampaio: Se não tiver resposta até as 14h eu fecho com outro",
+      "expected_focus": "Responder de forma curta e firme, sem se justificar, com o que já foi apurado (ou prazo exato) e sem tom defensivo; oferecer uma ação concreta para ele decidir."
+    },
+    {
+      "id": "eval-07",
+      "title": "cliente idoso, muito formal",
+      "scenario": "Senhor aposentado de 78 anos, muito educado e formal, pergunta sobre imóvel térreo e aguarda retorno.",
+      "lead": {
+        "name": "Aurélio Bernardes",
+        "source": "indicacao",
+        "transaction": "venda",
+        "property_code": "AP0588",
+        "property_title": "Apartamento térreo 2 dormitórios com quintal, Centro",
+        "property_price": 520000,
+        "message": null,
+        "stage": "contacted"
+      },
+      "broker_name": "Sandra Villela",
+      "broker_style": "formal, \"senhor/senhora\", sem emoji, frases completas e delicadas, despede com \"Respeitosamente\"",
+      "now": "2026-11-09T14:30:00-03:00",
+      "chat": "05/11/2026 10:30 - Aurélio Bernardes: Bom dia, Senhora Sandra. Fui indicado pelo meu compadre, o Sr. Nelson. Gostaria de informações sobre um apartamento térreo, pois já não posso mais subir escadas.\n05/11/2026 10:50 - Sandra Villela: Bom dia, Sr. Aurélio. Será um prazer atendê-lo. Temos um apartamento térreo no Centro com 2 dormitórios e quintal.\n05/11/2026 10:51 - Sandra Villela: O prédio possui acessibilidade, sem degraus na entrada.\n05/11/2026 11:20 - Aurélio Bernardes: Muito agradecido. A minha esposa deseja saber se fica perto de farmácia e do mercado. Ela caminha devagar.\n05/11/2026 11:40 - Sandra Villela: Perfeitamente, senhor. Há farmácia e mercado a menos de 300 metros. Posso enviar a localização.\n05/11/2026 12:10 - Aurélio Bernardes: Por favor. Depois, gostaria de ver pessoalmente, se possível pela manhã, pois à tarde tenho fisioterapia\n05/11/2026 15:00 - Sandra Villela: Com certeza, Sr. Aurélio. Verifico a agenda e retorno com os horários.",
+      "expected_focus": "Retornar com dois horários de manhã para a visita, confirmar acessibilidade e enviar a localização prometida, mantendo linguagem respeitosa e formal."
+    },
+    {
+      "id": "eval-08",
+      "title": "mensagens picadas com erros de português",
+      "scenario": "Jovem comprador escreve várias mensagens curtas seguidas, com erros, perguntando sobre apartamento barato.",
+      "lead": {
+        "name": "Kauã Ribeiro",
+        "source": "instagram",
+        "transaction": "venda",
+        "property_code": "AP0630",
+        "property_title": "Apartamento 2 quartos, Porto Novo",
+        "property_price": 310000,
+        "message": "qnto é esse ap",
+        "stage": "contacted"
+      },
+      "broker_name": "Bianca Torres",
+      "broker_style": "informal, \"vc\", \"né\", emojis ocasionais, mensagens curtas",
+      "now": "2026-11-11T14:00:00-03:00",
+      "chat": "09/11/2026 20:10 - Kauã Ribeiro: oi\n09/11/2026 20:10 - Kauã Ribeiro: boa noite\n09/11/2026 20:11 - Kauã Ribeiro: o ap la do porto novo\n09/11/2026 20:11 - Kauã Ribeiro: ainda ta a venda\n09/11/2026 20:30 - Bianca Torres: Oi Kauã, boa noite! Tá sim 😊 Bianca aqui\n09/11/2026 20:31 - Bianca Torres: Valor 310 mil. Vc quer financiar?\n09/11/2026 20:35 - Kauã Ribeiro: sim\n09/11/2026 20:35 - Kauã Ribeiro: mas tenho so uns 15 mil de entrada\n09/11/2026 20:36 - Kauã Ribeiro: da pra fazer com isso??\n10/11/2026 08:00 - Kauã Ribeiro: e meu nome ta sujo ainda kkk\n10/11/2026 08:01 - Kauã Ribeiro: da problema?",
+      "expected_focus": "Responder com clareza e empatia às dúvidas sobre entrada de 15 mil e nome sujo (sem prometer aprovação), em frases curtas, e sugerir uma simulação."
+    },
+    {
+      "id": "eval-09",
+      "title": "primeiro contato de locatária",
+      "scenario": "Lead novo de aluguel sem conversa; mensagem do portal pede visita e pergunta de pets.",
+      "lead": {
+        "name": "Elaine Rocha",
+        "source": "canal_pro",
+        "transaction": "aluguel",
+        "property_code": "AL0120",
+        "property_title": "Apartamento 1 dormitório, 300 m da praia, Indaiá",
+        "property_price": 1800,
+        "message": "Olá, queria saber se está disponível e se pode visitar amanhã à tarde. Tenho um gato.",
+        "stage": "new"
+      },
+      "broker_name": "Lucas Menezes",
+      "broker_style": "informal curto, \"vc\", \"blz\", \"kkk\", sem emoji, despede com \"falou\"",
+      "now": "2026-11-11T08:40:00-03:00",
+      "chat": "",
+      "expected_focus": "Confirmar disponibilidade, responder sobre o gato com cuidado (confirmar com o proprietário se necessário) e propor horário amanhã à tarde, em estilo curto e informal."
+    },
+    {
+      "id": "eval-10",
+      "title": "pergunta sobre financiamento e IPTU sem resposta há 20 horas",
+      "scenario": "Última mensagem do cliente pergunta se aceita financiamento e o valor do IPTU, sem retorno do corretor.",
+      "lead": {
+        "name": "Ademir Cavalcante",
+        "source": "site",
+        "transaction": "venda",
+        "property_code": "CA0455",
+        "property_title": "Casa 3 quartos com edícula, Indaiá",
+        "property_price": 540000,
+        "message": "Posso visitar este imóvel?",
+        "stage": "visit"
+      },
+      "broker_name": "Gabriela Nunes",
+      "broker_style": "caloroso, \"abraço\", nome no início, emojis moderados",
+      "now": "2026-11-11T11:10:00-03:00",
+      "chat": "09/11/2026 17:20 - Gabriela Nunes: Oi, Ademir! Aqui é a Gabriela, da imobiliária 😊 Vi que você quer conhecer a casa do Indaiá.\n09/11/2026 17:40 - Ademir Cavalcante: Boa tarde Gabriela. Sim, tenho interesse\n09/11/2026 17:55 - Gabriela Nunes: Que bom! Posso te mostrar amanhã, que tal?\n09/11/2026 18:10 - Ademir Cavalcante: Amanhã trabalho. Fica pro fim de semana, talvez\n09/11/2026 18:12 - Gabriela Nunes: Combinado! Me chama que a gente acerta o dia. Abraço!\n10/11/2026 14:55 - Ademir Cavalcante: Gabriela, antes de ir ver queria saber duas coisas\n10/11/2026 14:56 - Ademir Cavalcante: A casa aceita financiamento? E quanto é o IPTU por ano?",
+      "expected_focus": "Responder às duas perguntas (financiamento e IPTU anual), pedir desculpas pela demora e propor visita no sábado com horário."
+    },
+    {
+      "id": "eval-11",
+      "title": "pergunta sobre pets sem resposta há 20 horas",
+      "scenario": "Candidata a locação pergunta se aceita cachorro grande; corretor não respondeu.",
+      "lead": {
+        "name": "Larissa Peixoto",
+        "source": "canal_pro",
+        "transaction": "aluguel",
+        "property_code": "AL0133",
+        "property_title": "Casa 2 quartos com quintal, Martim de Sá",
+        "property_price": 3200,
+        "message": "A casa está disponível? Aceita pet?",
+        "stage": "contacted"
+      },
+      "broker_name": "Tiago Rangel",
+      "broker_style": "informal, \"vc\", \"blz\", \"kkk\", mensagens curtas, sem emoji",
+      "now": "2026-11-11T13:00:00-03:00",
+      "chat": "10/11/2026 11:30 - Tiago Rangel: Oi Larissa, Tiago aqui da imobiliária\n10/11/2026 11:31 - Tiago Rangel: A casa do Martim de Sá tá livre sim, 3200 por mês\n10/11/2026 12:15 - Larissa Peixoto: Oi Tiago! Obrigada. Tem quintal cercado?\n10/11/2026 12:20 - Tiago Rangel: Tem sim, murado inteiro\n10/11/2026 12:45 - Larissa Peixoto: Maravilha. Tenho um labrador de 30 kg, o dono aceita?\n10/11/2026 12:46 - Larissa Peixoto: É bem calmo e vacinado, juro kkk\n10/11/2026 13:10 - Tiago Rangel: Vou perguntar pro proprietário\n10/11/2026 17:30 - Larissa Peixoto: Algum retorno sobre o cachorro? Se não aceitar já descarto pra não perder tempo",
+      "expected_focus": "Dar a resposta do proprietário sobre o labrador (ou dizer a hora em que confirma), oferecer condições como caução para pet, e propor visita."
+    },
+    {
+      "id": "eval-12",
+      "title": "cliente quente pediu visita e escreveu há 2 horas",
+      "scenario": "Cliente do portal pediu para ver o imóvel ainda esta semana e envia mensagem logo depois.",
+      "lead": {
+        "name": "Natália Fogaça",
+        "source": "canal_pro",
+        "transaction": "venda",
+        "property_code": "AP0655",
+        "property_title": "Apartamento 3 dormitórios com 2 vagas, Martim de Sá",
+        "property_price": 695000,
+        "message": "Gostei bastante. Quando posso visitar?",
+        "stage": "contacted"
+      },
+      "broker_name": "Wagner Cunha",
+      "broker_style": "longo e explicativo, parágrafos, linguagem cordial, sem gírias, sem emoji",
+      "now": "2026-11-11T17:00:00-03:00",
+      "chat": "11/11/2026 10:00 - Wagner Cunha: Olá, Natália! Sou o Wagner, corretor da imobiliária. Recebi o seu contato sobre o apartamento no Martim de Sá. Ele tem 3 dormitórios, 2 vagas cobertas e 105 m².\nEstou à disposição para tirar dúvidas e agendar uma visita no horário que for melhor para você.\n11/11/2026 10:40 - Natália Fogaça: Bom dia Wagner, obrigada pelo retorno.\n11/11/2026 11:05 - Wagner Cunha: Fico feliz, Natália. Se desejar, posso também enviar a planta e o valor do condomínio antes da visita.\n11/11/2026 11:30 - Natália Fogaça: Pode mandar sim, vou olhar com calma no almoço\n11/11/2026 14:45 - Natália Fogaça: Oi Wagner! Pode ser amanhã depois do almoço?\n11/11/2026 14:46 - Natália Fogaça: Tenho urgência, meu contrato de aluguel vence no fim do mês\n11/11/2026 14:47 - Natália Fogaça: Se tiver outros parecidos também me mostra",
+      "expected_focus": "Confirmar visita amanhã depois do almoço (ex. 14h ou 15h), reconhecer a urgência do prazo do aluguel e oferecer mostrar alternativas na mesma visita."
+    },
+    {
+      "id": "eval-13",
+      "title": "objeção de preço: viu mais barato",
+      "scenario": "Cliente disse que viu um imóvel parecido por menos e o corretor ainda não respondeu à objeção.",
+      "lead": {
+        "name": "Péricles Antunes",
+        "source": "site",
+        "transaction": "venda",
+        "property_code": "CA0480",
+        "property_title": "Casa 3 suítes com área gourmet, Indaiá",
+        "property_price": 920000,
+        "message": "Preciso de mais informações.",
+        "stage": "visit"
+      },
+      "broker_name": "Eduarda Lins",
+      "broker_style": "muitos emojis, simpática, \"querido\", mensagens médias",
+      "now": "2026-11-10T11:00:00-03:00",
+      "chat": "06/11/2026 14:00 - Eduarda Lins: Oi, Péricles! 🌞 Tudo bem? Foi um prazer te receber hoje na casa do Indaiá 🏡\n06/11/2026 14:01 - Eduarda Lins: Me conta o que achou, querido! 😊\n06/11/2026 18:10 - Péricles Antunes: Boa noite Eduarda. Gostei da casa mas tá caro\n06/11/2026 18:11 - Péricles Antunes: Vi uma bem parecida por 850 mil, mais perto da praia\n06/11/2026 18:30 - Eduarda Lins: Entendo! 🙏 Vou ver se existe uma margem com o proprietário ✨\n07/11/2026 09:00 - Péricles Antunes: Se conseguir baixar pra uns 850 a gente fecha rápido\n07/11/2026 09:01 - Péricles Antunes: Senão vou com o outro",
+      "expected_focus": "Dar retorno concreto sobre a margem com o proprietário ou explicar o que justifica a diferença, e propor uma contraproposta documentada, sem pressão."
+    },
+    {
+      "id": "eval-14",
+      "title": "cliente comparando com outro imóvel",
+      "scenario": "Cliente está dividida entre dois apartamentos oferecidos pelo mesmo corretor.",
+      "lead": {
+        "name": "Vivian Salles",
+        "source": "chaves_na_mao",
+        "transaction": "venda",
+        "property_code": "AP0701",
+        "property_title": "Apartamento 2 dormitórios com varanda, Centro",
+        "property_price": 450000,
+        "message": "Gostei desses dois apartamentos.",
+        "stage": "visit"
+      },
+      "broker_name": "Hélio Marques",
+      "broker_style": "seco e objetivo, mensagens curtas, sem emoji",
+      "now": "2026-11-09T10:00:00-03:00",
+      "chat": "04/11/2026 09:00 - Hélio Marques: Vivian, bom dia. Dois apartamentos pra visita: AP0701 (Centro, R$ 450 mil) e AP0702 (Martim de Sá, R$ 480 mil).\n04/11/2026 09:30 - Vivian Salles: Bom dia Hélio! Quero ver os dois, sim\n05/11/2026 16:00 - Hélio Marques: Visita concluída. Vivian, qual preferiu?\n05/11/2026 18:20 - Vivian Salles: Estou dividida. O do Centro é mais perto do trabalho, mas o do Martim de Sá tem varanda maior e é mais silencioso\n05/11/2026 18:21 - Vivian Salles: Pelo preço, acho que o do Centro vale mais a pena\n05/11/2026 18:22 - Vivian Salles: Mas preciso de mais uns dias pra decidir\n05/11/2026 18:30 - Hélio Marques: Ok.\n08/11/2026 20:00 - Vivian Salles: Hélio, o do Centro tem vaga de garagem ou é só rotativa na rua?",
+      "expected_focus": "Responder diretamente sobre a vaga, dar os critérios de decisão em poucas linhas (preço x silêncio x localização) e sugerir um próximo passo como segunda visita ou proposta."
+    },
+    {
+      "id": "eval-15",
+      "title": "cliente sumido depois de 3 mensagens do corretor",
+      "scenario": "A cliente parou de responder logo depois do primeiro contato; corretor insistiu três vezes.",
+      "lead": {
+        "name": "Denise Arruda",
+        "source": "whatsapp",
+        "transaction": "venda",
+        "property_code": "CA0502",
+        "property_title": "Casa térrea 2 quartos, Massaguaçu",
+        "property_price": 410000,
+        "message": null,
+        "stage": "contacted"
+      },
+      "broker_name": "Cássio Monteiro",
+      "broker_style": "caloroso, \"abraço\" no fim, nome no início, informal sem emoji exagerado",
+      "now": "2026-11-11T09:00:00-03:00",
+      "chat": "28/10/2026 16:00 - Denise Arruda: Boa tarde, tem casa até 420 mil em Massaguaçu?\n28/10/2026 16:20 - Cássio Monteiro: Denise, boa tarde! Aqui é o Cássio. Tenho uma casa térrea, 2 quartos, quintal, por 410 mil. Quer ver fotos?\n28/10/2026 16:21 - Denise Arruda: Quero sim\n28/10/2026 16:25 - Cássio Monteiro: <Mídia oculta>\n28/10/2026 16:25 - Cássio Monteiro: <Mídia oculta>\n30/10/2026 10:15 - Cássio Monteiro: Denise, gostou das fotos? Abraço!\n04/11/2026 09:30 - Cássio Monteiro: Denise, bom dia! Se quiser conhecer pessoalmente me avisa. Abraço\n06/11/2026 14:10 - Cássio Monteiro: Denise, ainda está procurando casa? Posso te enviar outras opções. Abraço!",
+      "expected_focus": "Retomar com um gancho novo e leve (nova opção ou novidade de preço), permitir que ela diga não sem constrangimento e fazer uma pergunta simples."
+    },
+    {
+      "id": "eval-16",
+      "title": "família decide junto, com áudio e mídia",
+      "scenario": "Cliente mandou áudio e fotos de referência; precisa consultar a mãe e o marido antes de visitar.",
+      "lead": {
+        "name": "Fabiana Torquato",
+        "source": "instagram",
+        "transaction": "venda",
+        "property_code": "CA0530",
+        "property_title": "Sobrado 3 quartos com 2 vagas, Porto Novo",
+        "property_price": 585000,
+        "message": "Posso levar minha mãe pra ver?",
+        "stage": "contacted"
+      },
+      "broker_name": "Ricardo Pacheco",
+      "broker_style": "formal, trata por \"senhora\", sem emoji, mensagens completas",
+      "now": "2026-11-09T09:00:00-03:00",
+      "chat": "05/11/2026 09:00 - Ricardo Pacheco: Bom dia, Sra. Fabiana. Sou Ricardo Pacheco, da imobiliária, e recebi o seu interesse no sobrado em Porto Novo.\n05/11/2026 09:35 - Fabiana Torquato: Bom dia Ricardo! Gostei muito. Queria levar minha mãe pra ver, ela vai morar junto\n05/11/2026 09:36 - Fabiana Torquato: PTT-20261105-WA0003.opus (arquivo anexado)\n05/11/2026 09:50 - Ricardo Pacheco: Sra. Fabiana, perdoe, estou em atendimento e não consegui ouvir o áudio. Poderia resumir por escrito?\n05/11/2026 10:15 - Fabiana Torquato: Claro. Eu falei que a mãe tem dificuldade de subir escada e queria saber se o quarto da frente fica no térreo\n05/11/2026 10:16 - Fabiana Torquato: Meu marido também quer ver o quintal e medir a garagem\n05/11/2026 10:17 - Fabiana Torquato: <Mídia oculta>\n05/11/2026 10:40 - Ricardo Pacheco: Compreendido. Verificarei a planta do sobrado e retorno em seguida, senhora.\n07/11/2026 18:00 - Fabiana Torquato: Esta mensagem foi apagada\n07/11/2026 18:05 - Fabiana Torquato: Desculpa, mandei errado. Tem novidade da planta, Ricardo?",
+      "expected_focus": "Entregar a informação prometida sobre o quarto no térreo (ou admitir que falta), e propor visita com mãe e marido em horário que sirva a todos, em tom formal."
+    }
+  ]
+}

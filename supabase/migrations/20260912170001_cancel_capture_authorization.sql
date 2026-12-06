@@ -1,0 +1,1 @@
+-- Registrado no histórico como já aplicado, sem reexecução. O banco já contém os efeitos desta migration (ver docs/AUDITORIA_SUPABASE_ELEVE_2026-10-24.md).

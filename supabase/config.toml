@@ -1,0 +1,37 @@
+project_id = "eleve"
+[functions.geosiap-extract]
+verify_jwt = false
+
+# As demais funções também são publicadas sem JWT no gateway (no banco publicado todas estão com verify_jwt = false).
+# Cada uma confere dentro de si quem chamou: token do usuário, token do agendamento no Vault ou chave do webhook.
+# Declarar aqui evita que um deploy pelo CLI sem a opção --no-verify-jwt quebre cadastro, webhooks e agendamentos.
+[functions.assisted-property-search]
+verify_jwt = false
+[functions.broker-accounts]
+verify_jwt = false
+[functions.itbi-credentials]
+verify_jwt = false
+[functions.lead-webhook]
+verify_jwt = false
+[functions.process-scheduled-notifications]
+verify_jwt = false
+[functions.send-web-push]
+verify_jwt = false
+[functions.signup]
+verify_jwt = false
+[functions.smart-scan]
+verify_jwt = false
+[functions.upload-document]
+verify_jwt = false
+[functions.certificate-fetch]
+verify_jwt = false
+
+[functions.geosiap-certificate]
+verify_jwt = false
+
+[functions.esign-dispatch]
+verify_jwt = false
+
+[functions.esign-finalize]
+verify_jwt = false
+

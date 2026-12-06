@@ -1,0 +1,157 @@
+{
+  "routes": [
+    {
+      "path": "/"
+    },
+    {
+      "path": "/agendamentos"
+    },
+    {
+      "path": "/ajuda"
+    },
+    {
+      "path": "/assinar/:token"
+    },
+    {
+      "path": "/assinatura-corretor/:code"
+    },
+    {
+      "path": "/assinaturas"
+    },
+    {
+      "path": "/atendimento-whatsapp"
+    },
+    {
+      "path": "/auth"
+    },
+    {
+      "path": "/autorizacao/:linkId"
+    },
+    {
+      "path": "/backups"
+    },
+    {
+      "path": "/busca-imoveis"
+    },
+    {
+      "path": "/captacao-ativa"
+    },
+    {
+      "path": "/captacoes"
+    },
+    {
+      "path": "/certidoes"
+    },
+    {
+      "path": "/certidoes/",
+      "title": "Certidões"
+    },
+    {
+      "path": "/certidoes/:dossierId"
+    },
+    {
+      "path": "/configuracoes"
+    },
+    {
+      "path": "/contratos"
+    },
+    {
+      "path": "/controle-leads"
+    },
+    {
+      "path": "/corretores"
+    },
+    {
+      "path": "/corretores/",
+      "title": "Corretores"
+    },
+    {
+      "path": "/corretores/:brokerId"
+    },
+    {
+      "path": "/dashboard"
+    },
+    {
+      "path": "/descricao-imovel"
+    },
+    {
+      "path": "/dev-captacao-ativa",
+      "title": "Prévia local — Captação Ativa"
+    },
+    {
+      "path": "/dev-certidoes"
+    },
+    {
+      "path": "/dev-preview"
+    },
+    {
+      "path": "/dev-roleta"
+    },
+    {
+      "path": "/documentos"
+    },
+    {
+      "path": "/escalas"
+    },
+    {
+      "path": "/financeiro"
+    },
+    {
+      "path": "/gerencia-corretor/:brokerId"
+    },
+    {
+      "path": "/gerencias"
+    },
+    {
+      "path": "/historico"
+    },
+    {
+      "path": "/institucional"
+    },
+    {
+      "path": "/links-uteis"
+    },
+    {
+      "path": "/locacoes"
+    },
+    {
+      "path": "/marca-dagua"
+    },
+    {
+      "path": "/mercado-atual"
+    },
+    {
+      "path": "/metas"
+    },
+    {
+      "path": "/oportunidades"
+    },
+    {
+      "path": "/pauta-live/:code"
+    },
+    {
+      "path": "/propostas"
+    },
+    {
+      "path": "/ranking-live"
+    },
+    {
+      "path": "/resultados-vendas"
+    },
+    {
+      "path": "/roleta"
+    },
+    {
+      "path": "/roleta-live"
+    },
+    {
+      "path": "/roleta-tablet"
+    },
+    {
+      "path": "/vendas"
+    },
+    {
+      "path": "/verificar/:code"
+    }
+  ]
+}

@@ -1,0 +1,1476 @@
+{
+ "director": {
+  "range": {
+   "from": "2026-11-01",
+   "to": "2026-11-30"
+  },
+  "metrics": {
+   "total": 10,
+   "unattended": 1,
+   "won": 4,
+   "archived": 2,
+   "conversion": 67,
+   "avg_response_minutes": 39,
+   "overdue": 1,
+   "inactive": 1,
+   "pipeline_value": 1853500
+  },
+  "received": 12,
+  "by_source": {
+   "chaves_na_mao": 1,
+   "imovel_web": 1,
+   "whatsapp": 1,
+   "plantao": 1,
+   "c2s": 1,
+   "manual": 3,
+   "facebook": 4
+  },
+  "attendance": {
+   "first_contacts": 11,
+   "attended_of_received": 10,
+   "rate": 83,
+   "interactions": 6,
+   "response": {
+    "n": 9,
+    "avg": 39,
+    "median": 30
+   }
+  },
+  "pending": {
+   "unattended": 1,
+   "overdue": 1,
+   "inactive": 1
+  },
+  "funnel": {
+   "stages": {
+    "new": 1,
+    "contacted": 3,
+    "visit": 1,
+    "proposal": 1,
+    "won": 4,
+    "lost": 0,
+    "archived": 2
+   },
+   "reached": {
+    "contacted": 10,
+    "visit": 6,
+    "proposal": 5,
+    "won": 4
+   },
+   "conversion": {
+    "contacted": 83,
+    "visit": 60,
+    "proposal": 83,
+    "won": 80,
+    "overall": 33
+   }
+  },
+  "loss_reasons": [
+   {
+    "reason": "Perdido: sem resposta / sumiu",
+    "n": 1
+   },
+   {
+    "reason": "Perdido: valor acima do orçamento",
+    "n": 1
+   }
+  ],
+  "visits": {
+   "leads": 1,
+   "activities": 2
+  },
+  "proposals": {
+   "count": 3,
+   "offered_value": 1580000
+  },
+  "values": {
+   "negotiating": 802000,
+   "won": 1600000
+  },
+  "profile": {
+   "temperature": {
+    "baixa": 2,
+    "media": 3,
+    "alta": 5,
+    "none": 2
+   },
+   "transaction": {
+    "venda": 9,
+    "aluguel": 2,
+    "none": 1
+   }
+  },
+  "nicole": {
+   "leads": 1,
+   "conversations": 2,
+   "handed_off": 1
+  },
+  "duty": {
+   "entries": 3,
+   "reports": 2,
+   "reports_with_service": 2,
+   "roulette": {
+    "days": 3,
+    "service_days": 1
+   }
+  },
+  "heatmap": [
+   [
+    1,
+    10,
+    2
+   ],
+   [
+    1,
+    11,
+    1
+   ],
+   [
+    2,
+    9,
+    1
+   ],
+   [
+    2,
+    10,
+    2
+   ],
+   [
+    2,
+    11,
+    1
+   ],
+   [
+    3,
+    10,
+    2
+   ],
+   [
+    3,
+    15,
+    1
+   ],
+   [
+    4,
+    8,
+    1
+   ],
+   [
+    4,
+    23,
+    1
+   ]
+  ],
+  "trend": [
+   {
+    "bucket": "2026-11-01",
+    "received": 0,
+    "first_contacts": 0
+   },
+   {
+    "bucket": "2026-11-02",
+    "received": 2,
+    "first_contacts": 1
+   },
+   {
+    "bucket": "2026-11-03",
+    "received": 2,
+    "first_contacts": 3
+   },
+   {
+    "bucket": "2026-11-04",
+    "received": 2,
+    "first_contacts": 2
+   },
+   {
+    "bucket": "2026-11-05",
+    "received": 2,
+    "first_contacts": 1
+   },
+   {
+    "bucket": "2026-11-06",
+    "received": 0,
+    "first_contacts": 1
+   },
+   {
+    "bucket": "2026-11-07",
+    "received": 0,
+    "first_contacts": 0
+   },
+   {
+    "bucket": "2026-11-08",
+    "received": 0,
+    "first_contacts": 0
+   },
+   {
+    "bucket": "2026-11-09",
+    "received": 1,
+    "first_contacts": 1
+   },
+   {
+    "bucket": "2026-11-10",
+    "received": 2,
+    "first_contacts": 1
+   },
+   {
+    "bucket": "2026-11-11",
+    "received": 1,
+    "first_contacts": 1
+   },
+   {
+    "bucket": "2026-11-12",
+    "received": 0,
+    "first_contacts": 0
+   },
+   {
+    "bucket": "2026-11-13",
+    "received": 0,
+    "first_contacts": 0
+   },
+   {
+    "bucket": "2026-11-14",
+    "received": 0,
+    "first_contacts": 0
+   },
+   {
+    "bucket": "2026-11-15",
+    "received": 0,
+    "first_contacts": 0
+   },
+   {
+    "bucket": "2026-11-16",
+    "received": 0,
+    "first_contacts": 0
+   },
+   {
+    "bucket": "2026-11-17",
+    "received": 0,
+    "first_contacts": 0
+   },
+   {
+    "bucket": "2026-11-18",
+    "received": 0,
+    "first_contacts": 0
+   },
+   {
+    "bucket": "2026-11-19",
+    "received": 0,
+    "first_contacts": 0
+   },
+   {
+    "bucket": "2026-11-20",
+    "received": 0,
+    "first_contacts": 0
+   },
+   {
+    "bucket": "2026-11-21",
+    "received": 0,
+    "first_contacts": 0
+   },
+   {
+    "bucket": "2026-11-22",
+    "received": 0,
+    "first_contacts": 0
+   },
+   {
+    "bucket": "2026-11-23",
+    "received": 0,
+    "first_contacts": 0
+   },
+   {
+    "bucket": "2026-11-24",
+    "received": 0,
+    "first_contacts": 0
+   },
+   {
+    "bucket": "2026-11-25",
+    "received": 0,
+    "first_contacts": 0
+   },
+   {
+    "bucket": "2026-11-26",
+    "received": 0,
+    "first_contacts": 0
+   },
+   {
+    "bucket": "2026-11-27",
+    "received": 0,
+    "first_contacts": 0
+   },
+   {
+    "bucket": "2026-11-28",
+    "received": 0,
+    "first_contacts": 0
+   },
+   {
+    "bucket": "2026-11-29",
+    "received": 0,
+    "first_contacts": 0
+   },
+   {
+    "bucket": "2026-11-30",
+    "received": 0,
+    "first_contacts": 0
+   }
+  ],
+  "by_broker": [
+   {
+    "broker_id": "00000000-0000-4000-8000-0000000000c2",
+    "name": "Cor A Teste",
+    "received": 10,
+    "attended": 8,
+    "median_response": 30,
+    "won": 3,
+    "conversion": 30
+   },
+   {
+    "broker_id": "00000000-0000-4000-8000-0000000000d2",
+    "name": "Cor B Teste",
+    "received": 2,
+    "attended": 2,
+    "median_response": 25,
+    "won": 1,
+    "conversion": 50
+   }
+  ],
+  "best_source": {
+   "source": "manual",
+   "received": 3,
+   "won": 2,
+   "rate": 67
+  }
+ },
+ "director_filter_a": {
+  "range": {
+   "from": "2026-11-01",
+   "to": "2026-11-30"
+  },
+  "metrics": {
+   "total": 8,
+   "unattended": 1,
+   "won": 3,
+   "archived": 2,
+   "conversion": 60,
+   "avg_response_minutes": 44,
+   "overdue": 1,
+   "inactive": 1,
+   "pipeline_value": 1852000
+  },
+  "received": 10,
+  "by_source": {
+   "chaves_na_mao": 1,
+   "imovel_web": 1,
+   "whatsapp": 1,
+   "plantao": 1,
+   "c2s": 1,
+   "manual": 1,
+   "facebook": 4
+  },
+  "attendance": {
+   "first_contacts": 9,
+   "attended_of_received": 8,
+   "rate": 80,
+   "interactions": 5,
+   "response": {
+    "n": 7,
+    "avg": 44,
+    "median": 30
+   }
+  },
+  "pending": {
+   "unattended": 1,
+   "overdue": 1,
+   "inactive": 1
+  },
+  "funnel": {
+   "stages": {
+    "new": 1,
+    "contacted": 2,
+    "visit": 1,
+    "proposal": 1,
+    "won": 3,
+    "lost": 0,
+    "archived": 2
+   },
+   "reached": {
+    "contacted": 8,
+    "visit": 5,
+    "proposal": 4,
+    "won": 3
+   },
+   "conversion": {
+    "contacted": 80,
+    "visit": 63,
+    "proposal": 80,
+    "won": 75,
+    "overall": 30
+   }
+  },
+  "loss_reasons": [
+   {
+    "reason": "Perdido: sem resposta / sumiu",
+    "n": 1
+   },
+   {
+    "reason": "Perdido: valor acima do orçamento",
+    "n": 1
+   }
+  ],
+  "visits": {
+   "leads": 1,
+   "activities": 2
+  },
+  "proposals": {
+   "count": 2,
+   "offered_value": 1380000
+  },
+  "values": {
+   "negotiating": 802000,
+   "won": 1400000
+  },
+  "profile": {
+   "temperature": {
+    "baixa": 2,
+    "media": 2,
+    "alta": 4,
+    "none": 2
+   },
+   "transaction": {
+    "venda": 8,
+    "aluguel": 1,
+    "none": 1
+   }
+  },
+  "nicole": {
+   "leads": 1,
+   "conversations": 1,
+   "handed_off": 1
+  },
+  "duty": {
+   "entries": 2,
+   "reports": 1,
+   "reports_with_service": 1,
+   "roulette": {
+    "days": 2,
+    "service_days": 1
+   }
+  },
+  "heatmap": [
+   [
+    1,
+    10,
+    2
+   ],
+   [
+    1,
+    11,
+    1
+   ],
+   [
+    2,
+    9,
+    1
+   ],
+   [
+    2,
+    10,
+    1
+   ],
+   [
+    2,
+    11,
+    1
+   ],
+   [
+    3,
+    10,
+    1
+   ],
+   [
+    3,
+    15,
+    1
+   ],
+   [
+    4,
+    8,
+    1
+   ],
+   [
+    4,
+    23,
+    1
+   ]
+  ],
+  "trend": [
+   {
+    "bucket": "2026-11-01",
+    "received": 0,
+    "first_contacts": 0
+   },
+   {
+    "bucket": "2026-11-02",
+    "received": 2,
+    "first_contacts": 1
+   },
+   {
+    "bucket": "2026-11-03",
+    "received": 1,
+    "first_contacts": 2
+   },
+   {
+    "bucket": "2026-11-04",
+    "received": 1,
+    "first_contacts": 1
+   },
+   {
+    "bucket": "2026-11-05",
+    "received": 2,
+    "first_contacts": 1
+   },
+   {
+    "bucket": "2026-11-06",
+    "received": 0,
+    "first_contacts": 1
+   },
+   {
+    "bucket": "2026-11-07",
+    "received": 0,
+    "first_contacts": 0
+   },
+   {
+    "bucket": "2026-11-08",
+    "received": 0,
+    "first_contacts": 0
+   },
+   {
+    "bucket": "2026-11-09",
+    "received": 1,
+    "first_contacts": 1
+   },
+   {
+    "bucket": "2026-11-10",
+    "received": 2,
+    "first_contacts": 1
+   },
+   {
+    "bucket": "2026-11-11",
+    "received": 1,
+    "first_contacts": 1
+   },
+   {
+    "bucket": "2026-11-12",
+    "received": 0,
+    "first_contacts": 0
+   },
+   {
+    "bucket": "2026-11-13",
+    "received": 0,
+    "first_contacts": 0
+   },
+   {
+    "bucket": "2026-11-14",
+    "received": 0,
+    "first_contacts": 0
+   },
+   {
+    "bucket": "2026-11-15",
+    "received": 0,
+    "first_contacts": 0
+   },
+   {
+    "bucket": "2026-11-16",
+    "received": 0,
+    "first_contacts": 0
+   },
+   {
+    "bucket": "2026-11-17",
+    "received": 0,
+    "first_contacts": 0
+   },
+   {
+    "bucket": "2026-11-18",
+    "received": 0,
+    "first_contacts": 0
+   },
+   {
+    "bucket": "2026-11-19",
+    "received": 0,
+    "first_contacts": 0
+   },
+   {
+    "bucket": "2026-11-20",
+    "received": 0,
+    "first_contacts": 0
+   },
+   {
+    "bucket": "2026-11-21",
+    "received": 0,
+    "first_contacts": 0
+   },
+   {
+    "bucket": "2026-11-22",
+    "received": 0,
+    "first_contacts": 0
+   },
+   {
+    "bucket": "2026-11-23",
+    "received": 0,
+    "first_contacts": 0
+   },
+   {
+    "bucket": "2026-11-24",
+    "received": 0,
+    "first_contacts": 0
+   },
+   {
+    "bucket": "2026-11-25",
+    "received": 0,
+    "first_contacts": 0
+   },
+   {
+    "bucket": "2026-11-26",
+    "received": 0,
+    "first_contacts": 0
+   },
+   {
+    "bucket": "2026-11-27",
+    "received": 0,
+    "first_contacts": 0
+   },
+   {
+    "bucket": "2026-11-28",
+    "received": 0,
+    "first_contacts": 0
+   },
+   {
+    "bucket": "2026-11-29",
+    "received": 0,
+    "first_contacts": 0
+   },
+   {
+    "bucket": "2026-11-30",
+    "received": 0,
+    "first_contacts": 0
+   }
+  ],
+  "by_broker": [
+   {
+    "broker_id": "00000000-0000-4000-8000-0000000000c2",
+    "name": "Cor A Teste",
+    "received": 10,
+    "attended": 8,
+    "median_response": 30,
+    "won": 3,
+    "conversion": 30
+   }
+  ],
+  "best_source": {
+   "source": "facebook",
+   "received": 4,
+   "won": 1,
+   "rate": 25
+  }
+ },
+ "broker_a": {
+  "range": {
+   "from": "2026-11-01",
+   "to": "2026-11-30"
+  },
+  "metrics": {
+   "total": 8,
+   "unattended": 1,
+   "won": 3,
+   "archived": 2,
+   "conversion": 60,
+   "avg_response_minutes": 44,
+   "overdue": 1,
+   "inactive": 1,
+   "pipeline_value": 1852000
+  },
+  "received": 10,
+  "by_source": {
+   "chaves_na_mao": 1,
+   "imovel_web": 1,
+   "whatsapp": 1,
+   "plantao": 1,
+   "c2s": 1,
+   "manual": 1,
+   "facebook": 4
+  },
+  "attendance": {
+   "first_contacts": 9,
+   "attended_of_received": 8,
+   "rate": 80,
+   "interactions": 5,
+   "response": {
+    "n": 7,
+    "avg": 44,
+    "median": 30
+   }
+  },
+  "pending": {
+   "unattended": 1,
+   "overdue": 1,
+   "inactive": 1
+  },
+  "funnel": {
+   "stages": {
+    "new": 1,
+    "contacted": 2,
+    "visit": 1,
+    "proposal": 1,
+    "won": 3,
+    "lost": 0,
+    "archived": 2
+   },
+   "reached": {
+    "contacted": 8,
+    "visit": 5,
+    "proposal": 4,
+    "won": 3
+   },
+   "conversion": {
+    "contacted": 80,
+    "visit": 63,
+    "proposal": 80,
+    "won": 75,
+    "overall": 30
+   }
+  },
+  "loss_reasons": [
+   {
+    "reason": "Perdido: sem resposta / sumiu",
+    "n": 1
+   },
+   {
+    "reason": "Perdido: valor acima do orçamento",
+    "n": 1
+   }
+  ],
+  "visits": {
+   "leads": 1,
+   "activities": 2
+  },
+  "proposals": {
+   "count": 2,
+   "offered_value": 1380000
+  },
+  "values": {
+   "negotiating": 802000,
+   "won": 1400000
+  },
+  "profile": {
+   "temperature": {
+    "baixa": 2,
+    "media": 2,
+    "alta": 4,
+    "none": 2
+   },
+   "transaction": {
+    "venda": 8,
+    "aluguel": 1,
+    "none": 1
+   }
+  },
+  "nicole": {
+   "leads": 1,
+   "conversations": 1,
+   "handed_off": 1
+  },
+  "duty": {
+   "entries": 2,
+   "reports": 1,
+   "reports_with_service": 1,
+   "roulette": {
+    "days": 2,
+    "service_days": 1
+   }
+  },
+  "heatmap": [
+   [
+    1,
+    10,
+    2
+   ],
+   [
+    1,
+    11,
+    1
+   ],
+   [
+    2,
+    9,
+    1
+   ],
+   [
+    2,
+    10,
+    1
+   ],
+   [
+    2,
+    11,
+    1
+   ],
+   [
+    3,
+    10,
+    1
+   ],
+   [
+    3,
+    15,
+    1
+   ],
+   [
+    4,
+    8,
+    1
+   ],
+   [
+    4,
+    23,
+    1
+   ]
+  ],
+  "trend": [
+   {
+    "bucket": "2026-11-01",
+    "received": 0,
+    "first_contacts": 0
+   },
+   {
+    "bucket": "2026-11-02",
+    "received": 2,
+    "first_contacts": 1
+   },
+   {
+    "bucket": "2026-11-03",
+    "received": 1,
+    "first_contacts": 2
+   },
+   {
+    "bucket": "2026-11-04",
+    "received": 1,
+    "first_contacts": 1
+   },
+   {
+    "bucket": "2026-11-05",
+    "received": 2,
+    "first_contacts": 1
+   },
+   {
+    "bucket": "2026-11-06",
+    "received": 0,
+    "first_contacts": 1
+   },
+   {
+    "bucket": "2026-11-07",
+    "received": 0,
+    "first_contacts": 0
+   },
+   {
+    "bucket": "2026-11-08",
+    "received": 0,
+    "first_contacts": 0
+   },
+   {
+    "bucket": "2026-11-09",
+    "received": 1,
+    "first_contacts": 1
+   },
+   {
+    "bucket": "2026-11-10",
+    "received": 2,
+    "first_contacts": 1
+   },
+   {
+    "bucket": "2026-11-11",
+    "received": 1,
+    "first_contacts": 1
+   },
+   {
+    "bucket": "2026-11-12",
+    "received": 0,
+    "first_contacts": 0
+   },
+   {
+    "bucket": "2026-11-13",
+    "received": 0,
+    "first_contacts": 0
+   },
+   {
+    "bucket": "2026-11-14",
+    "received": 0,
+    "first_contacts": 0
+   },
+   {
+    "bucket": "2026-11-15",
+    "received": 0,
+    "first_contacts": 0
+   },
+   {
+    "bucket": "2026-11-16",
+    "received": 0,
+    "first_contacts": 0
+   },
+   {
+    "bucket": "2026-11-17",
+    "received": 0,
+    "first_contacts": 0
+   },
+   {
+    "bucket": "2026-11-18",
+    "received": 0,
+    "first_contacts": 0
+   },
+   {
+    "bucket": "2026-11-19",
+    "received": 0,
+    "first_contacts": 0
+   },
+   {
+    "bucket": "2026-11-20",
+    "received": 0,
+    "first_contacts": 0
+   },
+   {
+    "bucket": "2026-11-21",
+    "received": 0,
+    "first_contacts": 0
+   },
+   {
+    "bucket": "2026-11-22",
+    "received": 0,
+    "first_contacts": 0
+   },
+   {
+    "bucket": "2026-11-23",
+    "received": 0,
+    "first_contacts": 0
+   },
+   {
+    "bucket": "2026-11-24",
+    "received": 0,
+    "first_contacts": 0
+   },
+   {
+    "bucket": "2026-11-25",
+    "received": 0,
+    "first_contacts": 0
+   },
+   {
+    "bucket": "2026-11-26",
+    "received": 0,
+    "first_contacts": 0
+   },
+   {
+    "bucket": "2026-11-27",
+    "received": 0,
+    "first_contacts": 0
+   },
+   {
+    "bucket": "2026-11-28",
+    "received": 0,
+    "first_contacts": 0
+   },
+   {
+    "bucket": "2026-11-29",
+    "received": 0,
+    "first_contacts": 0
+   },
+   {
+    "bucket": "2026-11-30",
+    "received": 0,
+    "first_contacts": 0
+   }
+  ],
+  "by_broker": null,
+  "best_source": {
+   "source": "facebook",
+   "received": 4,
+   "won": 1,
+   "rate": 25
+  }
+ },
+ "broker_b": {
+  "range": {
+   "from": "2026-11-01",
+   "to": "2026-11-30"
+  },
+  "metrics": {
+   "total": 3,
+   "unattended": 0,
+   "won": 1,
+   "archived": 0,
+   "conversion": 100,
+   "avg_response_minutes": 57,
+   "overdue": 0,
+   "inactive": 0,
+   "pipeline_value": 251500
+  },
+  "received": 3,
+  "by_source": {
+   "facebook": 1,
+   "manual": 2
+  },
+  "attendance": {
+   "first_contacts": 3,
+   "attended_of_received": 3,
+   "rate": 100,
+   "interactions": 1,
+   "response": {
+    "n": 3,
+    "avg": 57,
+    "median": 40
+   }
+  },
+  "pending": {
+   "unattended": 0,
+   "overdue": 0,
+   "inactive": 0
+  },
+  "funnel": {
+   "stages": {
+    "new": 0,
+    "contacted": 2,
+    "visit": 0,
+    "proposal": 0,
+    "won": 1,
+    "lost": 0,
+    "archived": 0
+   },
+   "reached": {
+    "contacted": 3,
+    "visit": 1,
+    "proposal": 1,
+    "won": 1
+   },
+   "conversion": {
+    "contacted": 100,
+    "visit": 33,
+    "proposal": 100,
+    "won": 100,
+    "overall": 33
+   }
+  },
+  "loss_reasons": [],
+  "visits": {
+   "leads": 0,
+   "activities": 0
+  },
+  "proposals": {
+   "count": 1,
+   "offered_value": 200000
+  },
+  "values": {
+   "negotiating": 0,
+   "won": 200000
+  },
+  "profile": {
+   "temperature": {
+    "baixa": 1,
+    "media": 1,
+    "alta": 1,
+    "none": 0
+   },
+   "transaction": {
+    "venda": 2,
+    "aluguel": 1,
+    "none": 0
+   }
+  },
+  "nicole": {
+   "leads": 0,
+   "conversations": 0,
+   "handed_off": 0
+  },
+  "duty": {
+   "entries": 1,
+   "reports": 1,
+   "reports_with_service": 1,
+   "roulette": {
+    "days": 1,
+    "service_days": 0
+   }
+  },
+  "heatmap": [
+   [
+    1,
+    10,
+    1
+   ],
+   [
+    2,
+    10,
+    1
+   ],
+   [
+    3,
+    10,
+    1
+   ]
+  ],
+  "trend": [
+   {
+    "bucket": "2026-11-01",
+    "received": 0,
+    "first_contacts": 0
+   },
+   {
+    "bucket": "2026-11-02",
+    "received": 0,
+    "first_contacts": 0
+   },
+   {
+    "bucket": "2026-11-03",
+    "received": 1,
+    "first_contacts": 1
+   },
+   {
+    "bucket": "2026-11-04",
+    "received": 1,
+    "first_contacts": 1
+   },
+   {
+    "bucket": "2026-11-05",
+    "received": 0,
+    "first_contacts": 0
+   },
+   {
+    "bucket": "2026-11-06",
+    "received": 0,
+    "first_contacts": 0
+   },
+   {
+    "bucket": "2026-11-07",
+    "received": 0,
+    "first_contacts": 0
+   },
+   {
+    "bucket": "2026-11-08",
+    "received": 0,
+    "first_contacts": 0
+   },
+   {
+    "bucket": "2026-11-09",
+    "received": 1,
+    "first_contacts": 1
+   },
+   {
+    "bucket": "2026-11-10",
+    "received": 0,
+    "first_contacts": 0
+   },
+   {
+    "bucket": "2026-11-11",
+    "received": 0,
+    "first_contacts": 0
+   },
+   {
+    "bucket": "2026-11-12",
+    "received": 0,
+    "first_contacts": 0
+   },
+   {
+    "bucket": "2026-11-13",
+    "received": 0,
+    "first_contacts": 0
+   },
+   {
+    "bucket": "2026-11-14",
+    "received": 0,
+    "first_contacts": 0
+   },
+   {
+    "bucket": "2026-11-15",
+    "received": 0,
+    "first_contacts": 0
+   },
+   {
+    "bucket": "2026-11-16",
+    "received": 0,
+    "first_contacts": 0
+   },
+   {
+    "bucket": "2026-11-17",
+    "received": 0,
+    "first_contacts": 0
+   },
+   {
+    "bucket": "2026-11-18",
+    "received": 0,
+    "first_contacts": 0
+   },
+   {
+    "bucket": "2026-11-19",
+    "received": 0,
+    "first_contacts": 0
+   },
+   {
+    "bucket": "2026-11-20",
+    "received": 0,
+    "first_contacts": 0
+   },
+   {
+    "bucket": "2026-11-21",
+    "received": 0,
+    "first_contacts": 0
+   },
+   {
+    "bucket": "2026-11-22",
+    "received": 0,
+    "first_contacts": 0
+   },
+   {
+    "bucket": "2026-11-23",
+    "received": 0,
+    "first_contacts": 0
+   },
+   {
+    "bucket": "2026-11-24",
+    "received": 0,
+    "first_contacts": 0
+   },
+   {
+    "bucket": "2026-11-25",
+    "received": 0,
+    "first_contacts": 0
+   },
+   {
+    "bucket": "2026-11-26",
+    "received": 0,
+    "first_contacts": 0
+   },
+   {
+    "bucket": "2026-11-27",
+    "received": 0,
+    "first_contacts": 0
+   },
+   {
+    "bucket": "2026-11-28",
+    "received": 0,
+    "first_contacts": 0
+   },
+   {
+    "bucket": "2026-11-29",
+    "received": 0,
+    "first_contacts": 0
+   },
+   {
+    "bucket": "2026-11-30",
+    "received": 0,
+    "first_contacts": 0
+   }
+  ],
+  "by_broker": null,
+  "best_source": null
+ },
+ "director_month": {
+  "range": {
+   "from": "2026-10-01",
+   "to": "2026-11-30"
+  },
+  "metrics": {
+   "total": 11,
+   "unattended": 1,
+   "won": 4,
+   "archived": 2,
+   "conversion": 67,
+   "avg_response_minutes": 612,
+   "overdue": 1,
+   "inactive": 2,
+   "pipeline_value": 1853500
+  },
+  "received": 13,
+  "by_source": {
+   "chaves_na_mao": 1,
+   "imovel_web": 1,
+   "whatsapp": 1,
+   "plantao": 1,
+   "c2s": 1,
+   "manual": 4,
+   "facebook": 4
+  },
+  "attendance": {
+   "first_contacts": 11,
+   "attended_of_received": 11,
+   "rate": 85,
+   "interactions": 7,
+   "response": {
+    "n": 10,
+    "avg": 612,
+    "median": 35
+   }
+  },
+  "pending": {
+   "unattended": 1,
+   "overdue": 1,
+   "inactive": 2
+  },
+  "funnel": {
+   "stages": {
+    "new": 1,
+    "contacted": 4,
+    "visit": 1,
+    "proposal": 1,
+    "won": 4,
+    "lost": 0,
+    "archived": 2
+   },
+   "reached": {
+    "contacted": 11,
+    "visit": 6,
+    "proposal": 5,
+    "won": 4
+   },
+   "conversion": {
+    "contacted": 85,
+    "visit": 55,
+    "proposal": 83,
+    "won": 80,
+    "overall": 31
+   }
+  },
+  "loss_reasons": [
+   {
+    "reason": "Perdido: sem resposta / sumiu",
+    "n": 1
+   },
+   {
+    "reason": "Perdido: valor acima do orçamento",
+    "n": 1
+   }
+  ],
+  "visits": {
+   "leads": 1,
+   "activities": 2
+  },
+  "proposals": {
+   "count": 3,
+   "offered_value": 1580000
+  },
+  "values": {
+   "negotiating": 802000,
+   "won": 1600000
+  },
+  "profile": {
+   "temperature": {
+    "baixa": 2,
+    "media": 3,
+    "alta": 5,
+    "none": 3
+   },
+   "transaction": {
+    "venda": 9,
+    "aluguel": 2,
+    "none": 2
+   }
+  },
+  "nicole": {
+   "leads": 1,
+   "conversations": 2,
+   "handed_off": 1
+  },
+  "duty": {
+   "entries": 3,
+   "reports": 2,
+   "reports_with_service": 2,
+   "roulette": {
+    "days": 3,
+    "service_days": 1
+   }
+  },
+  "heatmap": [
+   [
+    1,
+    10,
+    2
+   ],
+   [
+    1,
+    11,
+    1
+   ],
+   [
+    2,
+    9,
+    1
+   ],
+   [
+    2,
+    10,
+    2
+   ],
+   [
+    2,
+    11,
+    1
+   ],
+   [
+    3,
+    10,
+    2
+   ],
+   [
+    3,
+    15,
+    1
+   ],
+   [
+    4,
+    8,
+    1
+   ],
+   [
+    4,
+    23,
+    1
+   ],
+   [
+    5,
+    10,
+    1
+   ]
+  ],
+  "trend": [
+   {
+    "bucket": "2026-10-01",
+    "received": 1,
+    "first_contacts": 0
+   },
+   {
+    "bucket": "2026-11-01",
+    "received": 12,
+    "first_contacts": 11
+   }
+  ],
+  "by_broker": [
+   {
+    "broker_id": "00000000-0000-4000-8000-0000000000c2",
+    "name": "Cor A Teste",
+    "received": 11,
+    "attended": 9,
+    "median_response": 45,
+    "won": 3,
+    "conversion": 27
+   },
+   {
+    "broker_id": "00000000-0000-4000-8000-0000000000d2",
+    "name": "Cor B Teste",
+    "received": 2,
+    "attended": 2,
+    "median_response": 25,
+    "won": 1,
+    "conversion": 50
+   }
+  ],
+  "best_source": {
+   "source": "manual",
+   "received": 4,
+   "won": 2,
+   "rate": 50
+  }
+ }
+}

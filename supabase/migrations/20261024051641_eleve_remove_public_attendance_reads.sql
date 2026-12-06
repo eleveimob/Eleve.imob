@@ -1,0 +1,1 @@
+REVOKE SELECT ON public.attendance_live_snapshot FROM anon; REVOKE SELECT ON public.attendance_checkin_snapshot FROM anon; REVOKE EXECUTE ON FUNCTION public.checkin_attendance_kiosk(uuid,text) FROM anon;
